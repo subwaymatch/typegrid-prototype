@@ -23,12 +23,12 @@ colour, red and teal only for the grid and the mark, and every element starting 
 - [Vite](https://vite.dev) with plain HTML and CSS, and a few lines of JavaScript for the grid overlay.
 - `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties. The page
   links this exact file and offers it as a download.
-- Every bar is a CSS gradient. The movement is a CSS scroll-driven animation; browsers without
-  support, and visitors who prefer reduced motion, see the finished plates.
+- Every bar is a CSS gradient. The bars part as they scroll in (CSS scroll-driven animation)
+  and then keep drifting very slowly, using only transforms. With reduced motion, everything is still.
 - Inter (variable), self-hosted through Fontsource, in weights 400 and 600.
 - The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
-  black and white with only the teal and red on the screens left in colour. An email address
-  visible in one of them was painted out.
+  black and white with only the teal and red on the screens left in colour. A name and an
+  email address visible in one of them were painted out.
 
 ## Develop
 

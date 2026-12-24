@@ -250,8 +250,11 @@ button:hover {
 /* One grid, drawn to scale: the default twelve columns span the plate exactly. */
 .shift i {
   --k: calc(100cqw / 920);
+  /* The bars run past the top and bottom of the plate, so they can drift without showing an end. */
+  --drift: 6cqw;
+  --h: calc(100cqw * 560 / 260);
   position: absolute;
-  inset: 0 auto 0 0;
+  inset: calc(var(--drift) * -1) auto calc(var(--drift) * -1) 0;
   width: calc(((var(--w) + var(--g)) * var(--n) - var(--g)) * var(--k));
   background: repeating-linear-gradient(
     90deg,
@@ -263,12 +266,22 @@ button:hover {
 
 .shift i:first-child {
   --c: var(--red);
-  mask-image: linear-gradient(to bottom, transparent 6%, rgb(0 0 0 / 0.5) 34%, #000 62%, #000 100%);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent calc(var(--drift) + var(--h) * 0.06),
+    rgb(0 0 0 / 0.5) calc(var(--drift) + var(--h) * 0.34),
+    #000 calc(var(--drift) + var(--h) * 0.62)
+  );
 }
 
 .shift i:last-child {
   --c: var(--teal);
-  mask-image: linear-gradient(to bottom, #000 0%, #000 38%, rgb(0 0 0 / 0.5) 66%, transparent 94%);
+  mask-image: linear-gradient(
+    to bottom,
+    #000 calc(var(--drift) + var(--h) * 0.38),
+    rgb(0 0 0 / 0.5) calc(var(--drift) + var(--h) * 0.66),
+    transparent calc(var(--drift) + var(--h) * 0.94)
+  );
 }
 
 [data-plate='column'] i:last-child {
@@ -383,25 +396,117 @@ figcaption {
   }
 }
 
-/* Movement: as each plate scrolls in, its bars start together and then part ----------- */
+/*
+ * Movement ----------------------------------------------------------------------------
+ *
+ * Two kinds, both small. As a plate scrolls in, its bars start together and then part.
+ * After that they never quite stop: the colour drifts up and down the bars, and the
+ * changed grids breathe against the default one. The drift only uses transform and
+ * scale, so it runs off the main thread.
+ */
 
 @media (prefers-reduced-motion: no-preference) {
+  .poster__bars {
+    animation: drift 11s ease-in-out -5.5s infinite alternate;
+  }
+
+  /* The same drift, each bar a little behind the last, makes a slow wave. */
+  .six i {
+    --drift: 14px;
+    --lag: calc(var(--i) * 1.4s - 12s);
+    animation: drift 7s ease-in-out var(--lag) infinite alternate;
+  }
+
+  /* Red and teal pass each other. */
+  .shift i:first-child {
+    animation: drift 9s ease-in-out var(--lag, -4.5s) infinite alternate-reverse;
+  }
+
+  .shift i:last-child {
+    transform-origin: 0 50%;
+    animation:
+      drift 9s ease-in-out var(--lag, -4.5s) infinite alternate,
+      breathe 13s ease-in-out infinite alternate;
+  }
+
+  [data-plate='columns'] {
+    --lag: -6.5s;
+  }
+
+  [data-plate='gutter'] {
+    --lag: -8.5s;
+  }
+
+  [data-plate='widescreen'] {
+    --lag: -10.5s;
+  }
+
+  [data-plate='column'] i:last-child {
+    --breath: 1.024;
+  }
+
+  [data-plate='gutter'] i:last-child {
+    --breath: 0.976;
+  }
+
+  [data-plate='widescreen'] i:last-child {
+    --breath: 0.972;
+    transform-origin: 50% 50%;
+  }
+
   @supports (animation-timeline: view()) {
     .steps {
       view-timeline: --steps;
     }
 
     .six i {
-      animation: step linear backwards;
-      animation-timeline: --steps;
-      animation-range: cover 8% cover 46%;
+      animation:
+        drift 7s ease-in-out var(--lag) infinite alternate,
+        step linear backwards;
+      animation-timeline: auto, --steps;
+      animation-range: normal, cover 8% cover 46%;
     }
 
     .shift i:last-child {
-      animation: shift linear backwards;
-      animation-timeline: view();
-      animation-range: cover 8% cover 46%;
+      animation:
+        drift 9s ease-in-out var(--lag, -4.5s) infinite alternate,
+        breathe 13s ease-in-out infinite alternate,
+        shift linear backwards;
+      animation-timeline: auto, auto, view();
+      animation-range: normal, normal, cover 8% cover 46%;
     }
+
+    /* The two halves of the mark close around its square. */
+    .mark {
+      overflow: visible;
+      view-timeline: --mark;
+    }
+
+    .mark path {
+      animation: close linear backwards;
+      animation-timeline: --mark;
+      animation-range: entry 25% entry 100%;
+    }
+
+    .mark path:last-child {
+      --from: 0.4px;
+    }
+  }
+}
+
+@keyframes drift {
+  from {
+    transform: translateY(calc(var(--drift, 12px) * -1));
+  }
+
+  to {
+    transform: translateY(var(--drift, 12px));
+  }
+}
+
+@keyframes breathe {
+  to {
+    scale: var(--breath, 1) 1;
   }
 }
 
@@ -416,5 +521,11 @@ figcaption {
     --w: 40;
     --g: 40;
     --n: 12;
+  }
+}
+
+@keyframes close {
+  from {
+    transform: translateY(var(--from, -0.4px));
   }
 }
