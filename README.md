@@ -12,7 +12,7 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Four:** the default grid in red with a second grid in teal over it, one of its four numbers
   changed. Where they overlap, the two multiply.
 - **Three, two and one:** the 2013 site on three phones, two tablets and a laptop.
-- **A short history of the grid**, from ruled manuscripts to CSS Grid, with every figure drawn to
+- **A short history of the grid system**, from ruled manuscripts to CSS Grid, with every figure drawn to
   its real proportions and sixteen CSS grid libraries drawn to one scale.
 - **The mark**, eight columns wide.
 

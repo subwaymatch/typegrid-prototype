@@ -174,6 +174,7 @@ button:hover {
 
 .intro {
   row-gap: var(--line);
+  margin-top: clamp(40px, 6.5vw, 96px);
 }
 
 /* Plates --------------------------------------------------------------------- */
@@ -260,7 +261,7 @@ button:hover {
 .shift i {
   --k: calc(100cqw / 920);
   /* The bars run past the top and bottom of the plate, so they can drift without showing an end. */
-  --drift: 6cqw;
+  --drift: 16cqw;
   --h: calc(100cqw * 560 / 260);
   position: absolute;
   inset: calc(var(--drift) * -1) auto calc(var(--drift) * -1) 0;
@@ -319,7 +320,7 @@ figcaption {
   margin-top: 14px;
 }
 
-/* A short history of the grid ---------------------------------------------------- */
+/* A short history of the grid system --------------------------------------------- */
 
 /* Text in the first four columns, figures in the other eight. */
 .history {
@@ -688,64 +689,67 @@ figcaption {
 
 @media (prefers-reduced-motion: no-preference) {
   .poster__bars {
-    animation: drift 11s ease-in-out -5.5s infinite alternate;
+    --drift: clamp(14px, 2.4vw, 34px);
+    animation: drift 5s ease-in-out -2.5s infinite alternate;
   }
 
   /* The same drift, each bar a little behind the last, makes a slow wave. */
   .six i {
-    --drift: 14px;
-    --lag: calc(var(--i) * 1.4s - 12s);
-    animation: drift 7s ease-in-out var(--lag) infinite alternate;
+    --drift: clamp(12px, 2.8vw, 40px);
+    --lag: calc(var(--i) * 0.8s - 8s);
+    animation: drift 4s ease-in-out var(--lag) infinite alternate;
   }
 
   /* Red and teal pass each other. */
   .shift i:first-child {
-    animation: drift 9s ease-in-out var(--lag, -4.5s) infinite alternate-reverse;
+    animation: drift 6s ease-in-out var(--lag, -3s) infinite alternate-reverse;
   }
 
   .shift i:last-child {
     transform-origin: 0 50%;
     animation:
-      drift 9s ease-in-out var(--lag, -4.5s) infinite alternate,
-      breathe 13s ease-in-out infinite alternate;
+      drift 6s ease-in-out var(--lag, -3s) infinite alternate,
+      breathe 7s ease-in-out infinite alternate;
   }
 
   [data-plate='columns'] {
-    --lag: -6.5s;
+    --lag: -4.5s;
   }
 
   [data-plate='gutter'] {
-    --lag: -8.5s;
+    --lag: -6s;
   }
 
   [data-plate='widescreen'] {
-    --lag: -10.5s;
+    --lag: -7.5s;
   }
 
   [data-plate='column'] i:last-child {
-    --breath: 1.024;
+    --breath: 0.92;
   }
 
   [data-plate='gutter'] i:last-child {
-    --breath: 0.976;
+    --breath: 1.09;
   }
 
   [data-plate='widescreen'] i:last-child {
-    --breath: 0.972;
+    --breath: 0.9;
     transform-origin: 50% 50%;
   }
 
   .weave i:first-child {
-    animation: drift 10s ease-in-out -5s infinite alternate;
+    --drift: clamp(10px, 2.2vw, 32px);
+    animation: drift 6s ease-in-out -3s infinite alternate;
   }
 
   .weave i:last-child {
-    animation: drift-across 14s ease-in-out -7s infinite alternate;
+    --drift: clamp(12px, 3vw, 44px);
+    animation: drift-across 8s ease-in-out -4s infinite alternate;
   }
 
   /* Each of Gerstner's grids comes forward in turn. */
   .gerstner i {
-    animation: surface 15s ease-in-out calc(var(--n) * -3s) infinite;
+    animation: surface 10s ease-in-out calc(var(--n) * -2s) infinite;
   }
 
   @supports (animation-timeline: view()) {
@@ -755,7 +759,7 @@ figcaption {
 
     .six i {
       animation:
-        drift 7s ease-in-out var(--lag) infinite alternate,
+        drift 4s ease-in-out var(--lag) infinite alternate,
         step linear backwards;
       animation-timeline: auto, --steps;
       animation-range: normal, cover 8% cover 46%;
@@ -763,8 +767,8 @@ figcaption {
 
     .shift i:last-child {
       animation:
-        drift 9s ease-in-out var(--lag, -4.5s) infinite alternate,
-        breathe 13s ease-in-out infinite alternate,
+        drift 6s ease-in-out var(--lag, -3s) infinite alternate,
+        breathe 7s ease-in-out infinite alternate,
         shift linear backwards;
       animation-timeline: auto, auto, view();
       animation-range: normal, normal, cover 8% cover 46%;
@@ -800,11 +804,11 @@ figcaption {
 
 @keyframes drift-across {
   from {
-    transform: translateX(-12px);
+    transform: translateX(calc(var(--drift, 12px) * -1));
   }
 
   to {
-    transform: translateX(12px);
+    transform: translateX(var(--drift, 12px));
   }
 }
 
