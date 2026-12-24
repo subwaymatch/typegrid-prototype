@@ -259,6 +259,139 @@
   aspect-ratio: 1160 / 680;
 }
 
+.basket {
+  aspect-ratio: 1160 / 660;
+}
+
+.modules {
+  aspect-ratio: 1160 / 475;
+}
+
+.echo {
+  height: clamp(300px, 50vw, 800px);
+}
+
+.figure-ground {
+  aspect-ratio: 1160 / 706;
+}
+
+.pixels {
+  aspect-ratio: 1160 / 760;
+}
+
+.drum {
+  aspect-ratio: 1160 / 760;
+}
+
+.rosettes {
+  aspect-ratio: 1160 / 860;
+}
+
+.noon {
+  --gutter: var(--tg-gutter);
+  height: calc((100cqw - var(--tg-gutter)) * 0.66);
+  background: var(--pale-red);
+}
+
+.lens {
+  aspect-ratio: 1160 / 640;
+}
+
+.concertina {
+  aspect-ratio: 1160 / 520;
+}
+
+.engraving {
+  height: clamp(220px, 40vw, 640px);
+  background: var(--teal);
+}
+
+.hours {
+  aspect-ratio: 1160 / 660;
+}
+
+/* Room ---------------------------------------------------------------------------------------- */
+
+/* Five sheets around one viewpoint: the far wall, then above, below, left and right of it. */
+.room {
+  --deep: 74vw;
+  position: relative;
+  height: clamp(280px, 56vw, 900px);
+  perspective: 58vw;
+  perspective-origin: 36% 40%;
+}
+
+.room i {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  overflow: clip;
+  font-style: normal;
+  font-weight: 600;
+  line-height: var(--capitals);
+  letter-spacing: -0.045em;
+}
+
+.room i::before {
+  content: attr(data-letter);
+}
+
+.room i:nth-child(1) {
+  inset: 0;
+  font-size: 32vw;
+  background: var(--paper);
+  transform: translateZ(calc(var(--deep) * -1));
+}
+
+.room i:nth-child(2) {
+  inset: 0 0 auto;
+  height: var(--deep);
+  font-size: 26vw;
+  background: var(--teal);
+  transform: rotateX(-90deg);
+  transform-origin: 50% 0;
+}
+
+.room i:nth-child(3) {
+  inset: auto 0 0;
+  height: var(--deep);
+  font-size: 29vw;
+  background: var(--red);
+  transform: rotateX(90deg);
+  transform-origin: 50% 100%;
+}
+
+.room i:nth-child(4) {
+  inset: 0 auto 0 0;
+  width: var(--deep);
+  font-size: 20vw;
+  background: var(--pale-red);
+  transform: rotateY(90deg);
+  transform-origin: 0 50%;
+}
+
+.room i:nth-child(5) {
+  inset: 0 0 0 auto;
+  width: var(--deep);
+  font-size: 20vw;
+  color: var(--paper);
+  background: var(--ink);
+  transform: rotateY(-90deg);
+  transform-origin: 100% 50%;
+}
+
+/* Sleeves -------------------------------------------------------------------------------------- */
+
+.sleeve--solo .waits {
+  opacity: 0.22;
+}
+
+.sleeve--beat .off {
+  transform: rotate(18deg);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
 /* Counters ---------------------------------------------------------------------------------- */
 
 :is(.counters, .search, .marks) {
@@ -491,6 +624,69 @@
     animation: glow-line 3.6s ease-in-out calc(var(--i) * -0.26s) infinite alternate;
   }
 
+  .room.is-near {
+    animation: look-around 16s ease-in-out -3s infinite alternate;
+  }
+
+  .sleeve--loud .beats {
+    transform-origin: 130px 130px;
+    animation: thump 1.5s ease-in-out infinite alternate;
+  }
+
+  .sleeve--quiet .wanders {
+    animation: stray 13s ease-in-out infinite alternate;
+  }
+
+  .sleeve--slow .crosses {
+    --drift: 74px;
+    animation: drift-across 12s ease-in-out infinite alternate;
+  }
+
+  .sleeve--fast .runs {
+    --drift: 46px;
+    animation: drift-across 1.6s ease-in-out calc(var(--i) * -0.32s) infinite alternate;
+  }
+
+  .sleeve--33 .sways,
+  .sleeve--duet .meets {
+    --drift: 9px;
+    animation: drift-across 4s ease-in-out calc(var(--i, 0) * -4s) infinite alternate;
+  }
+
+  .sleeve--duet .meets {
+    --drift: 24px;
+  }
+
+  /* The letter moves and the edge between its two colours stays where it is. */
+  .sleeve--a .huge {
+    --drift: 22px;
+    animation: drift-across 7s ease-in-out infinite alternate;
+  }
+
+  .sleeve--b .huge {
+    --drift: 16px;
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+
+  .sleeve--45 .rolls {
+    --drift: 16px;
+    animation: drift-across 3.2s ease-in-out infinite alternate;
+  }
+
+  .sleeve--solo .plays {
+    --drift: 14px;
+    animation: drift 1.8s ease-in-out infinite alternate;
+  }
+
+  .sleeve--beat .off {
+    animation: off-beat 2.4s ease-in-out infinite alternate;
+  }
+
+  .sleeve--encore .rings-out {
+    transform-origin: 130px 114px;
+    animation: thump 2.6s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+  }
+
   .leaf .leans {
     animation: lean 3.4s ease-in-out infinite alternate;
   }
@@ -507,6 +703,46 @@
 
 .leaf .leans {
   transform: rotate(24deg);
+}
+
+@keyframes look-around {
+  to {
+    perspective-origin: 66% 58%;
+  }
+}
+
+@keyframes thump {
+  from {
+    transform: scale(0.95);
+  }
+
+  to {
+    transform: scale(1.05);
+  }
+}
+
+@keyframes stray {
+  40% {
+    transform: translate(190px, 60px);
+  }
+
+  70% {
+    transform: translate(70px, 150px);
+  }
+
+  to {
+    transform: translate(216px, 178px);
+  }
+}
+
+@keyframes off-beat {
+  from {
+    transform: rotate(-6deg);
+  }
+
+  to {
+    transform: rotate(38deg) translateY(-4px);
+  }
 }
 
 @keyframes day {

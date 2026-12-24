@@ -3,7 +3,7 @@
 
 export const RED = '#ee4432'
 export const TEAL = '#10decd'
-const PALE_RED = '#fbd0cb'
+export const PALE_RED = '#fbd0cb'
 const PALE_TEAL = '#c3f6f2'
 export const INK = '#111'
 export const PAPER = '#fff'
@@ -24,7 +24,7 @@ function svg(name, attributes = {}) {
 }
 
 // Where the page's columns fall inside a canvas as wide as the window.
-function pageColumns(context, width) {
+export function pageColumns(context, width) {
   const row = context.canvas.parentElement.clientWidth
   return { step: row / 12, left: (width - row) / 2 }
 }
@@ -109,6 +109,27 @@ export function canvas(selector, paint, time = 4) {
   })
 }
 
+// The pointer while it is over an element, and otherwise a point that wanders by itself.
+// It is followed at a distance, so that it never jumps, and equally fast at any frame rate.
+export function follow(selector, wander) {
+  const element = document.querySelector(selector)
+  let pointer = null
+  let target = null
+  let last = 0
+  element?.addEventListener('pointermove', (event) => {
+    const box = element.getBoundingClientRect()
+    pointer = [event.clientX - box.left, event.clientY - box.top]
+  })
+  element?.addEventListener('pointerleave', () => (pointer = null))
+  return (time) => {
+    const part = 1 - Math.exp((last - time) * 4)
+    last = time
+    const goal = pointer ?? wander(element.clientWidth, element.clientHeight, time)
+    target = target ? target.map((value, axis) => value + (goal[axis] - value) * part) : goal
+    return target
+  }
+}
+
 // Fold: a chequerboard whose columns close up around a line that wanders from side to side.
 canvas('.fold', (context, width, height, time) => {
   const rows = 12
@@ -161,21 +182,13 @@ canvas('.halftone', (context, width, height, time) => {
 
 // Needles: every line turns to face the pointer, or a slow wandering point when there is none.
 {
-  const element = document.querySelector('.needles')
-  let pointer = null
-  let target = null
-  element?.addEventListener('pointermove', (event) => {
-    const box = element.getBoundingClientRect()
-    pointer = [event.clientX - box.left, event.clientY - box.top]
-  })
-  element?.addEventListener('pointerleave', () => (pointer = null))
+  const point = follow('.needles', (width, height, time) => [
+    width * (0.5 + 0.34 * Math.sin(time * 0.43)),
+    height * (0.5 + 0.34 * Math.sin(time * 0.71 + 1)),
+  ])
 
   canvas('.needles', (context, width, height, time) => {
-    const goal = pointer ?? [
-      width * (0.5 + 0.34 * Math.sin(time * 0.43)),
-      height * (0.5 + 0.34 * Math.sin(time * 0.71 + 1)),
-    ]
-    target = target ? target.map((value, axis) => value + (goal[axis] - value) * 0.06) : goal
+    const target = point(time)
     const columns = width > 700 ? 36 : 14
     const pitch = width / columns
     const rows = Math.ceil(height / pitch)
