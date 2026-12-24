@@ -14,6 +14,8 @@
   --paper: #fff;
   --red: #ee4432;
   --teal: #10decd;
+  --pale-red: #fbd0cb;
+  --pale-teal: #c3f6f2;
 
   --text: 17px;
   --line: 25px;
@@ -43,6 +45,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font: 400 var(--text) / var(--line) 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -70,9 +73,10 @@ p {
   text-wrap: pretty;
 }
 
-/* A subhead is the first line of its text, set the same. */
+/* A subhead is the first line of its text, set the same but semibold. */
 h3 {
   font: inherit;
+  font-weight: 600;
 }
 
 img,
@@ -185,6 +189,11 @@ button:hover {
 
 .plate__text {
   margin-bottom: var(--near);
+}
+
+.photo {
+  display: block;
+  overflow: clip;
 }
 
 /* Rows sit as far apart as columns do. */
@@ -320,6 +329,246 @@ figcaption {
   margin-top: 14px;
 }
 
+/* Letters ----------------------------------------------------------------------- */
+
+/* Each letter is far larger than its module, and is printed once in red and once in teal. */
+.letters {
+  row-gap: var(--tg-gutter);
+}
+
+.letters i {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+  font-style: normal;
+}
+
+.letters i::before,
+.letters i::after {
+  content: attr(data-letter);
+  position: absolute;
+  top: var(--y);
+  left: var(--x);
+  color: var(--red);
+  font-size: calc(var(--size) * 1cqw);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0;
+  mix-blend-mode: multiply;
+}
+
+.letters i::after {
+  color: var(--teal);
+  translate: 7cqw 6cqw;
+}
+
+/* Arches ------------------------------------------------------------------------- */
+
+/*
+ * The column edges, measured from the middle of the page, are the radii of the rings.
+ * One mask draws the rings above the centre line and the bars below it; a single sweep
+ * of colour turns behind it.
+ */
+.arches {
+  --k: calc(100cqw / 1160);
+  position: relative;
+  aspect-ratio: 1160 / 860;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.arches i {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(580 * var(--k)) calc(580 * var(--k)) 0 0;
+  mask-image:
+    repeating-radial-gradient(
+      circle at 50% calc(580 * var(--k)),
+      transparent 0 calc(20 * var(--k) - 0.5px),
+      #000 calc(20 * var(--k) + 0.5px) calc(80 * var(--k) - 0.5px),
+      transparent calc(80 * var(--k) + 0.5px) calc(100 * var(--k))
+    ),
+    repeating-linear-gradient(90deg, #000 0 calc(60 * var(--k)), transparent 0 calc(100 * var(--k)));
+  mask-repeat: no-repeat;
+  mask-position:
+    0 0,
+    0 calc(580 * var(--k));
+  mask-size:
+    100% calc(580 * var(--k)),
+    100% calc(280 * var(--k));
+}
+
+.arches i::before {
+  content: '';
+  position: absolute;
+  top: calc(580 * var(--k) - 80cqw);
+  left: -30cqw;
+  width: 160cqw;
+  height: 160cqw;
+  background: conic-gradient(
+    rgb(16 222 205 / 0),
+    rgb(16 222 205 / 0.12) 5%,
+    rgb(16 222 205 / 0.5) 13%,
+    rgb(16 222 205 / 0.88) 20%,
+    var(--teal) 25%,
+    rgb(16 222 205 / 0.88) 30%,
+    rgb(16 222 205 / 0.5) 37%,
+    rgb(16 222 205 / 0.12) 45%,
+    rgb(16 222 205 / 0) 50%,
+    rgb(238 68 50 / 0) 50%,
+    rgb(238 68 50 / 0.12) 55%,
+    rgb(238 68 50 / 0.5) 63%,
+    rgb(238 68 50 / 0.88) 70%,
+    var(--red) 75%,
+    rgb(238 68 50 / 0.88) 80%,
+    rgb(238 68 50 / 0.5) 87%,
+    rgb(238 68 50 / 0.12) 95%,
+    rgb(238 68 50 / 0)
+  );
+}
+
+/* The full width of the window. Inside, 100cqw is still the width of a row. */
+.plate--bleed {
+  container-type: inline-size;
+}
+
+.bleed {
+  display: block;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: clip;
+}
+
+/* Two grids, as light -------------------------------------------------------------- */
+
+/*
+ * The full width of the window. A row is twelve columns and twelve gutters wide, so a
+ * twelfth of it is one step of the grid. Red has four bars to a step, in line with the
+ * page; teal is the same grid at a slightly different scale.
+ */
+.night {
+  --step: calc(100cqw / 12);
+  position: relative;
+  height: clamp(420px, 52vw, 760px);
+  isolation: isolate;
+  background: var(--ink);
+}
+
+.night i {
+  position: absolute;
+  inset: -12% -12vw;
+  background-image: linear-gradient(90deg, var(--c) 60%, transparent 0);
+  background-position: calc(62vw - 50cqw + var(--tg-gutter) / 2) 0;
+  background-size: calc(var(--step) / var(--bars, 4)) 100%;
+  mix-blend-mode: screen;
+}
+
+.night i:first-child {
+  --c: var(--red);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 18%,
+    rgb(0 0 0 / 0.2) 32%,
+    rgb(0 0 0 / 0.7) 48%,
+    #000 60%,
+    rgb(0 0 0 / 0.7) 69%,
+    rgb(0 0 0 / 0.2) 78%,
+    transparent 86%
+  );
+}
+
+.night i:last-child {
+  --c: var(--teal);
+  scale: 0.94 1;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 15%,
+    rgb(0 0 0 / 0.2) 22%,
+    rgb(0 0 0 / 0.7) 31%,
+    #000 40%,
+    rgb(0 0 0 / 0.7) 52%,
+    rgb(0 0 0 / 0.2) 68%,
+    transparent 82%
+  );
+}
+
+@media (max-width: 767px) {
+  .night {
+    --bars: 2;
+  }
+}
+
+/* Paper and screen ----------------------------------------------------------------- */
+
+.duo {
+  row-gap: calc(var(--line) * 2);
+}
+
+/* Two discs cut from the grid. Ink subtracts light, so there the overlap darkens; light adds. */
+.discs {
+  --k: calc(100cqw / 560);
+  position: relative;
+  aspect-ratio: 1;
+  overflow: clip;
+  isolation: isolate;
+  container-type: inline-size;
+}
+
+.discs--light {
+  background: var(--ink);
+}
+
+.discs i {
+  position: absolute;
+  width: 69cqw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c) 0 calc(23 * var(--k)),
+    transparent 0 calc(33.1 * var(--k))
+  );
+  mix-blend-mode: multiply;
+}
+
+.discs--light i {
+  mix-blend-mode: screen;
+}
+
+.discs i:first-child {
+  --c: var(--red);
+  top: 4%;
+  left: 4%;
+}
+
+.discs i:last-child {
+  --c: var(--teal);
+  right: 4%;
+  bottom: 4%;
+  rotate: 90deg;
+}
+
+/* Quarter circles ------------------------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.tiles i {
+  aspect-ratio: 1;
+  border-radius: 100% 0 0;
+  background: var(--c);
+  transform: rotate(var(--turn));
+}
+
+.tiles i:hover {
+  transform: rotate(calc(var(--turn) + 90deg));
+}
+
 /* A short history of the grid system --------------------------------------------- */
 
 /* Text in the first four columns, figures in the other eight. */
@@ -338,8 +587,17 @@ figcaption {
   margin-top: clamp(56px, 6vw, 88px);
 }
 
-.chapter__text p + :is(p, h3) {
+.chapter__text p + p {
   margin-top: var(--line);
+}
+
+.history p + h3,
+.entries h3 {
+  margin-top: 32px;
+}
+
+.history h3 + p {
+  margin-top: 12px;
 }
 
 /* Sheets of paper, seen flat. */
@@ -366,27 +624,48 @@ figcaption {
   );
 }
 
+/* A still shape, with a band of colour behind it that is free to travel. */
+.block,
+.fields,
+.asymmetric i:first-child {
+  overflow: clip;
+}
+
+.block::before,
+.fields::before,
+.asymmetric i:first-child::before {
+  content: '';
+  position: absolute;
+  inset: -35% 0;
+  background: linear-gradient(
+    to bottom,
+    rgb(238 68 50 / 0.06),
+    rgb(238 68 50 / 0.14) 20%,
+    var(--red) 57%,
+    rgb(238 68 50 / 0.34) 80%,
+    rgb(238 68 50 / 0.1)
+  );
+}
+
 /* One ninth inside and above, two ninths outside and below. */
 .block {
   inset: calc(100% / 9) calc(200% / 9) calc(200% / 9) calc(100% / 9);
-  background: var(--red);
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12), #000 62%, rgb(0 0 0 / 0.3));
 }
 
 .block--lines {
-  background: linear-gradient(90deg, var(--red) 46.5%, transparent 0 53.5%, var(--red) 0);
-  mask-image: repeating-linear-gradient(
-    to bottom,
-    #000 0 calc(100% / 42 * 0.55),
-    transparent 0 calc(100% / 42)
-  );
+  mask-image:
+    linear-gradient(90deg, #000 46.5%, transparent 0 53.5%, #000 0),
+    repeating-linear-gradient(to bottom, #000 0 calc(100% / 42 * 0.55), transparent 0 calc(100% / 42));
+  mask-composite: intersect;
+}
+
+.block--lines::before {
+  background: linear-gradient(to bottom, rgb(238 68 50 / 0.4) 20%, var(--red) 52%, rgb(238 68 50 / 0.4) 82%);
 }
 
 .asymmetric i:nth-child(1) {
   inset: 0 auto 0 33.3%;
   width: 7%;
-  background: var(--red);
-  mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / 0.1));
 }
 
 .asymmetric i:nth-child(2) {
@@ -409,9 +688,8 @@ figcaption {
 
 .fields {
   inset: 5% 7%;
-  background: repeating-linear-gradient(90deg, var(--red) 0 22%, transparent 0 26%);
   mask-image:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.14), #000 62%, rgb(0 0 0 / 0.4)),
+    repeating-linear-gradient(90deg, #000 0 22%, transparent 0 26%),
     repeating-linear-gradient(to bottom, #000 0 17.6%, transparent 0 20.6%);
   mask-composite: intersect;
 }
@@ -450,26 +728,31 @@ figcaption {
 .reflow i {
   aspect-ratio: 3 / 2;
   background: var(--red);
+  opacity: calc(var(--i) / 6);
 }
 
 .reflow i:nth-child(1) {
-  opacity: 0.16;
+  --i: 1;
 }
 
 .reflow i:nth-child(2) {
-  opacity: 0.32;
+  --i: 2;
 }
 
 .reflow i:nth-child(3) {
-  opacity: 0.5;
+  --i: 3;
 }
 
 .reflow i:nth-child(4) {
-  opacity: 0.68;
+  --i: 4;
 }
 
 .reflow i:nth-child(5) {
-  opacity: 0.84;
+  --i: 5;
+}
+
+.reflow i:nth-child(6) {
+  --i: 6;
 }
 
 /* The libraries, stacked without gaps so that where they agree, their columns join up. */
@@ -507,12 +790,8 @@ figcaption {
 
 .entries article {
   display: grid;
-  grid-template-rows: 80px auto auto;
+  grid-template-rows: 50px auto auto;
   align-content: start;
-}
-
-.entries h3 {
-  margin-top: 18px;
 }
 
 .entries img,
@@ -752,6 +1031,105 @@ figcaption {
     animation: surface 10s ease-in-out calc(var(--n) * -2s) infinite;
   }
 
+  .letters i::before {
+    animation: register 7s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
+  }
+
+  .letters i::after {
+    animation: register 9s ease-in-out calc(var(--i) * -2.3s) infinite alternate-reverse;
+  }
+
+  .arches i::before {
+    animation: turn 24s linear infinite;
+  }
+
+  .night i:first-child {
+    --drift: 4%;
+    animation: drift 9s ease-in-out -3s infinite alternate;
+  }
+
+  .night i:last-child {
+    --drift: -5%;
+    animation:
+      drift 11s ease-in-out -6s infinite alternate,
+      beat 18s ease-in-out infinite alternate;
+  }
+
+  .discs i:first-child {
+    animation: turn 60s linear infinite;
+  }
+
+  .discs i:last-child {
+    animation: turn 80s linear infinite reverse;
+  }
+
+  .entries :is(img, svg) {
+    --drift: 4px;
+    animation: drift 3.5s ease-in-out infinite alternate;
+  }
+
+  .entries article:nth-child(even) :is(img, svg) {
+    animation-delay: -3.5s;
+  }
+
+  .tiles i {
+    transition: transform 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+    animation: quarter-turns 32s cubic-bezier(0.5, 0, 0.1, 1) var(--when) infinite;
+  }
+
+  .photo img {
+    animation: approach 14s ease-in-out infinite alternate;
+  }
+
+  .photo:nth-child(even) img {
+    animation-direction: alternate-reverse;
+  }
+
+  .block::before,
+  .fields::before {
+    --drift: 9%;
+    animation: drift 5s ease-in-out -2s infinite alternate;
+  }
+
+  .fields::before {
+    animation-duration: 6s;
+  }
+
+  .asymmetric i:first-child::before {
+    --drift: 14%;
+    animation: drift 7s ease-in-out infinite alternate-reverse;
+  }
+
+  .asymmetric i:nth-child(2) {
+    transform-origin: 0 50%;
+    animation: shorten 7s ease-in-out infinite alternate;
+  }
+
+  /* The same block lights up at the same moment in all three widths. */
+  .reflow i {
+    animation: light-up 7.2s ease-in-out calc(var(--i) * 0.6s - 7.2s) infinite;
+  }
+
+  .lib i {
+    animation: glow 3.6s ease-in-out calc(var(--row) * 0.32s - 8s) infinite alternate;
+  }
+
+  .mark path {
+    --apart: -0.07px;
+    animation: breathe-apart 5s ease-in-out infinite alternate;
+  }
+
+  .mark path:last-child {
+    --apart: 0.07px;
+  }
+
+  /* Nothing moves while it is out of sight. */
+  [data-art]:not(.is-near) :is(i, img, svg, path),
+  [data-art]:not(.is-near) i::before,
+  [data-art]:not(.is-near) i::after {
+    animation-play-state: paused;
+  }
+
   @supports (animation-timeline: view()) {
     .steps {
       view-timeline: --steps;
@@ -781,9 +1159,49 @@ figcaption {
     }
 
     .mark path {
-      animation: close linear backwards;
-      animation-timeline: --mark;
-      animation-range: entry 25% entry 100%;
+      animation:
+        breathe-apart 5s ease-in-out infinite alternate,
+        close linear backwards;
+      animation-timeline: auto, --mark;
+      animation-range: normal, entry 25% entry 100%;
+    }
+
+    .lib i {
+      animation:
+        glow 3.6s ease-in-out calc(var(--row) * 0.32s - 8s) infinite alternate,
+        wipe linear backwards;
+      animation-timeline: auto, view();
+      animation-range: normal, entry 0% cover 30%;
+    }
+
+    /* Words and small things rise into place. */
+    .history h2,
+    .plate__text p,
+    .chapter__text > *,
+    .chapter > p,
+    .chapter > div > :is(h3, p),
+    .entries article,
+    figcaption,
+    .colophon__text p {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+
+    /* The first text may already be on the screen, so it settles as soon as it is all in view. */
+    .intro {
+      view-timeline: --intro;
+    }
+
+    .intro p {
+      animation: rise linear backwards;
+      animation-timeline: --intro;
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Only the part that runs on its own stops out of sight. The part tied to scrolling must not. */
+    [data-art]:not(.is-near) :is(.lib i, path) {
+      animation-play-state: paused, running;
     }
 
     .mark path:last-child {
@@ -827,6 +1245,125 @@ figcaption {
 @keyframes breathe {
   to {
     scale: var(--breath, 1) 1;
+  }
+}
+
+/* A small change of scale moves the interference a long way. */
+@keyframes beat {
+  from {
+    scale: 0.9 1;
+  }
+
+  to {
+    scale: 1.08 1;
+  }
+}
+
+@keyframes approach {
+  from {
+    transform: scale(1.005);
+  }
+
+  to {
+    transform: scale(1.09) translate(0.8%, -1.2%);
+  }
+}
+
+@keyframes shorten {
+  to {
+    scale: 0.78 1;
+  }
+}
+
+@keyframes light-up {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes glow {
+  from {
+    opacity: 0.55;
+  }
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 60% 0 0);
+  }
+
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes breathe-apart {
+  from {
+    translate: 0;
+  }
+
+  to {
+    translate: 0 var(--apart);
+  }
+}
+
+@keyframes register {
+  from {
+    transform: translate(-3cqw, -2cqw);
+  }
+
+  to {
+    transform: translate(4cqw, 3cqw);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Four quarter turns with a long rest after each. */
+@keyframes quarter-turns {
+  0%,
+  20% {
+    rotate: 0deg;
+  }
+
+  25%,
+  45% {
+    rotate: 90deg;
+  }
+
+  50%,
+  70% {
+    rotate: 180deg;
+  }
+
+  75%,
+  95% {
+    rotate: 270deg;
+  }
+
+  100% {
+    rotate: 360deg;
   }
 }
 

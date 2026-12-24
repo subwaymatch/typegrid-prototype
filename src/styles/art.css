@@ -1,0 +1,450 @@
+/*
+ * The decorative plates.
+ *
+ * Each is drawn in units of a 1160px page (--u) or in steps of the real grid (--p, one
+ * column and one gutter), so it scales with the row it stands in. To remove one, delete its
+ * section from index.html and its block here.
+ */
+
+.art {
+  container-type: inline-size;
+}
+
+.art > * {
+  --u: calc(100cqw / 1160);
+  --p: calc((100cqw + var(--tg-gutter)) / 12);
+  position: relative;
+  display: block;
+  width: 100%;
+  isolation: isolate;
+}
+
+/* Reels -------------------------------------------------------------------------- */
+
+/*
+ * The name fills the row and is cut into twelve strips, each on a tape three colours long.
+ * The line is just tall enough to hold the descenders, so no letter crosses into the next colour.
+ */
+.reels {
+  --line-height: 1.17em;
+  height: calc(var(--line-height) * 2);
+  font-size: calc(312 * var(--u));
+  font-weight: 600;
+  line-height: 1.17;
+  letter-spacing: -0.045em;
+}
+
+.reels i {
+  position: absolute;
+  top: 0;
+  left: calc(var(--n) * 100cqw / 12);
+  width: calc(100cqw / 12 + 0.6px);
+  height: 100%;
+  overflow: clip;
+  font-style: normal;
+}
+
+.reels i::before {
+  content: 'typegrid\a typegrid\a typegrid\a typegrid\a typegrid';
+  position: absolute;
+  top: -0.09em;
+  left: calc(var(--n) * -100cqw / 12);
+  width: 110cqw;
+  white-space: pre;
+  color: transparent;
+  background: linear-gradient(var(--red) 0 33.33%, var(--teal) 0 66.66%, var(--ink) 0) 0 0 / 100%
+    calc(var(--line-height) * 3);
+  background-clip: text;
+}
+
+/* Pendulum ------------------------------------------------------------------------ */
+
+.pendulum {
+  aspect-ratio: 1160 / 640;
+}
+
+.pendulum i {
+  position: absolute;
+  top: 0;
+  left: calc(var(--n) * var(--p));
+  width: calc(var(--p) - var(--tg-gutter));
+  height: 100%;
+  container-type: size;
+  mix-blend-mode: multiply;
+}
+
+.pendulum i::before,
+.pendulum i::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--red);
+  mix-blend-mode: multiply;
+  transform: translateY(calc((100cqh - 100cqw) * var(--n) / 11));
+}
+
+.pendulum i::after {
+  background: var(--teal);
+  transform: translateY(calc((100cqh - 100cqw) * (11 - var(--n)) / 11));
+}
+
+/* Fold ----------------------------------------------------------------------------- */
+
+.fold {
+  height: clamp(320px, 46vw, 720px);
+}
+
+/* Alphabet ------------------------------------------------------------------------- */
+
+.alphabet {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(48 * var(--u)) var(--tg-gutter);
+}
+
+.alphabet i {
+  position: relative;
+  height: calc(150 * var(--u));
+  contain: layout size;
+}
+
+.alphabet i::before {
+  content: attr(data-letter);
+  position: absolute;
+  left: 50%;
+  font-size: calc(114 * var(--u));
+  font-style: normal;
+  font-weight: calc(100 + 500 * var(--n) / 35);
+  line-height: calc(150 * var(--u));
+  letter-spacing: 0;
+  translate: -50%;
+}
+
+/* Layouts --------------------------------------------------------------------------- */
+
+.layouts {
+  height: calc(var(--p) * 6 - var(--tg-gutter));
+  overflow: clip;
+}
+
+.layouts i {
+  position: absolute;
+  top: calc(var(--y) * var(--p));
+  left: calc(var(--x) * var(--p));
+  width: calc(var(--w) * var(--p) - var(--tg-gutter));
+  height: calc(var(--h) * var(--p) - var(--tg-gutter));
+  background: var(--c);
+  mix-blend-mode: multiply;
+}
+
+.layouts i:nth-child(3n + 1) {
+  --c: var(--red);
+}
+
+.layouts i:nth-child(3n + 2) {
+  --c: var(--teal);
+}
+
+.layouts i:nth-child(3n) {
+  --c: var(--pale-red);
+}
+
+.layouts i:nth-child(4) {
+  --c: var(--ink);
+}
+
+.layouts i:nth-child(n + 8) {
+  --c: var(--pale-teal);
+}
+
+/* Halftone --------------------------------------------------------------------------- */
+
+.halftone {
+  aspect-ratio: 1160 / 640;
+}
+
+/* Needles ----------------------------------------------------------------------------- */
+
+.needles {
+  height: clamp(360px, 48vw, 760px);
+  background: var(--red);
+}
+
+/* Arcs --------------------------------------------------------------------------------- */
+
+/* Angles in steps of a thirty-second of a turn, widths doubling, gaps as wide as the arc before. */
+.arcs {
+  aspect-ratio: 1160 / 760;
+  overflow: clip;
+}
+
+.arcs i {
+  --size: calc(2 * var(--outer) * var(--u));
+  position: absolute;
+  top: calc(400 * var(--u) - var(--size) / 2);
+  left: calc(620 * var(--u) - var(--size) / 2);
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  background: conic-gradient(
+    from var(--from),
+    var(--c, var(--ink)) var(--a),
+    transparent calc(var(--a) + 0.1deg) var(--b),
+    var(--c, var(--ink)) calc(var(--b) + 0.1deg) var(--d),
+    transparent calc(var(--d) + 0.1deg)
+  );
+  mask-image: radial-gradient(
+    closest-side,
+    transparent calc((var(--outer) - var(--width)) * var(--u)),
+    #000 calc((var(--outer) - var(--width)) * var(--u) + 0.7px)
+  );
+}
+
+.arcs i:nth-child(1) {
+  --outer: 62;
+  --width: 12;
+  --from: 0deg;
+  --a: 180deg;
+  --b: 225deg;
+  --d: 315deg;
+}
+
+.arcs i:nth-child(2) {
+  --outer: 98;
+  --width: 24;
+  --from: 45deg;
+  --a: 112.5deg;
+  --b: 180deg;
+  --d: 292.5deg;
+  --c: var(--red);
+}
+
+.arcs i:nth-child(3) {
+  --outer: 170;
+  --width: 48;
+  --from: 157.5deg;
+  --a: 90deg;
+  --b: 135deg;
+  --d: 247.5deg;
+}
+
+.arcs i:nth-child(4) {
+  --outer: 314;
+  --width: 96;
+  --from: 270deg;
+  --a: 101.25deg;
+  --b: 146.25deg;
+  --d: 191.25deg;
+  --c: var(--teal);
+}
+
+.arcs i:nth-child(5) {
+  --outer: 602;
+  --width: 192;
+  --from: 56.25deg;
+  --a: 78.75deg;
+  --b: 135deg;
+  --d: 180deg;
+}
+
+/* Blocks -------------------------------------------------------------------------------- */
+
+.blocks {
+  aspect-ratio: 1160 / 740;
+}
+
+/* Swatches -------------------------------------------------------------------------------- */
+
+.swatches {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.swatches i {
+  --column: mod(var(--n), 12);
+  --row: round(down, var(--n) / 12);
+  aspect-ratio: 1;
+  background: color-mix(
+    in oklab,
+    var(--paper) calc(var(--row) * 16%),
+    color-mix(in oklab, var(--teal) calc(var(--column) / 11 * 100%), var(--red))
+  );
+}
+
+/* Burst ------------------------------------------------------------------------------------ */
+
+.burst {
+  aspect-ratio: 1160 / 940;
+}
+
+/* The bars turn with a box of no size, so nothing invisible swings past the edge of the page. */
+.burst div {
+  --c: 238 68 50;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  mix-blend-mode: multiply;
+}
+
+.burst div:last-child {
+  --c: 16 222 205;
+  rotate: 15deg;
+}
+
+.burst i {
+  position: absolute;
+  bottom: 0;
+  left: calc(-30 * var(--u));
+  width: calc(60 * var(--u));
+  height: calc(460 * var(--u));
+  background: linear-gradient(
+    to top,
+    rgb(var(--c) / 0) 12%,
+    rgb(var(--c) / 0.3) 24%,
+    rgb(var(--c)) 48%,
+    rgb(var(--c) / 0.5) 72%,
+    rgb(var(--c) / 0.12) 90%,
+    rgb(var(--c) / 0)
+  );
+  transform: rotate(calc(var(--n) * 30deg));
+  transform-origin: 50% 100%;
+}
+
+/* Movement ----------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .reels i::before {
+    animation: reel 15s cubic-bezier(0.7, 0, 0.3, 1) calc(var(--n) * 0.09s - 1s) infinite;
+  }
+
+  .reels i:nth-child(even)::before {
+    animation-direction: reverse;
+  }
+
+  /* From ten swings a minute to twenty-one, so they all come back together each minute. */
+  .pendulum i::before,
+  .pendulum i::after {
+    animation: swing calc(30s / (10 + var(--n))) cubic-bezier(0.37, 0, 0.63, 1) -7s infinite alternate;
+  }
+
+  .pendulum i::after {
+    animation-direction: alternate-reverse;
+  }
+
+  .alphabet i::before {
+    animation: embolden 2.8s steps(9)
+      calc((mod(var(--n), 12) + round(down, var(--n) / 12) * 2) * 0.24s - 9s) infinite alternate;
+  }
+
+  /* Not before the first arrangement is in place, or the blocks fly in from outside the page. */
+  .layouts.is-moving i {
+    transition: 1.5s cubic-bezier(0.75, 0, 0.15, 1);
+    transition-property: top, left, width, height;
+  }
+
+  .arcs i {
+    animation: turn 70s linear infinite;
+  }
+
+  .arcs i:nth-child(even) {
+    animation-direction: reverse;
+  }
+
+  .arcs i:nth-child(1) {
+    animation-duration: 18s;
+  }
+
+  .arcs i:nth-child(2) {
+    animation-duration: 26s;
+  }
+
+  .arcs i:nth-child(3) {
+    animation-duration: 36s;
+  }
+
+  .arcs i:nth-child(4) {
+    animation-duration: 50s;
+  }
+
+  .swatches i {
+    animation: glow 3s ease-in-out
+      calc((mod(var(--n), 12) + round(down, var(--n) / 12)) * 0.3s - 12s) infinite alternate;
+  }
+
+  .burst div {
+    animation: turn 48s linear infinite;
+  }
+
+  .burst div:last-child {
+    animation-duration: 64s;
+    animation-direction: reverse;
+  }
+
+  [data-art]:not(.is-near) :is(i, div),
+  [data-art]:not(.is-near) i::before,
+  [data-art]:not(.is-near) i::after {
+    animation-play-state: paused;
+  }
+}
+
+/* Three moves of one line each. The rests are symmetrical, so tapes running both ways stop together. */
+@keyframes reel {
+  0%,
+  9% {
+    transform: translateY(0);
+  }
+
+  24.3%,
+  42.3% {
+    transform: translateY(calc(var(--line-height) * -1));
+  }
+
+  57.7%,
+  75.7% {
+    transform: translateY(calc(var(--line-height) * -2));
+  }
+
+  91%,
+  100% {
+    transform: translateY(calc(var(--line-height) * -3));
+  }
+}
+
+@keyframes swing {
+  from {
+    transform: translateY(0);
+  }
+
+  to {
+    transform: translateY(calc(100cqh - 100cqw));
+  }
+}
+
+/* A sine in small steps. Each step sets a letter again, so there are only as many as the eye needs. */
+@keyframes embolden {
+  0% {
+    font-weight: 100;
+  }
+
+  25% {
+    font-weight: 173;
+  }
+
+  50% {
+    font-weight: 350;
+  }
+
+  75% {
+    font-weight: 527;
+  }
+
+  100% {
+    font-weight: 600;
+  }
+}

@@ -16,17 +16,25 @@ desktop those bars are the page's real columns. Everything after it divides the 
   its real proportions and sixteen CSS grid libraries drawn to one scale.
 - **The mark**, eight columns wide.
 
+Between and after those come the decorative plates, all drawn from the same columns and colours:
+letters, light, arches, discs, quarter circles, reels, pendulum, fold, alphabet, layouts, halftone,
+needles, arcs, blocks, swatches and burst. Each is one commented `<section>` in `index.html` and can be
+deleted on its own. *Fold* follows Bridget Riley's *Movement in Squares* (1961) and *Arcs* follows Josef
+Müller-Brockmann's Beethoven poster (1955).
+
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
 colour, red and teal only for the grid and the mark, and every element starting on a column line.
 "Show the grid" in the masthead, or the `G` key, lays the twelve columns over the page.
 
 ## How it is built
 
-- [Vite](https://vite.dev) with plain HTML and CSS, and a few lines of JavaScript for the grid overlay.
+- [Vite](https://vite.dev) with plain HTML and CSS. A few lines of JavaScript draw the grid overlay, and
+  `src/art.js` draws the plates that CSS cannot (fold, halftone, needles, blocks) on canvas.
 - `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties. The page
   links this exact file and offers it as a download.
 - Every bar is a CSS gradient. The bars part as they scroll in (CSS scroll-driven animation)
-  and then keep drifting very slowly, using only transforms. With reduced motion, everything is still.
+  and then keep drifting slowly. Every section moves a little on its own, and stops while it is off the
+  screen. With reduced motion, everything is still.
 - Inter (variable), self-hosted through Fontsource, in weights 400 and 600.
 - The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
   black and white with only the teal and red on the screens left in colour. A name and an
