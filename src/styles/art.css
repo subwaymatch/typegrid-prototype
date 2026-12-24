@@ -459,18 +459,20 @@
 }
 
 .halves i {
-  --edge: 100%;
+  --edge: 50%;
   --half: calc(var(--d) / 2);
   position: absolute;
   top: calc(var(--n) * var(--half));
   left: 0;
   width: calc(100cqw + var(--d) * 3);
-  height: calc(var(--half) + 0.5px);
+  height: calc(var(--half) + 1px);
   background:
     radial-gradient(circle at var(--half) var(--edge), var(--a) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) 0 0,
     radial-gradient(circle at var(--half) var(--edge), var(--b) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) var(--d) 0,
     radial-gradient(circle at var(--half) var(--edge), var(--e) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) calc(var(--d) * 2) 0;
-  background-size: calc(var(--d) * 3) 100%;
+  /* Twice the row's height, so that no edge of the drawing falls on an edge of the row. */
+  background-size: calc(var(--d) * 3) 200%;
+  background-repeat: repeat-x;
   --a: var(--red);
   --b: var(--teal);
   --e: var(--ink);
