@@ -1,34 +1,34 @@
 # Typegrid
 
-The website for Typegrid: a 12-column grid system without the bells and whistles, first
-released in 2013 and featured on
+A portfolio page for Typegrid, a 12-column grid system released in 2013 and featured on
 [Best of Behance](https://www.behance.net/gallery/9386529/Typegrid) on September 13, 2013.
 
-The page is a portfolio archive, designed in a minimal Swiss style and set on the grid it
-documents. It follows a few strict rules:
+## The page
 
-- Two type sizes: display (the poster) and one text size for everything else.
-- Two weights, regular and semibold. Semibold is only for titles and the first line of a
-  text column.
-- Three vertical axes: content starts at column 1, 5 or 9 and is set flush left. Every row
-  holds one size of type, so its columns start on the same line.
-- Vertical space comes in 24px units, the height of one line of text.
-- One text colour, with red as the only accent. No borders, boxes or filled buttons.
+It has one idea. The hero is the 2013 poster, twelve translucent bars over large type, and on
+desktop those bars are the page's real columns. Everything after it divides the same twelve again:
 
-It opens with the 2013 poster (large type under translucent red bars that fade out toward the
-top and bottom), followed by five sections: Get started, Playground, Ranges, Documentation
-and About. Each section puts its title and introduction in the first four columns and its
-content in the other eight.
+- **Six:** the poster's bar at twice the width, stepping down the page.
+- **Four:** the default grid in red with a second grid in teal over it, one of its four numbers
+  changed. Where they overlap, the two multiply.
+- **Three, two and one:** the 2013 site on three phones, two tablets and a laptop.
+- **The mark**, eight columns wide.
 
-## Stack
+A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
+colour, red and teal only for the grid and the mark, and every element starting on a column line.
+"Show the grid" in the masthead, or the `G` key, lays the twelve columns over the page.
 
-- [Vite](https://vite.dev) with plain HTML, CSS and a small ES module. No framework, no preprocessor.
-- `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties
-  (`--column-width`, `--columns`, `--gutter-width`, `--column-width-widescreen`). The site links
-  this exact file, and the Download links serve it.
-- Inter (variable) for text, in weights 400 and 600 only, and JetBrains Mono for code.
-  Both are self-hosted through Fontsource.
-- The logo is an inline SVG drawn on an 11 × 11 unit grid (`public/favicon.svg`).
+## How it is built
+
+- [Vite](https://vite.dev) with plain HTML and CSS, and a few lines of JavaScript for the grid overlay.
+- `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties. The page
+  links this exact file and offers it as a download.
+- Every bar is a CSS gradient. The movement is a CSS scroll-driven animation; browsers without
+  support, and visitors who prefer reduced motion, see the finished plates.
+- Inter (variable), self-hosted through Fontsource, in weights 400 and 600.
+- The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
+  black and white with only the teal and red on the screens left in colour. An email address
+  visible in one of them was painted out.
 
 ## Develop
 
@@ -40,25 +40,7 @@ npm install
 npm run dev
 ```
 
-## Build
+## Deploy
 
-```bash
-npm run build
-```
-
-The static site is written to `dist/`. Asset paths are relative, so it can be served from a
-domain root or from a sub-path.
-
-## Deploy to Cloudflare
-
-With Workers Builds connected to this repository, use `npm run build` as the build command and
-`npx wrangler deploy` as the deploy command. The Worker name in the dashboard must match `name`
-in `wrangler.jsonc`, which points Workers static assets at `dist/`.
-
-## Things to know
-
-- Press `G`, or use the Grid toggle in the header, to overlay the page's own 12 columns.
-- On desktop the poster bars are the page's real columns. On smaller screens they switch to
-  five bars and four gaps of equal width, as on the original poster.
-- The footer links to park.is. The 2013 footer listed an email address and typebig.com; both
-  were left out.
+Cloudflare Workers Builds runs `npm run build` and then `npx wrangler deploy` on `main`, and
+`npx wrangler preview` on other branches. `wrangler.jsonc` points Workers static assets at `dist/`.
