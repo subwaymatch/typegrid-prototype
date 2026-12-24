@@ -12,6 +12,8 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Four:** the default grid in red with a second grid in teal over it, one of its four numbers
   changed. Where they overlap, the two multiply.
 - **Three, two and one:** the 2013 site on three phones, two tablets and a laptop.
+- **A short history of the grid**, from ruled manuscripts to CSS Grid, with every figure drawn to
+  its real proportions and sixteen CSS grid libraries drawn to one scale.
 - **The mark**, eight columns wide.
 
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
@@ -29,6 +31,29 @@ colour, red and teal only for the grid and the mark, and every element starting 
 - The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
   black and white with only the teal and red on the screens left in colour. A name and an
   email address visible in one of them were painted out.
+
+## Sources for the history
+
+The library grids use the numbers in each project's own source: Blueprint (`grid.css`), 960.gs
+(`960.css`), BlueTrip (`screen.css`), Susy 1.0 (`_settings.scss`), 1140 CSS Grid (`1140.css`),
+Less Framework 4 (its site), Skeleton 1.2 (`skeleton.css`), Golden Grid System (`GGS.css`),
+Semantic.gs (`grid.less`), Bootstrap 1.0 and 2.0 (`preboot.less`, `variables.less`), Frameless
+(`frameless.less`), Foundation 2.1 (`grid.css`), Gumby (`_settings.scss`) and Neat 1.0 (`_grid.scss`).
+Fluid grids are drawn at their widest, and the Golden Grid System at 1140 pixels.
+
+- [Canons of page construction](https://en.wikipedia.org/wiki/Canons_of_page_construction)
+- [Gutenberg Bible](https://en.wikipedia.org/wiki/Gutenberg_Bible)
+- [Jan Tschichold](https://en.wikipedia.org/wiki/Jan_Tschichold)
+- [Neue Grafik](https://en.wikipedia.org/wiki/Neue_Grafik)
+- [Karl Gerstner's layout grid](https://ms-studio.net/notes/karl-gerstners-layout-grid/)
+- [Fluid Grids](https://alistapart.com/article/fluidgrids/) and
+  [Responsive Web Design](https://alistapart.com/article/responsive-web-design/), Ethan Marcotte
+- [Blueprint](https://en.wikipedia.org/wiki/Blueprint_(CSS_framework)),
+  [Bootstrap](https://getbootstrap.com/docs/4.0/about/history/) and
+  [Foundation](https://get.foundation/foundationturns5)
+- [CSS subgrid](https://web.dev/articles/css-subgrid)
+
+The logos are shown in black and white to identify the projects and belong to their owners.
 
 ## Develop
 

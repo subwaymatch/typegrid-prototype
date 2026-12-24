@@ -164,6 +164,282 @@
           />
         </div>
       </section>
+      <!-- A short history of the grid -->
+      <section class="history">
+        <div class="row">
+          <h2 class="poster__text">a short history<br />of the grid</h2>
+        </div>
+
+        <div class="row chapter">
+          <div class="chapter__text col-4 tablet-4">
+            <h3>Before 1500</h3>
+            <p>
+              Scribes ruled the page before they wrote on it, and placed the text by proportion rather than
+              measurement. One method, reconstructed centuries later by J. A. van de Graaf and made famous by Jan
+              Tschichold, divides the page into ninths. The text takes six and the margins share the rest.
+            </p>
+            <p>
+              Printing kept the habit. Gutenberg’s Bible, finished around 1455, sets two columns of 42 lines on a
+              page modeled on the manuscripts of its day.
+            </p>
+          </div>
+          <div class="col-8 tablet-8">
+            <div class="row pair">
+              <figure class="col-6 tablet-6 mobile-6">
+                <div class="sheet sheet--ninths" aria-hidden="true"><i class="block"></i></div>
+                <figcaption>A page in ninths</figcaption>
+              </figure>
+              <figure class="col-6 tablet-6 mobile-6">
+                <div class="sheet sheet--ninths" aria-hidden="true"><i class="block block--lines"></i></div>
+                <figcaption>Two columns, 42 lines</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="row chapter">
+          <div class="chapter__text col-4 tablet-4">
+            <h3>1928</h3>
+            <p>
+              Jan Tschichold published Die neue Typographie. He was 26, and he wanted asymmetric layouts, sans-serif
+              type and standard paper sizes in place of the centered page.
+            </p>
+            <h3>1958</h3>
+            <p>
+              In Zurich, Josef Müller-Brockmann, Richard Paul Lohse, Hans Neuburg and Carlo Vivarelli founded the
+              journal Neue Grafik and set it on four columns. Swiss designers were now dividing the page in both
+              directions, into fields that text and pictures could share. Müller-Brockmann wrote the method down in
+              Grid Systems in Graphic Design, in 1981.
+            </p>
+          </div>
+          <div class="col-8 tablet-8">
+            <div class="row pair">
+              <figure class="col-6 tablet-6 mobile-6">
+                <div class="sheet sheet--a asymmetric" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                <figcaption>Off the center line</figcaption>
+              </figure>
+              <figure class="col-6 tablet-6 mobile-6">
+                <div class="sheet sheet--a" aria-hidden="true"><i class="fields"></i></div>
+                <figcaption>Twenty fields, four by five</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+
+        <div class="row chapter">
+          <div class="chapter__text col-4 tablet-4">
+            <h3>1962</h3>
+            <p>
+              For the magazine Capital, Karl Gerstner drew a square of 58 units with two units between columns.
+              Add those two and you have 60, which divides by every number up to six. One square holds five grids.
+            </p>
+            <p>
+              Laid over each other they look like noise. Used one at a time, they let any page be different and
+              still belong. He called it a mobile grid, and published it in Designing Programmes.
+            </p>
+          </div>
+          <figure class="col-8 tablet-8">
+            <div class="gerstner" aria-hidden="true">
+              <i style="--n: 2"></i><i style="--n: 3"></i><i style="--n: 4"></i><i style="--n: 5"></i
+              ><i style="--n: 6"></i>
+            </div>
+            <figcaption>Two, three, four, five and six columns in the same 58 units</figcaption>
+          </figure>
+        </div>
+
+        <div class="row chapter">
+          <div class="chapter__text col-4 tablet-4">
+            <h3>1990s to 2010</h3>
+            <p>
+              The web began without columns. Designers borrowed them from tables, then from floats, which were made
+              for wrapping text around pictures, and most pages settled on one fixed width.
+            </p>
+            <p>
+              In March 2009 Ethan Marcotte showed how to set a grid in percentages. In May 2010 he added flexible
+              images and media queries, and called it responsive web design.
+            </p>
+          </div>
+          <figure class="col-8 tablet-8">
+            <div class="reflow" aria-hidden="true">
+              <div style="--cols: 1; --size: 320"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div style="--cols: 2; --size: 768"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+              <div style="--cols: 3; --size: 1200"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+            </div>
+            <figcaption>The same six blocks at 320, 768 and 1200 pixels</figcaption>
+          </figure>
+        </div>
+
+        <div class="row chapter">
+          <div class="col-4 tablet-4">
+            <h3>2007 to 2013</h3>
+            <p>
+            Making columns out of floats took arithmetic, so people packaged the arithmetic. Blueprint arrived in
+            2007 and the 960 Grid System a year later. Soon there were dozens.
+            </p>
+          </div>
+          <p class="col-4 tablet-4">
+            These sixteen are drawn to one scale from the numbers in their own source code, the fluid ones at
+            their widest. Most agree on twelve columns. The 1140 grid explained why: “Twelve divides into even columns of two, three, four or
+            six.”
+          </p>
+        </div>
+        <dl class="libs">
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Blueprint</dt>
+            <dd class="col-1 tablet-1 mobile-3">2007</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 24; --w: 30; --g: 10"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">960 Grid System</dt>
+            <dd class="col-1 tablet-1 mobile-3">2008</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">BlueTrip</dt>
+            <dd class="col-1 tablet-1 mobile-3">2008</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 24; --w: 30; --g: 10"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Susy</dt>
+            <dd class="col-1 tablet-1 mobile-3">2009</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 64; --g: 16"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">1140 CSS Grid</dt>
+            <dd class="col-1 tablet-1 mobile-3">2010</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 55.3; --g: 43.3"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Less Framework</dt>
+            <dd class="col-1 tablet-1 mobile-3">2010</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 10; --w: 68; --g: 24"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Skeleton</dt>
+            <dd class="col-1 tablet-1 mobile-3">2011</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 40; --g: 20"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Golden Grid System</dt>
+            <dd class="col-1 tablet-1 mobile-3">2011</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 39.3; --g: 24"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Semantic.gs</dt>
+            <dd class="col-1 tablet-1 mobile-3">2011</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Bootstrap</dt>
+            <dd class="col-1 tablet-1 mobile-3">2011</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 40; --g: 20"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Frameless</dt>
+            <dd class="col-1 tablet-1 mobile-3">2011</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 48; --g: 24"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Foundation</dt>
+            <dd class="col-1 tablet-1 mobile-3">2011</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 42.1; --g: 43.1"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Bootstrap 2</dt>
+            <dd class="col-1 tablet-1 mobile-3">2012</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Gumby</dt>
+            <dd class="col-1 tablet-1 mobile-3">2012</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
+          </div>
+          <div class="row lib">
+            <dt class="col-3 tablet-3 mobile-9">Neat</dt>
+            <dd class="col-1 tablet-1 mobile-3">2012</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 67.8; --g: 25.9"></i></dd>
+          </div>
+          <div class="row lib lib--own">
+            <dt class="col-3 tablet-3 mobile-9">Typegrid</dt>
+            <dd class="col-1 tablet-1 mobile-3">2013</dd>
+            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 40; --g: 40"></i></dd>
+          </div>
+        </dl>
+
+        <div class="row chapter">
+          <div class="chapter__text col-4 tablet-4">
+            <p>
+              They came with names, logos and arguments, and a few became the way a whole generation learned to
+              build for the web.
+            </p>
+          </div>
+          <div class="col-8 tablet-8">
+            <div class="row entries">
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/960.webp" width="300" height="197" style="--h: 64px" loading="lazy" alt="960 Grid System logo" />
+              <h3>960 Grid System, 2008</h3>
+              <p>Nathan Smith cut 960 pixels into 12 or 16 columns. Skeleton, Semantic.gs and the first Bootstrap all took their numbers from it.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/less-framework.webp" width="86" height="90" style="--h: 64px" loading="lazy" alt="Less Framework logo" />
+              <h3>Less Framework, 2010</h3>
+              <p>Joni Korpi laid out four screen sizes on one grid of 68-pixel columns. In 2011 he followed it with the Golden Grid System, which folds from 16 columns to 8 to 4, and Frameless, which has no last column.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/skeleton.webp" width="114" height="114" style="--h: 64px" loading="lazy" alt="Skeleton logo" />
+              <h3>Skeleton, 2011</h3>
+              <p>Dave Gamache called it “a dead simple, responsive boilerplate”: the 960 grid, restacked for tablets and phones, and little else.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/bootstrap.webp" width="144" height="144" style="--h: 64px" loading="lazy" alt="Bootstrap logo" />
+              <h3>Bootstrap, 2011</h3>
+              <p>Mark Otto and Jacob Thornton built it to keep Twitter’s internal tools consistent. The first release had 16 columns. Version 2 moved to 12 and became responsive, and much of the web moved with it.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/foundation.svg" width="108" height="125" style="--h: 80px" loading="lazy" alt="Foundation’s yeti" />
+              <h3>Foundation, 2011</h3>
+              <p>ZURB’s in-house style guide, released to everyone. It was responsive from its first public version, and with version 4 it was written for phones first.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/neat.svg" width="465" height="122" style="--h: 48px" loading="lazy" alt="Neat logo" />
+              <h3>Neat, 2012</h3>
+              <p>thoughtbot’s grid for Sass. Columns and gutters are both steps of the golden ratio, and they are named in the stylesheet, not in the markup.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <img src="/src/assets/logos/gumby.webp" width="330" height="87" style="--h: 52px" loading="lazy" alt="Gumby logo" />
+              <h3>Gumby, 2012</h3>
+              <p>Digital Surgeons’ responsive take on the 960 grid, with buttons, forms and dropdowns included.</p>
+            </article>
+            <article class="col-6 tablet-6">
+              <svg viewBox="0 0 11 11" style="--h: 64px" shape-rendering="crispEdges" role="img" aria-label="Typegrid logo">
+                <path fill="#10decd" d="M0 0h11v4H4v3H0z" />
+                <path fill="#ee4432" d="M11 4v7H0V7h7V4z" />
+              </svg>
+              <h3>Typegrid, 2013</h3>
+              <p>Four numbers, twelve columns, and gutters as wide as the columns between them. This page still runs on it.</p>
+            </article>
+            </div>
+          </div>
+        </div>
+
+        <div class="row chapter">
+          <div class="col-4 tablet-4">
+            <h3>Since 2017</h3>
+            <p>
+            In March 2017 Firefox, Chrome and Safari all shipped CSS Grid. The browser finally understood rows as
+            well as columns, and a framework became a choice.
+            </p>
+          </div>
+          <p class="col-4 tablet-4">
+            By 2023 every major browser had subgrid, which lets a nested element keep its parent’s lines, and
+            container queries, which let a layout answer to its own width instead of the screen’s.
+          </p>
+          <p class="col-4 tablet-4">The question is still the scribe’s: how to divide the page.</p>
+        </div>
+        <div class="row weave" aria-hidden="true">
+          <div><i></i><i></i></div>
+        </div>
+      </section>
     </main>
 
     <!-- The mark -->
@@ -176,6 +452,7 @@
           <p>
             This page is set on Typegrid itself, rewritten in plain CSS.
             <a href="./typegrid.css" download="typegrid.css">Download it</a>.<br />
+            The other logos belong to their owners.<br />
             Typebig, Seoul, Korea
           </p>
         </div>

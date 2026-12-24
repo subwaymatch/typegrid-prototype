@@ -57,13 +57,22 @@ body {
 }
 
 h1,
+h2,
+h3,
 p,
+dl,
+dd,
 figure {
   margin: 0;
 }
 
 p {
   text-wrap: pretty;
+}
+
+/* A subhead is the first line of its text, set the same. */
+h3 {
+  font: inherit;
 }
 
 img,
@@ -310,6 +319,254 @@ figcaption {
   margin-top: 14px;
 }
 
+/* A short history of the grid ---------------------------------------------------- */
+
+/* Text in the first four columns, figures in the other eight. */
+.history {
+  --sheet: rgb(17 17 17 / 0.05);
+  margin-top: var(--space);
+}
+
+.chapter {
+  row-gap: calc(var(--line) * 2);
+  margin-top: clamp(88px, 12vw, 176px);
+}
+
+.poster__text + .chapter,
+.history > .row:first-child + .chapter {
+  margin-top: clamp(56px, 6vw, 88px);
+}
+
+.chapter__text p + :is(p, h3) {
+  margin-top: var(--line);
+}
+
+/* Sheets of paper, seen flat. */
+.sheet {
+  position: relative;
+  aspect-ratio: 2 / 3;
+  overflow: clip;
+  background: var(--sheet);
+}
+
+.sheet--a {
+  aspect-ratio: 1 / 1.414;
+}
+
+.sheet i {
+  position: absolute;
+}
+
+.sheet--ninths {
+  background: repeating-linear-gradient(
+    90deg,
+    rgb(17 17 17 / 0.035) 0 calc(100% / 9),
+    rgb(17 17 17 / 0.065) 0 calc(200% / 9)
+  );
+}
+
+/* One ninth inside and above, two ninths outside and below. */
+.block {
+  inset: calc(100% / 9) calc(200% / 9) calc(200% / 9) calc(100% / 9);
+  background: var(--red);
+  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12), #000 62%, rgb(0 0 0 / 0.3));
+}
+
+.block--lines {
+  background: linear-gradient(90deg, var(--red) 46.5%, transparent 0 53.5%, var(--red) 0);
+  mask-image: repeating-linear-gradient(
+    to bottom,
+    #000 0 calc(100% / 42 * 0.55),
+    transparent 0 calc(100% / 42)
+  );
+}
+
+.asymmetric i:nth-child(1) {
+  inset: 0 auto 0 33.3%;
+  width: 7%;
+  background: var(--red);
+  mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / 0.1));
+}
+
+.asymmetric i:nth-child(2) {
+  inset: 13% 9% auto 44%;
+  height: 7%;
+  background: var(--ink);
+}
+
+.asymmetric i:nth-child(n + 3) {
+  background: repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.55) 0 3px, transparent 0 8px);
+}
+
+.asymmetric i:nth-child(3) {
+  inset: 52% 9% 12% 44%;
+}
+
+.asymmetric i:nth-child(4) {
+  inset: 52% 71% 34% 7%;
+}
+
+.fields {
+  inset: 5% 7%;
+  background: repeating-linear-gradient(90deg, var(--red) 0 22%, transparent 0 26%);
+  mask-image:
+    linear-gradient(to bottom, rgb(0 0 0 / 0.14), #000 62%, rgb(0 0 0 / 0.4)),
+    repeating-linear-gradient(to bottom, #000 0 17.6%, transparent 0 20.6%);
+  mask-composite: intersect;
+}
+
+/* 58 units: n columns of (60 / n - 2), two units apart, and the same again for rows. */
+.gerstner {
+  position: relative;
+  aspect-ratio: 1;
+  isolation: isolate;
+}
+
+.gerstner i {
+  --cell: calc((60 / var(--n) - 2) / 58 * 100%);
+  --step: calc(60 / var(--n) / 58 * 100%);
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(90deg, var(--teal) 0 var(--cell), transparent 0 var(--step));
+  mask-image: repeating-linear-gradient(to bottom, #000 0 var(--cell), transparent 0 var(--step));
+  mix-blend-mode: multiply;
+  opacity: 0.36;
+}
+
+.reflow {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--tg-gutter);
+}
+
+.reflow div {
+  display: grid;
+  flex: var(--size) 0 0;
+  grid-template-columns: repeat(var(--cols), 1fr);
+  gap: 8px;
+}
+
+.reflow i {
+  aspect-ratio: 3 / 2;
+  background: var(--red);
+}
+
+.reflow i:nth-child(1) {
+  opacity: 0.16;
+}
+
+.reflow i:nth-child(2) {
+  opacity: 0.32;
+}
+
+.reflow i:nth-child(3) {
+  opacity: 0.5;
+}
+
+.reflow i:nth-child(4) {
+  opacity: 0.68;
+}
+
+.reflow i:nth-child(5) {
+  opacity: 0.84;
+}
+
+/* The libraries, stacked without gaps so that where they agree, their columns join up. */
+.libs {
+  margin-top: calc(var(--line) * 2.5);
+}
+
+.lib {
+  align-items: center;
+}
+
+.lib dd:last-child {
+  container-type: inline-size;
+}
+
+.lib i {
+  --k: calc(100cqw / 1140);
+  display: block;
+  width: calc((var(--n) * (var(--w) + var(--g)) - var(--g)) * var(--k));
+  height: 28px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--c, var(--teal)) 0 calc(var(--w) * var(--k)),
+    transparent 0 calc((var(--w) + var(--g)) * var(--k))
+  );
+}
+
+.lib--own {
+  --c: var(--red);
+}
+
+.entries {
+  row-gap: clamp(56px, 6vw, 88px);
+}
+
+.entries article {
+  display: grid;
+  grid-template-rows: 80px auto auto;
+  align-content: start;
+}
+
+.entries h3 {
+  margin-top: 18px;
+}
+
+.entries img,
+.entries svg {
+  align-self: end;
+  width: auto;
+  height: var(--h);
+}
+
+/* Rows as well as columns. */
+.weave {
+  margin-top: calc(var(--line) * 2.5);
+}
+
+.weave div {
+  position: relative;
+  aspect-ratio: 1160 / 560;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.weave i {
+  --k: calc(100cqw / 1160);
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    var(--angle),
+    var(--c) 0 calc(60 * var(--k)),
+    transparent 0 calc(100 * var(--k))
+  );
+  mask-image: linear-gradient(
+    var(--angle-of-fade),
+    transparent,
+    rgb(0 0 0 / 0.12) 14%,
+    rgb(0 0 0 / 0.5) 32%,
+    #000 58%,
+    rgb(0 0 0 / 0.75) 72%,
+    rgb(0 0 0 / 0.2) 88%,
+    transparent
+  );
+  mix-blend-mode: multiply;
+}
+
+.weave i:first-child {
+  --angle: 90deg;
+  --angle-of-fade: 180deg;
+  --c: var(--red);
+}
+
+.weave i:last-child {
+  --angle: 180deg;
+  --angle-of-fade: 90deg;
+  --c: var(--teal);
+}
+
 /* The mark --------------------------------------------------------------------- */
 
 .colophon {
@@ -352,6 +609,19 @@ figcaption {
   .four {
     row-gap: 40px;
   }
+
+  .lib + .lib {
+    margin-top: 10px;
+  }
+
+  .lib i {
+    height: 20px;
+    margin-top: 2px;
+  }
+
+  .entries article {
+    grid-template-rows: auto;
+  }
 }
 
 /* Tablet and up ---------------------------------------------------------------------- */
@@ -366,6 +636,17 @@ figcaption {
 
   .steps__text p {
     grid-column-start: 9;
+  }
+
+  /* The text waits beside a tall figure. */
+  .chapter__text {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+  }
+
+  .lib i {
+    height: 46px;
   }
 
   /* The text hangs from the top of the mark and stands on its foot. */
@@ -454,6 +735,19 @@ figcaption {
     transform-origin: 50% 50%;
   }
 
+  .weave i:first-child {
+    animation: drift 10s ease-in-out -5s infinite alternate;
+  }
+
+  .weave i:last-child {
+    animation: drift-across 14s ease-in-out -7s infinite alternate;
+  }
+
+  /* Each of Gerstner's grids comes forward in turn. */
+  .gerstner i {
+    animation: surface 15s ease-in-out calc(var(--n) * -3s) infinite;
+  }
+
   @supports (animation-timeline: view()) {
     .steps {
       view-timeline: --steps;
@@ -501,6 +795,28 @@ figcaption {
 
   to {
     transform: translateY(var(--drift, 12px));
+  }
+}
+
+@keyframes drift-across {
+  from {
+    transform: translateX(-12px);
+  }
+
+  to {
+    transform: translateX(12px);
+  }
+}
+
+@keyframes surface {
+  0%,
+  45%,
+  100% {
+    opacity: 0.24;
+  }
+
+  20% {
+    opacity: 0.85;
   }
 }
 
