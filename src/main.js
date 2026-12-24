@@ -1,7 +1,9 @@
 import '@fontsource-variable/inter'
 import './styles/site.css'
 import './styles/art.css'
+import './styles/type.css'
 import './art.js'
+import './type.js'
 
 // The page's own twelve columns, laid over everything on it.
 const overlay = document.createElement('div')

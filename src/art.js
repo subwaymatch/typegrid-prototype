@@ -1,21 +1,21 @@
 // The decorative plates. Each one looks for its own element and does nothing without it,
 // so a plate can be taken off the page by deleting its section from index.html.
 
-const RED = '#ee4432'
-const TEAL = '#10decd'
+export const RED = '#ee4432'
+export const TEAL = '#10decd'
 const PALE_RED = '#fbd0cb'
 const PALE_TEAL = '#c3f6f2'
-const INK = '#111'
-const PAPER = '#fff'
+export const INK = '#111'
+export const PAPER = '#fff'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 
 // The same fixed sequence of numbers from 0 to 1 on every visit.
-function sequence(seed) {
+export function sequence(seed) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647
 }
 
-const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2)
+export const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2)
 
 function svg(name, attributes = {}) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name)
@@ -56,7 +56,7 @@ function whileNear(element, change) {
 
 // A canvas that redraws only while it is near the screen, and holds one frame otherwise.
 // If the computer cannot keep up, it draws fewer pixels rather than fewer frames.
-function canvas(selector, paint, time = 4) {
+export function canvas(selector, paint, time = 4) {
   const element = document.querySelector(selector)
   if (!element) return
   const context = element.getContext('2d')

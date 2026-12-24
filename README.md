@@ -19,9 +19,11 @@ desktop those bars are the page's real columns. Everything after it divides the 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
 letters, light, arches, posters, pages, discs, quarter circles, reels, pendulum, fold, alphabet, layouts,
 halftone, needles, arcs, blocks, swatches, burst, loose, mesh, gravel, rings, paths, combinations, morph,
-strings, halves, phases, orbit, pleats, ridges and tunnel. The sixteen posters are inline SVG, drawn at
-the size they have on the full page. Each plate is one commented `<section>` in `index.html` and can be
-deleted on its own. *Fold* follows Bridget Riley's *Movement in Squares* (1961), *Arcs* follows Josef
+strings, halves, phases, orbit, pleats, ridges and tunnel. Then a set made of lettering: slices, calendar,
+anatomy, tracking, counters, board, rag, search, crops, shade, marks, across and a book of three spreads.
+The twenty-two posters are inline SVG, drawn at the size they have on the full page. Each plate is one
+commented `<section>` in `index.html` and can be deleted on its own. Its `id` is its name, so `/#calendar`
+goes straight to it. *Fold* follows Bridget Riley's *Movement in Squares* (1961), *Arcs* follows Josef
 Müller-Brockmann's Beethoven poster (1955), *Gravel* follows Georg Nees's
 [*Schotter*](https://collections.vam.ac.uk/item/O221321/schotter-print-nees-georg/) (1968) and *Combinations*
 follows Sol LeWitt's
@@ -36,7 +38,8 @@ colour, red and teal only for the grid and the mark, and every element starting 
 
 - [Vite](https://vite.dev) with plain HTML and CSS. A few lines of JavaScript draw the grid overlay, and
   `src/art.js` draws the plates that CSS cannot (such as fold, halftone, paths and ridges) on canvas. A
-  canvas that falls below 25 frames a second lowers its own resolution until it keeps up.
+  canvas that falls below 25 frames a second lowers its own resolution until it keeps up. The plates made
+  of lettering are in `src/type.js` and `src/styles/type.css`.
 - `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties. The page
   links this exact file and offers it as a download.
 - Every bar is a CSS gradient. The bars part as they scroll in (CSS scroll-driven animation)
