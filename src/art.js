@@ -245,3 +245,106 @@ canvas('.blocks', (context, width, height, time) => {
     })
   }
 }
+
+// Loose: the page's twelve columns printed in both colours, drifting apart on the way down.
+canvas('.loose', (context, width, height, time) => {
+  const row = context.canvas.parentElement.clientWidth
+  const step = row / 12
+  const wide = document.querySelector('.overlay i').getBoundingClientRect().width || step * 0.6
+  const left = (width - row) / 2 + step / 2
+  context.globalCompositeOperation = 'multiply'
+  for (const [colour, side] of [[RED, 1], [TEAL, -1]]) {
+    context.fillStyle = colour
+    for (let column = 0; column < 12; column++) {
+      const centre = (y) => {
+        const slack = Math.max(0, y / height - 0.12) ** 1.7
+        return (
+          left + column * step +
+          side * slack * step * 1.25 * Math.sin((y / height) * 7 + column * 0.35 - time * 0.6 * side) +
+          side * slack * step * 0.5 * Math.sin((y / height) * 13 - time * 0.9 + column)
+        )
+      }
+      context.beginPath()
+      const steps = 120
+      for (let n = 0; n <= steps; n++) context.lineTo(centre((n / steps) * height) - wide / 2, (n / steps) * height)
+      for (let n = steps; n >= 0; n--) context.lineTo(centre((n / steps) * height) + wide / 2, (n / steps) * height)
+      context.fill()
+    }
+  }
+})
+
+// Mesh: a flat grid of lines, pushed outward by a lens that wanders behind it.
+canvas('.mesh', (context, width, height, time) => {
+  const pitch = width > 700 ? width / 48 : width / 20
+  const reach = Math.min(width * 0.3, height * 0.62)
+  const lens = [width * (0.5 + 0.24 * Math.sin(time * 0.35)), height * (0.5 + 0.16 * Math.sin(time * 0.52 + 1))]
+  const place = (x, y) => {
+    const dx = x - lens[0]
+    const dy = y - lens[1]
+    const push = 1.15 * Math.exp((-(dx * dx + dy * dy) / (reach * reach)) * 3.2)
+    context.lineTo(x + dx * push, y + dy * push)
+  }
+  context.strokeStyle = INK
+  context.lineWidth = Math.max(1.5, pitch * 0.11)
+  context.beginPath()
+  for (let x = -pitch * 4 + ((width / 2) % pitch); x < width + pitch * 4; x += pitch) {
+    context.moveTo(x, -80)
+    for (let y = -60; y <= height + 60; y += 8) place(x, y)
+  }
+  for (let y = -pitch * 4 + ((height / 2) % pitch); y < height + pitch * 4; y += pitch) {
+    context.moveTo(-80, y)
+    for (let x = -60; x <= width + 60; x += 8) place(x, y)
+  }
+  context.stroke()
+})
+
+// Pages: small layouts on one grid of four by six. Each block is column, row, width, height and kind:
+// r, t and i are pictures in red, teal and ink, h is a headline and x is text.
+{
+  const element = document.querySelector('.pages')
+  const layouts = [
+    '0042r 0221x 2221x 0510h',
+    '0011h 0143i 0421x 2421x',
+    '0046t 0010h',
+    '0014x 1033r 1312x 2312x 3312x 1530h',
+    '0020h 0122i 2122r 0322x 2322t',
+    '0023x 2024t 0323r 2422x',
+    '0040h 0114x 1114x 2114x 3114i 0540h',
+    '0033r 3013x 0333x 3313t',
+    '1022i 0312x 1312x 2312x 3312x',
+    '0041h 0411x 1411x 2422r',
+    '0026i 2011h 2222x 2521x',
+    '0011t 1111r 2211i 3311t 0412x 2412x',
+  ]
+  const make = (name, attributes) => {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', name)
+    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
+    return node
+  }
+  const [margin, gap, wide, tall] = [12, 5, 30.25, 29.5]
+  let count = 0
+  for (const layout of element ? layouts : []) {
+    const page = make('svg', { viewBox: '0 0 160 226', class: 'page col-2 tablet-4 mobile-6' })
+    page.append(make('rect', { class: 'sheet-fill', width: 160, height: 226 }))
+    for (const block of layout.split(' ')) {
+      const [column, row, across, down] = [...block].map(Number)
+      const kind = block[4]
+      const x = margin + column * (wide + gap)
+      const y = margin + row * (tall + gap)
+      const width = across * (wide + gap) - gap
+      const height = Math.max(1, down) * (tall + gap) - gap
+      if (kind === 'x') {
+        for (let line = 0; line * 6 + 2 <= height; line++) {
+          const end = (line + 1) * 6 + 2 > height ? 0.6 : 1
+          page.append(make('rect', { class: 'type-line', x, y: y + line * 6, width: width * end, height: 2 }))
+        }
+      } else if (kind === 'h') {
+        page.append(make('rect', { class: 'ink-fill', x, y, width: Math.min(width, 100), height: 12 }))
+      } else {
+        const colour = { r: 'red', t: 'teal', i: 'ink-fill' }[kind]
+        page.append(make('rect', { class: `${colour} picture`, style: `--i: ${count++}`, x, y, width, height }))
+      }
+    }
+    element.append(page)
+  }
+}

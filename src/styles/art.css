@@ -316,6 +316,89 @@
   transform-origin: 50% 100%;
 }
 
+/* Loose and mesh -------------------------------------------------------------------------------- */
+
+.loose {
+  height: clamp(420px, 60vw, 860px);
+}
+
+.mesh {
+  height: clamp(360px, 48vw, 760px);
+  background: var(--teal);
+}
+
+/* Posters ------------------------------------------------------------------------------------ */
+
+/* Drawn at the size they have on the full page, so their small type is the page's own 17px. */
+.prints {
+  row-gap: var(--tg-gutter);
+}
+
+.print,
+.page {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: hidden;
+}
+
+.print {
+  isolation: isolate;
+}
+
+.print text {
+  fill: var(--ink);
+}
+
+.print .huge {
+  font-weight: 600;
+  letter-spacing: -0.05em;
+}
+
+:is(.print, .page) .red {
+  fill: var(--red);
+}
+
+:is(.print, .page) .teal {
+  fill: var(--teal);
+}
+
+:is(.print, .page) .paper {
+  fill: var(--paper);
+}
+
+:is(.print, .page) .pale {
+  fill: var(--pale-red);
+}
+
+:is(.print, .page) .ink-fill {
+  fill: var(--ink);
+}
+
+:is(.print, .page) .sheet-fill {
+  fill: #f3f3f3;
+}
+
+.print .over {
+  mix-blend-mode: multiply;
+}
+
+.print .light {
+  mix-blend-mode: screen;
+}
+
+.print--photo image {
+  filter: grayscale(1);
+}
+
+.pages {
+  row-gap: var(--tg-gutter);
+}
+
+.page .type-line {
+  fill: rgb(17 17 17 / 0.45);
+}
+
 /* Movement ----------------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -386,7 +469,66 @@
     animation-direction: reverse;
   }
 
-  [data-art]:not(.is-near) :is(i, div),
+  .print--twelve .slides {
+    --by: -132px;
+    animation: slide 9s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+  }
+
+  .print--diagonal .along {
+    --by: 90px;
+    animation: slide 8s ease-in-out infinite alternate;
+  }
+
+  .print--diagonal .along:nth-child(even) {
+    --by: -110px;
+    animation-duration: 10s;
+  }
+
+  .print--words .sways {
+    --by: -150px;
+    animation: slide 9s ease-in-out infinite alternate;
+  }
+
+  .print--sun .rises {
+    --drift: 38px;
+    animation: drift 7s ease-in-out infinite alternate;
+  }
+
+  .print--numbers .lights {
+    animation: light-red 8s ease-in-out calc(var(--i) * 2s - 8s) infinite;
+  }
+
+  .print--bars .swells {
+    transform-box: fill-box;
+    transform-origin: 0 50%;
+    animation: swell 5s ease-in-out calc(var(--i) * -0.42s) infinite alternate;
+  }
+
+  .print--quarters .turns {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: quarter-turns 24s cubic-bezier(0.5, 0, 0.1, 1) calc(var(--i) * -2.4s) infinite;
+  }
+
+  .print--photo .nears {
+    transform-origin: 60% 50%;
+    animation: approach 12s ease-in-out infinite alternate;
+  }
+
+  .print--stairs .steps-down {
+    --drift: 14px;
+    animation: drift 3.6s ease-in-out calc(var(--i) * 0.45s - 8s) infinite alternate;
+  }
+
+  .print--letter .wanders {
+    animation: wander 11s ease-in-out infinite alternate;
+  }
+
+  .page .picture {
+    animation: glow 3s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+  }
+
+  [data-art]:not(.is-near) :is(i, div, rect, circle, path, text, g, image),
   [data-art]:not(.is-near) i::before,
   [data-art]:not(.is-near) i::after {
     animation-play-state: paused;
@@ -446,5 +588,44 @@
 
   100% {
     font-weight: 600;
+  }
+}
+
+@keyframes slide {
+  to {
+    transform: translateX(var(--by));
+  }
+}
+
+@keyframes light-red {
+  0%,
+  26%,
+  100% {
+    fill: var(--ink);
+  }
+
+  8%,
+  18% {
+    fill: var(--red);
+  }
+}
+
+@keyframes swell {
+  from {
+    transform: scaleX(0.45);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes wander {
+  from {
+    transform: translate(-28px, -44px);
+  }
+
+  to {
+    transform: translate(30px, 52px);
   }
 }

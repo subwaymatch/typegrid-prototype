@@ -17,8 +17,9 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
-letters, light, arches, discs, quarter circles, reels, pendulum, fold, alphabet, layouts, halftone,
-needles, arcs, blocks, swatches and burst. Each is one commented `<section>` in `index.html` and can be
+letters, light, arches, posters, pages, discs, quarter circles, reels, pendulum, fold, alphabet, layouts,
+halftone, needles, arcs, blocks, swatches, burst, loose and mesh. The ten posters are inline SVG, drawn at
+the size they have on the full page. Each plate is one commented `<section>` in `index.html` and can be
 deleted on its own. *Fold* follows Bridget Riley's *Movement in Squares* (1961) and *Arcs* follows Josef
 Müller-Brockmann's Beethoven poster (1955).
 
@@ -29,7 +30,7 @@ colour, red and teal only for the grid and the mark, and every element starting 
 ## How it is built
 
 - [Vite](https://vite.dev) with plain HTML and CSS. A few lines of JavaScript draw the grid overlay, and
-  `src/art.js` draws the plates that CSS cannot (fold, halftone, needles, blocks) on canvas.
+  `src/art.js` draws the plates that CSS cannot (fold, halftone, needles, blocks, loose, mesh) on canvas.
 - `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties. The page
   links this exact file and offers it as a download.
 - Every bar is a CSS gradient. The bars part as they scroll in (CSS scroll-driven animation)
