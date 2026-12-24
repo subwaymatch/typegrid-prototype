@@ -3,11 +3,31 @@
 
 const RED = '#ee4432'
 const TEAL = '#10decd'
+const PALE_RED = '#fbd0cb'
 const PALE_TEAL = '#c3f6f2'
 const INK = '#111'
 const PAPER = '#fff'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
+
+// The same fixed sequence of numbers from 0 to 1 on every visit.
+function sequence(seed) {
+  return () => (seed = (seed * 16807) % 2147483647) / 2147483647
+}
+
+const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2)
+
+function svg(name, attributes = {}) {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', name)
+  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
+  return node
+}
+
+// Where the page's columns fall inside a canvas as wide as the window.
+function pageColumns(context, width) {
+  const row = context.canvas.parentElement.clientWidth
+  return { step: row / 12, left: (width - row) / 2 }
+}
 
 // Repeated parts: <div data-repeat="12"> gets twelve <i>, numbered with --n.
 for (const element of document.querySelectorAll('[data-repeat]')) {
@@ -35,6 +55,7 @@ function whileNear(element, change) {
 }
 
 // A canvas that redraws only while it is near the screen, and holds one frame otherwise.
+// If the computer cannot keep up, it draws fewer pixels rather than fewer frames.
 function canvas(selector, paint, time = 4) {
   const element = document.querySelector(selector)
   if (!element) return
@@ -43,6 +64,13 @@ function canvas(selector, paint, time = 4) {
   let height = 0
   let last = 0
   let frame = 0
+  let late = 0
+  let density = Math.min(devicePixelRatio, 2)
+
+  const resize = () => {
+    element.width = Math.round(width * density)
+    element.height = Math.round(height * density)
+  }
 
   const render = () => {
     const scale = element.width / width
@@ -53,6 +81,12 @@ function canvas(selector, paint, time = 4) {
   }
 
   const tick = (now) => {
+    late = now - last > 40 ? late + 1 : Math.max(0, late - 1)
+    if (late > 20 && density > 1) {
+      density = Math.max(1, density * 0.75)
+      late = 0
+      resize()
+    }
     time += Math.min(now - last, 50) / 1000
     last = now
     render()
@@ -63,9 +97,7 @@ function canvas(selector, paint, time = 4) {
     width = entry.contentRect.width
     height = entry.contentRect.height
     if (!width || !height) return
-    const density = Math.min(devicePixelRatio, 2)
-    element.width = Math.round(width * density)
-    element.height = Math.round(height * density)
+    resize()
     render()
   }).observe(element)
 
@@ -201,8 +233,7 @@ canvas('.blocks', (context, width, height, time) => {
   const element = document.querySelector('.layouts')
   const columns = 12
   const rows = 6
-  let seed = 29
-  const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+  const random = sequence(29)
 
   // Cut the largest block in two until there are enough of them.
   const divide = (count) => {
@@ -248,10 +279,8 @@ canvas('.blocks', (context, width, height, time) => {
 
 // Loose: the page's twelve columns printed in both colours, drifting apart on the way down.
 canvas('.loose', (context, width, height, time) => {
-  const row = context.canvas.parentElement.clientWidth
-  const step = row / 12
+  const { step, left } = pageColumns(context, width)
   const wide = document.querySelector('.overlay i').getBoundingClientRect().width || step * 0.6
-  const left = (width - row) / 2 + step / 2
   context.globalCompositeOperation = 'multiply'
   for (const [colour, side] of [[RED, 1], [TEAL, -1]]) {
     context.fillStyle = colour
@@ -259,7 +288,7 @@ canvas('.loose', (context, width, height, time) => {
       const centre = (y) => {
         const slack = Math.max(0, y / height - 0.12) ** 1.7
         return (
-          left + column * step +
+          left + (column + 0.5) * step +
           side * slack * step * 1.25 * Math.sin((y / height) * 7 + column * 0.35 - time * 0.6 * side) +
           side * slack * step * 0.5 * Math.sin((y / height) * 13 - time * 0.9 + column)
         )
@@ -316,16 +345,11 @@ canvas('.mesh', (context, width, height, time) => {
     '0026i 2011h 2222x 2521x',
     '0011t 1111r 2211i 3311t 0412x 2412x',
   ]
-  const make = (name, attributes) => {
-    const node = document.createElementNS('http://www.w3.org/2000/svg', name)
-    for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
-    return node
-  }
   const [margin, gap, wide, tall] = [12, 5, 30.25, 29.5]
   let count = 0
   for (const layout of element ? layouts : []) {
-    const page = make('svg', { viewBox: '0 0 160 226', class: 'page col-2 tablet-4 mobile-6' })
-    page.append(make('rect', { class: 'sheet-fill', width: 160, height: 226 }))
+    const page = svg('svg', { viewBox: '0 0 160 226', class: 'page col-2 tablet-4 mobile-6' })
+    page.append(svg('rect', { class: 'sheet-fill', width: 160, height: 226 }))
     for (const block of layout.split(' ')) {
       const [column, row, across, down] = [...block].map(Number)
       const kind = block[4]
@@ -336,15 +360,264 @@ canvas('.mesh', (context, width, height, time) => {
       if (kind === 'x') {
         for (let line = 0; line * 6 + 2 <= height; line++) {
           const end = (line + 1) * 6 + 2 > height ? 0.6 : 1
-          page.append(make('rect', { class: 'type-line', x, y: y + line * 6, width: width * end, height: 2 }))
+          page.append(svg('rect', { class: 'type-line', x, y: y + line * 6, width: width * end, height: 2 }))
         }
       } else if (kind === 'h') {
-        page.append(make('rect', { class: 'ink-fill', x, y, width: Math.min(width, 100), height: 12 }))
+        page.append(svg('rect', { class: 'ink-fill', x, y, width: Math.min(width, 100), height: 12 }))
       } else {
         const colour = { r: 'red', t: 'teal', i: 'ink-fill' }[kind]
-        page.append(make('rect', { class: `${colour} picture`, style: `--i: ${count++}`, x, y, width, height }))
+        page.append(svg('rect', { class: `${colour} picture`, style: `--i: ${count++}`, x, y, width, height }))
       }
     }
     element.append(page)
   }
 }
+
+// Gravel: twenty-two columns of twelve squares, each turned and pushed further than the one before.
+{
+  const random = sequence(5)
+  const stones = Array.from({ length: 22 * 12 }, () => [random() - 0.5, random() - 0.5, random() - 0.5, random() * 6.28])
+  canvas('.gravel', (context, width, height, time) => {
+    const side = width / 23.4
+    const top = (height - side * 12) / 2
+    context.lineWidth = Math.max(1, width / 800)
+    stones.forEach(([turn, x, y, phase], n) => {
+      const column = Math.floor(n / 12)
+      const loose = (column / 21) ** 1.6 * (1 + 0.35 * Math.sin(time * 0.7 + phase))
+      context.save()
+      context.translate(
+        (column + 0.5 + x * loose * 1.1) * side + context.lineWidth,
+        top + ((n % 12) + 0.5 + y * loose * 1.1) * side,
+      )
+      context.rotate(turn * loose * 1.9 + loose * 0.12 * Math.sin(time * 0.5 + phase))
+      context.strokeStyle = n === 197 ? RED : INK
+      if (n === 197) {
+        context.fillStyle = RED
+        context.fillRect(-side / 2, -side / 2, side, side)
+      }
+      context.strokeRect(-side / 2, -side / 2, side, side)
+      context.restore()
+    })
+  })
+}
+
+// Paths: a tile with four lines around each of two corners. A quarter turn always joins up again.
+{
+  const random = sequence(23)
+  const tiles = Array.from({ length: 72 }, () => [Math.floor(random() * 2), 7 + random() * 9, random()])
+  canvas('.paths', (context, width, height, time) => {
+    const side = width / 12
+    context.lineWidth = side * 0.085
+    tiles.forEach(([start, period, phase], n) => {
+      const cycle = time / period + phase
+      const move = ease(Math.max(0, ((cycle % 1) - 0.84) / 0.16))
+      context.save()
+      context.translate(((n % 12) + 0.5) * side, (Math.floor(n / 12) + 0.5) * side)
+      context.rotate(((start + Math.floor(cycle) + move) * Math.PI) / 2)
+      for (const corner of [-1, 1]) {
+        const from = corner < 0 ? 0 : Math.PI
+        ;[0.29, 0.43, 0.57, 0.71].forEach((radius, line) => {
+          context.beginPath()
+          // A hair longer than a quarter, so that no gap shows where two tiles meet.
+          context.arc((corner * side) / 2, (corner * side) / 2, radius * side, from - 0.012, from + Math.PI / 2 + 0.012)
+          context.strokeStyle = line % 3 ? RED : INK
+          context.stroke()
+        })
+      }
+      context.restore()
+    })
+  })
+}
+
+// Combinations: four directions of line give fifteen different mixtures.
+{
+  const element = document.querySelector('.combinations')
+  const directions = ['upright', 'level', 'rising', 'falling']
+  const mixtures = Array.from({ length: 15 }, (_, n) => directions.filter((_, bit) => (n + 1) & (1 << bit)))
+  mixtures.sort((a, b) => a.length - b.length)
+  for (const mixture of element ? mixtures : []) {
+    const cell = document.createElement('div')
+    cell.className = 'combination col-3 tablet-3 mobile-4'
+    cell.setAttribute('aria-hidden', 'true')
+    for (const direction of mixture) {
+      const layer = document.createElement('i')
+      layer.className = direction
+      cell.append(layer)
+    }
+    element.append(cell)
+  }
+}
+
+// Morph: a wave passes through, and each circle grows into a square and back.
+canvas('.morph', (context, width, height, time) => {
+  const { step, left } = pageColumns(context, width)
+  const first = -Math.ceil(left / step)
+  const rows = Math.ceil(height / step) + 1
+  const top = (height - rows * step) / 2
+  context.fillStyle = RED
+  context.beginPath()
+  for (let row = 0; row < rows; row++) {
+    for (let column = first; column < 12 - first; column++) {
+      const x = left + (column + 0.5) * step
+      const y = top + (row + 0.5) * step
+      const wave = 0.5 + 0.5 * Math.sin(Math.hypot(column - 3, (row - rows / 2) * 1.3) * 0.62 - time * 0.9)
+      const side = step * (0.2 + 0.72 * wave)
+      context.roundRect(x - side / 2, y - side / 2, side, side, (side / 2) * (1 - wave ** 2))
+    }
+  }
+  context.fill()
+})
+
+// Strings: points on a circle joined to their multiples, two to seven times. The curves draw themselves.
+canvas('.strings', (context, width, height, time) => {
+  const gap = (width * 40) / 1160
+  const radius = (width - gap * 2) / 6
+  const count = 180
+  context.lineWidth = Math.max(0.5, width / 1500)
+  for (let n = 0; n < 6; n++) {
+    const x = radius + (n % 3) * (radius * 2 + gap)
+    const y = radius + Math.floor(n / 3) * (radius * 2 + gap)
+    const times = n + 2 + 0.22 * Math.sin(time * 0.35 + n * 1.3)
+    context.strokeStyle = [RED, INK, TEAL, INK, TEAL, RED][n]
+    context.beginPath()
+    for (let point = 0; point < count; point++) {
+      const from = (point / count) * Math.PI * 2 - Math.PI / 2
+      const to = ((point * times) / count) * Math.PI * 2 - Math.PI / 2
+      context.moveTo(x + Math.cos(from) * radius * 0.998, y + Math.sin(from) * radius * 0.998)
+      context.lineTo(x + Math.cos(to) * radius * 0.998, y + Math.sin(to) * radius * 0.998)
+    }
+    context.stroke()
+  }
+})
+
+// Phases: a lit disc in every column, a twelfth of a cycle further on than its neighbour.
+canvas('.phases', (context, width, height, time) => {
+  const { step, left } = pageColumns(context, width)
+  const first = -Math.ceil(left / step)
+  const rows = Math.max(1, Math.floor(height / step - 0.5))
+  const top = (height - rows * step) / 2
+  const radius = step * 0.36
+  for (let row = 0; row < rows; row++) {
+    for (let column = first; column < 12 - first; column++) {
+      const phase = ((((column + row * 1.5) / 12 - time * 0.045) % 1) + 1) % 1
+      const edge = Math.cos(phase * Math.PI * 2)
+      context.save()
+      context.translate(left + (column + 0.5) * step, top + (row + 0.5) * step)
+      context.fillStyle = '#262626'
+      context.beginPath()
+      context.arc(0, 0, radius, 0, Math.PI * 2)
+      context.fill()
+      if (phase > 0.5) context.scale(-1, 1)
+      context.fillStyle = (row + 1) % 3 ? PAPER : RED
+      context.beginPath()
+      context.arc(0, 0, radius, -Math.PI / 2, Math.PI / 2)
+      context.ellipse(0, 0, radius * Math.abs(edge), radius, 0, Math.PI / 2, -Math.PI / 2, edge > 0)
+      context.fill()
+      context.restore()
+    }
+  }
+})
+
+// Orbit: the name repeated around twelve circles, as many times as each has room for.
+{
+  const element = document.querySelector('.orbit')
+  for (let n = 0; element && n < 12; n++) {
+    const radius = 58 + n * 33
+    const around = 2 * Math.PI * radius
+    const group = svg('g', { style: `--n: ${n}` })
+    const path = svg('path', {
+      id: `orbit-${n}`,
+      fill: 'none',
+      d: `M580 ${450 - radius}a${radius} ${radius} 0 1 1 -0.01 0`,
+    })
+    const text = svg('text')
+    const words = svg('textPath', { href: `#orbit-${n}`, textLength: around.toFixed(1), lengthAdjust: 'spacing' })
+    words.textContent = 'Typegrid \u00a0'.repeat(Math.max(1, Math.round(around / 84)))
+    text.append(words)
+    group.append(path, text)
+    element.append(group)
+  }
+}
+
+// Pleats: a sheet folded both ways, so that it opens and closes in one movement.
+canvas('.pleats', (context, width, height, time) => {
+  const columns = 24
+  const rows = 6
+  const lean = width * 0.016
+  const wide = (width - lean * 2) / columns
+  const deepest = wide * 0.85
+  const tall = (height - deepest * 2) / rows
+  const place = (column, row) => {
+    const fold = deepest * (0.52 + 0.48 * Math.sin(time * 0.8 - column * 0.26))
+    return [lean + column * wide + (row % 2 ? lean : -lean), deepest + row * tall + (column % 2 ? fold : -fold)]
+  }
+  const colours = [RED, PALE_RED, TEAL, PALE_TEAL]
+  for (let row = 0; row < rows; row++) {
+    for (let column = 0; column < columns; column++) {
+      context.beginPath()
+      context.lineTo(...place(column, row))
+      context.lineTo(...place(column + 1, row))
+      context.lineTo(...place(column + 1, row + 1))
+      context.lineTo(...place(column, row + 1))
+      context.closePath()
+      context.fillStyle = context.strokeStyle = colours[(row % 2) * 2 + (column % 2)]
+      context.lineWidth = 0.6
+      context.fill()
+      context.stroke()
+    }
+  }
+})
+
+// Ridges: level lines drawn from back to front, each hiding what is behind it.
+canvas('.ridges', (context, width, height, time) => {
+  const count = 44
+  const top = height * 0.24
+  const gap = (height - top - 2) / (count - 1)
+  context.lineWidth = Math.max(1, width / 700)
+  context.fillStyle = PAPER
+  for (let n = 0; n < count; n++) {
+    const y = top + n * gap
+    const middle = width * (0.5 + 0.13 * Math.sin(n * 0.12 + time * 0.3))
+    const tallest = height * 0.24 * (0.35 + 0.65 * Math.sin((n / count) * Math.PI))
+    const line = new Path2D()
+    for (let x = 0; x <= width + 4; x += 5) {
+      const near = Math.exp(-(((x - middle) / (width * 0.19)) ** 2))
+      const swell =
+        0.5 +
+        0.28 * Math.sin(x * (18 / width) + n * 0.5 + time * 0.7) +
+        0.22 * Math.sin(x * (41 / width) - n * 0.8 + time * 0.5)
+      line.lineTo(x, y - near * swell * tallest)
+    }
+    const land = new Path2D(line)
+    land.lineTo(width + 4, y + gap * 3)
+    land.lineTo(0, y + gap * 3)
+    context.fill(land)
+    context.strokeStyle = n % 11 === 5 ? RED : INK
+    context.stroke(line)
+  }
+})
+
+// Tunnel: twenty-four sectors of checkers whose rings grow by a constant ratio, so moving in never ends.
+canvas('.tunnel', (context, width, height, time) => {
+  const sectors = 24
+  const ratio = 1.3
+  const reach = Math.hypot(width, height) / 2
+  const zoom = 2 * ((time * 0.07) % 1)
+  const smallest = width / 90
+  const angle = (Math.PI * 2) / sectors
+  context.translate(width / 2, height / 2)
+  context.rotate(time * 0.03)
+  context.fillStyle = RED
+  context.beginPath()
+  for (let ring = 0; smallest * ratio ** (ring + zoom - 2) < reach; ring++) {
+    const inner = smallest * ratio ** (ring + zoom - 2)
+    const outer = inner * ratio
+    for (let sector = ring % 2; sector < sectors; sector += 2) {
+      context.moveTo(Math.cos(sector * angle) * inner, Math.sin(sector * angle) * inner)
+      context.arc(0, 0, outer, sector * angle, (sector + 1) * angle)
+      context.arc(0, 0, inner, (sector + 1) * angle, sector * angle, true)
+      context.closePath()
+    }
+  }
+  context.fill()
+})

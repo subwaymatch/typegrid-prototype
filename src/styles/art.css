@@ -28,7 +28,7 @@
 .reels {
   --line-height: 1.17em;
   height: calc(var(--line-height) * 2);
-  font-size: calc(312 * var(--u));
+  font-size: calc(296.8 * var(--u));
   font-weight: 600;
   line-height: 1.17;
   letter-spacing: -0.045em;
@@ -45,10 +45,10 @@
 }
 
 .reels i::before {
-  content: 'typegrid\a typegrid\a typegrid\a typegrid\a typegrid';
+  content: 'Typegrid\a Typegrid\a Typegrid\a Typegrid\a Typegrid';
   position: absolute;
   top: -0.09em;
-  left: calc(var(--n) * -100cqw / 12);
+  left: calc(var(--n) * -100cqw / 12 - 0.031em);
   width: 110cqw;
   white-space: pre;
   color: transparent;
@@ -327,6 +327,181 @@
   background: var(--teal);
 }
 
+/* Canvas plates in a row, and their proportions -------------------------------------------------- */
+
+.gravel {
+  aspect-ratio: 1160 / 660;
+}
+
+.paths {
+  aspect-ratio: 2;
+}
+
+.strings {
+  aspect-ratio: 1160 / 760;
+}
+
+.pleats {
+  aspect-ratio: 1160 / 700;
+}
+
+.ridges {
+  aspect-ratio: 1160 / 800;
+}
+
+/* Rings ------------------------------------------------------------------------------------------ */
+
+.rings {
+  position: relative;
+  height: clamp(420px, 52vw, 800px);
+  isolation: isolate;
+}
+
+.rings i {
+  --ring: max(15px, 1.9vw);
+  position: absolute;
+  inset: -40vw;
+  background: repeating-radial-gradient(
+    circle at var(--at) 50%,
+    var(--c) 0 calc(var(--ring) / 2 - 0.5px),
+    transparent calc(var(--ring) / 2 + 0.5px) calc(var(--ring) - 0.5px),
+    var(--c) var(--ring)
+  );
+  mix-blend-mode: multiply;
+}
+
+.rings i:first-child {
+  --c: var(--red);
+  --at: 44%;
+}
+
+.rings i:last-child {
+  --c: var(--teal);
+  --at: 56%;
+}
+
+/* Combinations ------------------------------------------------------------------------------------ */
+
+/* The text takes the first of sixteen places and the fifteen drawings take the rest. */
+.combinations {
+  row-gap: var(--tg-gutter);
+}
+
+.combination {
+  position: relative;
+  aspect-ratio: 260 / 200;
+  overflow: clip;
+  isolation: isolate;
+}
+
+.combination i {
+  --gap: 13px;
+  position: absolute;
+  inset: calc(var(--gap) * -2);
+  background: repeating-linear-gradient(
+    var(--angle),
+    var(--c) 0 2.5px,
+    transparent 3px calc(var(--gap) - 0.5px),
+    var(--c) var(--gap)
+  );
+  mix-blend-mode: multiply;
+}
+
+.combination .upright {
+  --angle: 90deg;
+  --c: var(--red);
+  --across: var(--gap);
+}
+
+.combination .level {
+  --angle: 180deg;
+  --c: var(--teal);
+  --down: var(--gap);
+}
+
+.combination .rising {
+  --angle: 45deg;
+  --c: var(--ink);
+  --across: calc(var(--gap) * 0.7071);
+  --down: calc(var(--gap) * -0.7071);
+}
+
+.combination .falling {
+  --angle: 135deg;
+  --c: var(--ink);
+  --across: calc(var(--gap) * 0.7071);
+  --down: calc(var(--gap) * 0.7071);
+}
+
+/* Morph, phases and tunnel ------------------------------------------------------------------------ */
+
+.morph {
+  height: clamp(360px, 48vw, 760px);
+  background: var(--pale-red);
+}
+
+.phases {
+  height: clamp(360px, 44vw, 700px);
+  background: var(--ink);
+}
+
+.tunnel {
+  height: clamp(420px, 56vw, 860px);
+}
+
+/* Halves ------------------------------------------------------------------------------------------- */
+
+/* Eight rows of half circles, six to a row. Each row repeats after three, so three moves close the loop. */
+.halves {
+  --d: calc(100cqw / 6);
+  height: calc(var(--d) * 4);
+  overflow: clip;
+}
+
+.halves i {
+  --edge: 100%;
+  --half: calc(var(--d) / 2);
+  position: absolute;
+  top: calc(var(--n) * var(--half));
+  left: 0;
+  width: calc(100cqw + var(--d) * 3);
+  height: calc(var(--half) + 0.5px);
+  background:
+    radial-gradient(circle at var(--half) var(--edge), var(--a) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) 0 0,
+    radial-gradient(circle at var(--half) var(--edge), var(--b) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) var(--d) 0,
+    radial-gradient(circle at var(--half) var(--edge), var(--e) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) calc(var(--d) * 2) 0;
+  background-size: calc(var(--d) * 3) 100%;
+  --a: var(--red);
+  --b: var(--teal);
+  --e: var(--ink);
+}
+
+.halves i:nth-child(even) {
+  --edge: 0%;
+}
+
+.halves i:nth-child(4n + 3),
+.halves i:nth-child(4n) {
+  --a: var(--ink);
+  --b: var(--pale-red);
+  --e: var(--red);
+}
+
+/* Orbit --------------------------------------------------------------------------------------------- */
+
+.orbit {
+  height: auto;
+}
+
+.orbit text {
+  fill: var(--ink);
+}
+
+.orbit g:nth-of-type(3n + 2) text {
+  fill: var(--red);
+  font-weight: 600;
+}
+
 /* Posters ------------------------------------------------------------------------------------ */
 
 /* Drawn at the size they have on the full page, so their small type is the page's own 17px. */
@@ -377,6 +552,11 @@
 
 :is(.print, .page) .sheet-fill {
   fill: #f3f3f3;
+}
+
+.print .paper-line {
+  fill: none;
+  stroke: var(--paper);
 }
 
 .print .over {
@@ -524,6 +704,77 @@
     animation: wander 11s ease-in-out infinite alternate;
   }
 
+  .print--twist .twists {
+    animation: twist 9s ease-in-out infinite alternate;
+  }
+
+  .print--petals .pulses {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: pulse 4.5s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
+  }
+
+  .print--waves .flows {
+    --by: 253.33px;
+    animation: slide calc(26s - var(--i) * 1.6s) linear infinite;
+  }
+
+  .print--waves .flows:nth-child(even) {
+    animation-direction: reverse;
+  }
+
+  .print--wedges .corners {
+    transform-origin: 360px 509px;
+    animation: pulse 6s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+  }
+
+  .print--cross .rises {
+    --drift: 26px;
+    animation: drift 6s ease-in-out calc(var(--i) * -2.6s) infinite alternate;
+  }
+
+  .print--cross .sways {
+    --by: 60px;
+    animation: slide 7s ease-in-out calc(var(--i) * -3.1s) infinite alternate;
+  }
+
+  .print--dots .dots {
+    transform-box: fill-box;
+    transform-origin: 50% 50%;
+    animation: pulse 3s ease-in-out calc(var(--i) * -0.22s) infinite alternate;
+  }
+
+  .rings i {
+    --drift: 13vw;
+    animation: drift-across 17s ease-in-out -5s infinite alternate;
+  }
+
+  .rings i:last-child {
+    animation-duration: 23s;
+    animation-direction: alternate-reverse;
+  }
+
+  .combination i {
+    animation: march 6s linear infinite;
+  }
+
+  .halves i {
+    animation: halves 16s cubic-bezier(0.7, 0, 0.3, 1) calc(var(--n) * 0.12s - 1s) infinite;
+  }
+
+  .halves i:nth-child(even) {
+    animation-direction: reverse;
+  }
+
+  .orbit g {
+    transform-origin: 580px 450px;
+    animation: turn calc(50s + var(--n) * 9s) linear infinite;
+  }
+
+  .orbit g:nth-of-type(even) {
+    animation-direction: reverse;
+  }
+
   .page .picture {
     animation: glow 3s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
   }
@@ -627,5 +878,53 @@
 
   to {
     transform: translate(30px, 52px);
+  }
+}
+
+@keyframes twist {
+  from {
+    transform: rotate(calc(var(--i) * -2.2deg));
+  }
+
+  to {
+    transform: rotate(calc(var(--i) * 3.4deg));
+  }
+}
+
+@keyframes pulse {
+  from {
+    transform: scale(0.72);
+  }
+
+  to {
+    transform: scale(1);
+  }
+}
+
+@keyframes march {
+  to {
+    transform: translate(var(--across, 0), var(--down, 0));
+  }
+}
+
+@keyframes halves {
+  0%,
+  9% {
+    transform: translateX(0);
+  }
+
+  24.3%,
+  42.3% {
+    transform: translateX(calc(var(--d) * -1));
+  }
+
+  57.7%,
+  75.7% {
+    transform: translateX(calc(var(--d) * -2));
+  }
+
+  91%,
+  100% {
+    transform: translateX(calc(var(--d) * -3));
   }
 }
