@@ -3,8 +3,10 @@ import './styles/site.css'
 import './styles/art.css'
 import './styles/type.css'
 import './styles/paper.css'
+import './styles/swiss.css'
 import './art.js'
 import './type.js'
+import './swiss.js'
 
 // The page's own twelve columns, laid over everything on it.
 const overlay = document.createElement('div')

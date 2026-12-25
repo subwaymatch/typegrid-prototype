@@ -33,7 +33,7 @@ for (const element of document.querySelectorAll('[data-repeat]')) {
 }
 
 // Calls back when the element comes near the screen, leaves it, or the motion setting changes.
-function whileNear(element, change) {
+export function whileNear(element, change) {
   let near = false
   const update = () => change(near && !still.matches)
   new IntersectionObserver(

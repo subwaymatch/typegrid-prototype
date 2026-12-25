@@ -17,6 +17,10 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place
   and a line about it. Red is kept for a poster, an arrow and the fire station's letters, and the ticket
   machine keeps its own colours. Those three are AVIF files, because WebP blurs the edges of a colour.
+- **After the photographs:** seven plates made from what is in them, all in black, white and red: a street
+  through twelve columns, arrows that turn to a red square, a day of trains, six street posters, the 26
+  cantons in the order they joined, a façade whose windows spell Basel and Zürich, and twelve crosses.
+  They are in `src/swiss.js` and `src/styles/swiss.css`.
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
