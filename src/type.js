@@ -25,34 +25,6 @@ function spell(context, word, x, y, gap = 0, draw = 'fillText') {
   return end
 }
 
-// Tracking: the first line is set tight and the last fills the row. The lines between decide how to get there.
-lettering('.tracking', (context, width, height, time) => {
-  const lines = 9
-  const size = (width * 100) / 1160
-  const letters = [...'Typegrid']
-  context.font = face(size)
-  const boxes = letters.map((letter) => context.measureText(letter))
-  const gap = -0.045 * size
-  const start = boxes[0].actualBoundingBoxLeft
-  const last = boxes.at(-1)
-  let x = start
-  const tight = boxes.map((box) => {
-    const place = x
-    x += box.width + gap
-    return place
-  })
-  const loose = (width - last.actualBoundingBoxRight - tight.at(-1)) / (letters.length - 1)
-  const step = (height - size * 0.99) / (lines - 1)
-  const bend = 1.35 ** (1.6 * Math.sin(time * 0.6))
-  for (let line = 0; line < lines; line++) {
-    const open = (line / (lines - 1)) ** bend
-    letters.forEach((letter, n) => {
-      context.fillStyle = n < 4 ? INK : RED
-      context.fillText(letter, tight[n] + n * loose * open, size * 0.775 + line * step)
-    })
-  }
-})
-
 // Board: every few seconds each letter flips through a few others on its way to the next message.
 {
   const messages = [

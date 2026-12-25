@@ -9,49 +9,16 @@
   --capitals: 0.7275em;
 }
 
-:is(.counters, .search, .marks) .red {
+:is(.search, .marks) .red {
   fill: var(--red);
 }
 
-:is(.counters, .search, .marks) .teal {
+:is(.search, .marks) .teal {
   fill: var(--teal);
 }
 
-:is(.counters, .search, .marks) .ink-fill {
+:is(.search, .marks) .ink-fill {
   fill: var(--ink);
-}
-
-/* Slices -------------------------------------------------------------------------- */
-
-.slices {
-  height: calc(720 * var(--u));
-  overflow: clip;
-  font-size: calc(643 * var(--u));
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.slices i {
-  position: absolute;
-  top: 0;
-  left: calc(var(--n) * 100cqw / 12);
-  width: calc(100cqw / 12 + 0.6px);
-  height: 100%;
-  overflow: clip;
-  font-style: normal;
-}
-
-.slices i:nth-child(even) {
-  color: var(--paper);
-  background: var(--red);
-}
-
-.slices i::before {
-  content: 'Grid';
-  position: absolute;
-  top: calc(127 * var(--u));
-  left: calc(var(--n) * -100cqw / 12 - 0.05em);
-  line-height: var(--capitals);
 }
 
 /* Calendar -------------------------------------------------------------------------- */
@@ -190,19 +157,19 @@
 .anatomy p:nth-child(1) {
   top: calc(var(--f) * 0.18);
   height: calc(var(--f) * 0.1825);
-  background: var(--pale-red);
+  background: #fef0ee;
 }
 
 .anatomy p:nth-child(2) {
   top: calc(var(--f) * 0.3615);
   height: calc(var(--f) * 0.547);
-  background: var(--red);
+  background: var(--pale-red);
 }
 
 .anatomy p:nth-child(3) {
   top: calc(var(--f) * 0.9075);
   height: calc(var(--f) * 0.2085);
-  background: var(--teal);
+  background: #fde2de;
 }
 
 .anatomy p:nth-child(4) {
@@ -242,10 +209,6 @@
 }
 
 /* Canvas plates, and their proportions ----------------------------------------------------- */
-
-.tracking {
-  aspect-ratio: 1160 / 880;
-}
 
 .board {
   aspect-ratio: 1160 / 676;
@@ -392,15 +355,11 @@
   transform-origin: 50% 50%;
 }
 
-/* Counters ---------------------------------------------------------------------------------- */
+/* Search and marks ---------------------------------------------------------------------------------- */
 
-:is(.counters, .search, .marks) {
+:is(.search, .marks) {
   height: auto;
   overflow: visible;
-}
-
-.counters .body {
-  fill: #ececec;
 }
 
 .marks path:not(.red) {
@@ -523,11 +482,6 @@
 /* Movement ------------------------------------------------------------------------------------------ */
 
 @media (prefers-reduced-motion: no-preference) {
-  .slices i::before {
-    --drift: calc(58 * var(--u));
-    animation: drift 4.5s ease-in-out calc(var(--n) * -0.55s) infinite alternate;
-  }
-
   .calendar i::before {
     animation: day 9s ease-in-out calc(var(--n) * 0.17s) infinite;
   }
@@ -550,10 +504,6 @@
 
   .anatomy span:nth-child(4) {
     --i: 3;
-  }
-
-  .counters .body {
-    animation: vanish 7s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
   }
 
   .rag i {
@@ -774,18 +724,6 @@
 
   to {
     opacity: 1;
-  }
-}
-
-@keyframes vanish {
-  0%,
-  20% {
-    opacity: 1;
-  }
-
-  80%,
-  100% {
-    opacity: 0;
   }
 }
 

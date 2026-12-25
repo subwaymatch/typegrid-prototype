@@ -314,22 +314,22 @@ canvas('.loose', (context, width, height, time) => {
 })
 
 // Pages: small layouts on one grid of four by six. Each block is column, row, width, height and kind:
-// r, t and i are pictures in red, teal and ink, h is a headline and x is text.
+// r and i are pictures in red and ink, h is a headline and x is text.
 {
   const element = document.querySelector('.pages')
   const layouts = [
     '0042r 0221x 2221x 0510h',
     '0011h 0143i 0421x 2421x',
-    '0046t 0010h',
+    '0046r 0010h',
     '0014x 1033r 1312x 2312x 3312x 1530h',
-    '0020h 0122i 2122r 0322x 2322t',
-    '0023x 2024t 0323r 2422x',
+    '0020h 0122i 2122r 0322x 2322i',
+    '0023x 2024r 0323i 2422x',
     '0040h 0114x 1114x 2114x 3114i 0540h',
-    '0033r 3013x 0333x 3313t',
+    '0033r 3013x 0333x 3313i',
     '1022i 0312x 1312x 2312x 3312x',
     '0041h 0411x 1411x 2422r',
     '0026i 2011h 2222x 2521x',
-    '0011t 1111r 2211i 3311t 0412x 2412x',
+    '0011r 1111i 2211r 3311i 0412x 2412x',
   ]
   const [margin, gap, wide, tall] = [12, 5, 30.25, 29.5]
   let count = 0
@@ -351,7 +351,7 @@ canvas('.loose', (context, width, height, time) => {
       } else if (kind === 'h') {
         page.append(svg('rect', { class: 'ink-fill', x, y, width: Math.min(width, 100), height: 12 }))
       } else {
-        const colour = { r: 'red', t: 'teal', i: 'ink-fill' }[kind]
+        const colour = kind === 'r' ? 'red' : 'ink-fill'
         page.append(svg('rect', { class: `${colour} picture`, style: `--i: ${count++}`, x, y, width, height }))
       }
     }
@@ -379,27 +379,64 @@ canvas('.morph', (context, width, height, time) => {
   context.fill()
 })
 
-// Strings: points on a circle joined to their multiples, two to seven times. The curves draw themselves.
-canvas('.strings', (context, width, height, time) => {
-  const gap = (width * 40) / 1160
-  const radius = (width - gap * 2) / 6
-  const count = 180
-  context.lineWidth = Math.max(0.5, width / 1500)
-  for (let n = 0; n < 6; n++) {
-    const x = radius + (n % 3) * (radius * 2 + gap)
-    const y = radius + Math.floor(n / 3) * (radius * 2 + gap)
-    const times = n + 2 + 0.22 * Math.sin(time * 0.35 + n * 1.3)
-    context.strokeStyle = [RED, INK, TEAL, INK, TEAL, RED][n]
-    context.beginPath()
-    for (let point = 0; point < count; point++) {
-      const from = (point / count) * Math.PI * 2 - Math.PI / 2
-      const to = ((point * times) / count) * Math.PI * 2 - Math.PI / 2
-      context.moveTo(x + Math.cos(from) * radius * 0.998, y + Math.sin(from) * radius * 0.998)
-      context.lineTo(x + Math.cos(to) * radius * 0.998, y + Math.sin(to) * radius * 0.998)
-    }
-    context.stroke()
+// Strings: six square frames with strings from side to side. Places on a frame are numbered from 0 to 1,
+// clockwise from its top left corner, and every curve is only where the straight lines meet.
+{
+  const place = (along) => {
+    const turn = (((along % 1) + 1) % 1) * 4
+    const side = Math.floor(turn)
+    const far = turn - side
+    return [[far, 0], [1, far], [1 - far, 1], [0, 1 - far]][side]
   }
-})
+  // Each place is tied to a multiple of itself, and that much further on.
+  const tie = (count, times, further, start = 0) =>
+    Array.from({ length: count }, (_, n) => [place(n / count + start), place((n / count) * times + further + start)])
+  const frames = [
+    (count, sway) => {
+      const bend = 1 + sway * 0.16
+      return Array.from({ length: count / 2 }, (_, n) => (2 * n) / count).flatMap((far) => [
+        [[0, far], [far ** bend, 1]],
+        [[1, 1 - far], [1 - far ** bend, 0]],
+      ])
+    },
+    (count, sway) => tie(count * 2, 2, sway * 0.02, 0.125),
+    (count, sway) => tie(count * 2, 3, sway * 0.02),
+    (count, sway) => {
+      const lines = []
+      let square = [[0, 0], [1, 0], [1, 1], [0, 1]]
+      for (let n = 0; n < count / 3; n++) {
+        const next = square.map((corner, k) => corner.map((from, axis) => from + (square[(k + 1) % 4][axis] - from) * (0.065 + sway * 0.012)))
+        square.forEach((corner, k) => lines.push([corner, square[(k + 1) % 4]]))
+        square = next
+      }
+      return lines
+    },
+    (count, sway) => tie(count * 1.5, 1, 0.375 + sway * 0.022),
+    (count, sway) => tie(count * 2, 5, sway * 0.025, 0.125),
+  ]
+  canvas('.strings', (context, width, height, time) => {
+    const across = width > height ? 3 : 2
+    const down = 6 / across
+    // The canvas is as tall as its squares need, so what is left over is the gutters.
+    const gap = (across * height - down * width) / (across * (down - 1) - down * (across - 1))
+    const side = (width - gap * (across - 1)) / across
+    context.lineWidth = Math.max(0.5, side / 480)
+    frames.forEach((strings, n) => {
+      context.save()
+      context.translate((n % across) * (side + gap) + context.lineWidth / 2, Math.floor(n / across) * (side + gap) + context.lineWidth / 2)
+      const size = side - context.lineWidth
+      context.strokeStyle = [RED, INK, TEAL, INK, TEAL, RED][n]
+      context.beginPath()
+      context.rect(0, 0, size, size)
+      for (const [from, to] of strings(side > 240 ? 120 : 80, Math.sin(time * 0.4 + n * 1.3))) {
+        context.moveTo(from[0] * size, from[1] * size)
+        context.lineTo(to[0] * size, to[1] * size)
+      }
+      context.stroke()
+      context.restore()
+    })
+  })
+}
 
 // Phases: a lit disc in every column, a twelfth of a cycle further on than its neighbour.
 canvas('.phases', (context, width, height, time) => {
@@ -482,14 +519,15 @@ canvas('.pleats', (context, width, height, time) => {
 // Ridges: level lines drawn from back to front, each hiding what is behind it.
 canvas('.ridges', (context, width, height, time) => {
   const count = 44
-  const top = height * 0.24
+  const top = height * 0.11
   const gap = (height - top - 2) / (count - 1)
   context.lineWidth = Math.max(1, width / 700)
+  context.strokeStyle = INK
   context.fillStyle = PAPER
   for (let n = 0; n < count; n++) {
     const y = top + n * gap
     const middle = width * (0.5 + 0.13 * Math.sin(n * 0.12 + time * 0.3))
-    const tallest = height * 0.24 * (0.35 + 0.65 * Math.sin((n / count) * Math.PI))
+    const tallest = height * 0.11 * (0.35 + 0.65 * Math.sin((n / count) * Math.PI))
     const line = new Path2D()
     for (let x = 0; x <= width + 4; x += 5) {
       const near = Math.exp(-(((x - middle) / (width * 0.19)) ** 2))
@@ -503,32 +541,6 @@ canvas('.ridges', (context, width, height, time) => {
     land.lineTo(width + 4, y + gap * 3)
     land.lineTo(0, y + gap * 3)
     context.fill(land)
-    context.strokeStyle = n % 11 === 5 ? RED : INK
     context.stroke(line)
   }
-})
-
-// Tunnel: twenty-four sectors of checkers whose rings grow by a constant ratio, so moving in never ends.
-canvas('.tunnel', (context, width, height, time) => {
-  const sectors = 24
-  const ratio = 1.3
-  const reach = Math.hypot(width, height) / 2
-  const zoom = 2 * ((time * 0.07) % 1)
-  const smallest = width / 90
-  const angle = (Math.PI * 2) / sectors
-  context.translate(width / 2, height / 2)
-  context.rotate(time * 0.03)
-  context.fillStyle = RED
-  context.beginPath()
-  for (let ring = 0; smallest * ratio ** (ring + zoom - 2) < reach; ring++) {
-    const inner = smallest * ratio ** (ring + zoom - 2)
-    const outer = inner * ratio
-    for (let sector = ring % 2; sector < sectors; sector += 2) {
-      context.moveTo(Math.cos(sector * angle) * inner, Math.sin(sector * angle) * inner)
-      context.arc(0, 0, outer, sector * angle, (sector + 1) * angle)
-      context.arc(0, 0, inner, (sector + 1) * angle, sector * angle, true)
-      context.closePath()
-    }
-  }
-  context.fill()
 })
