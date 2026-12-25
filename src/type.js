@@ -1,6 +1,6 @@
 // The plates made of letters. Like those in art.js, each does nothing if its element is not on the page.
 
-import { canvas, ease, follow, sequence, INK, PALE_RED, PAPER, RED, TEAL } from './art.js'
+import { canvas, follow, sequence, INK, PALE_RED, PAPER, RED, TEAL } from './art.js'
 
 const NAME = "'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 const face = (size, weight = 600) => `${weight} ${size}px ${NAME}`
@@ -188,17 +188,18 @@ lettering('.basket--ink', weave(INK, INK))
 
 // Figure: the words are drawn once in ink, and again in white inside each disc.
 lettering('.figure-ground', (context, width, height, time) => {
-  const size = width / 3.21
+  // The second word is 3.261 ems wide, so it runs from the first column to the last.
+  const size = width / 3.262
   context.font = face(size)
   const words = (colour) => {
     context.fillStyle = colour
     spell(context, 'Figure', 0, size * 0.78, -0.045 * size)
-    spell(context, 'ground', 0, size * 1.72, -0.045 * size)
+    spell(context, 'Ground', 0, size * 1.72, -0.045 * size)
   }
-  const radius = width * 0.205
+  const radius = width * 0.2
   const discs = [
-    [RED, width * (0.5 - 0.29 * Math.cos(time * 0.42)), height * (0.5 + 0.155 * Math.sin(time * 0.63))],
-    [TEAL, width * (0.5 + 0.29 * Math.cos(time * 0.42 + 0.5)), height * (0.5 - 0.155 * Math.sin(time * 0.55))],
+    [RED, width * (0.5 - 0.29 * Math.cos(time * 0.42)), height * (0.5 + 0.12 * Math.sin(time * 0.63))],
+    [TEAL, width * (0.5 + 0.29 * Math.cos(time * 0.42 + 0.5)), height * (0.5 - 0.12 * Math.sin(time * 0.55))],
   ]
   const enter = ([, x, y]) => {
     context.beginPath()
@@ -221,65 +222,6 @@ lettering('.figure-ground', (context, width, height, time) => {
   words(PAPER)
   context.restore()
 })
-
-// Pixels: how much of each square a letter covers decides how large that square is drawn.
-{
-  const grids = [6, 9, 13, 20, 32, 48]
-  const colours = [RED, INK, TEAL, INK, TEAL, RED]
-  const letters = [...'Typegrid']
-  let covered = null
-
-  const measure = () => {
-    const sheet = document.createElement('canvas')
-    const side = (sheet.width = sheet.height = 288)
-    const context = sheet.getContext('2d', { willReadFrequently: true })
-    context.font = face(side * 0.96)
-    return letters.map((letter) => {
-      const box = context.measureText(letter)
-      context.clearRect(0, 0, side, side)
-      const left = (side - box.actualBoundingBoxRight - box.actualBoundingBoxLeft) / 2
-      context.fillText(letter, left + box.actualBoundingBoxLeft, side * 0.775)
-      const { data } = context.getImageData(0, 0, side, side)
-      return grids.map((count) => {
-        const sums = new Float32Array(count * count)
-        for (let y = 0; y < side; y++)
-          for (let x = 0; x < side; x++)
-            sums[Math.floor((y * count) / side) * count + Math.floor((x * count) / side)] +=
-              data[(y * side + x) * 4 + 3]
-        return sums.map((sum) => Math.sqrt(sum / 255 / (side / count) ** 2))
-      })
-    })
-  }
-
-  lettering('.pixels', (context, width, height, time) => {
-    covered ??= measure()
-    const gap = (width * 40) / 1160
-    const side = (width - gap * 2) / 3
-    const beat = time / 2.6
-    const now = Math.floor(beat) % letters.length
-    const next = (now + 1) % letters.length
-    grids.forEach((count, n) => {
-      const left = (n % 3) * (side + gap)
-      const top = Math.floor(n / 3) * (side + gap)
-      const move = ease(Math.min(1, Math.max(0, ((beat % 1) - 0.62 + n * 0.03) / 0.32)))
-      const pitch = side / count
-      context.fillStyle = colours[n]
-      context.beginPath()
-      for (let place = 0; place < count * count; place++) {
-        const part = covered[now][n][place] * (1 - move) + covered[next][n][place] * move
-        if (part < 0.08) continue
-        const square = pitch * part * (count > 20 ? 1.02 : 0.96)
-        context.rect(
-          left + ((place % count) + 0.5) * pitch - square / 2,
-          top + (Math.floor(place / count) + 0.5) * pitch - square / 2,
-          square,
-          square,
-        )
-      }
-      context.fill()
-    })
-  })
-}
 
 // Drum: sixteen strips around a cylinder, seen from the front.
 lettering('.drum', (context, width, height, time) => {

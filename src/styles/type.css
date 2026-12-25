@@ -219,11 +219,7 @@
 }
 
 .figure-ground {
-  aspect-ratio: 1160 / 706;
-}
-
-.pixels {
-  aspect-ratio: 1160 / 760;
+  aspect-ratio: 1160 / 618;
 }
 
 .drum {
@@ -285,7 +281,7 @@
 
 .room i:nth-child(1) {
   inset: 0;
-  font-size: 32vw;
+  font-size: 19vw;
   background: var(--paper);
   transform: translateZ(calc(var(--deep) * -1));
 }
@@ -293,9 +289,8 @@
 .room i:nth-child(2) {
   inset: 0 0 auto;
   height: var(--deep);
-  font-size: 26vw;
-  color: var(--paper);
-  background: var(--teal);
+  font-size: 15vw;
+  background: var(--red);
   transform: rotateX(-90deg);
   transform-origin: 50% 0;
 }
@@ -303,8 +298,7 @@
 .room i:nth-child(3) {
   inset: auto 0 0;
   height: var(--deep);
-  font-size: 29vw;
-  color: var(--paper);
+  font-size: 15vw;
   background: var(--red);
   transform: rotateX(90deg);
   transform-origin: 50% 100%;
@@ -313,9 +307,8 @@
 .room i:nth-child(4) {
   inset: 0 auto 0 0;
   width: var(--deep);
-  font-size: 20vw;
-  color: var(--paper);
-  background: var(--ink);
+  font-size: 12vw;
+  background: var(--pale-red);
   transform: rotateY(90deg);
   transform-origin: 0 50%;
 }
@@ -323,7 +316,7 @@
 .room i:nth-child(5) {
   inset: 0 0 0 auto;
   width: var(--deep);
-  font-size: 20vw;
+  font-size: 12vw;
   color: var(--paper);
   background: var(--ink);
   transform: rotateY(-90deg);
