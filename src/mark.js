@@ -146,7 +146,8 @@ canvas('.fit', (context, width, height, time) => {
   })
 })
 
-// Courtyards: a town of logos, seen from above, in which the houses slowly grow and shrink.
+// Courtyards: a town of logos, seen from above, in which the two halves of each one slowly grow and
+// shrink together.
 canvas('.courtyards', (context, width, height, time) => {
   const count = width > 600 ? 6 : 4
   const pitch = 1.24
@@ -159,10 +160,8 @@ canvas('.courtyards', (context, width, height, time) => {
       const along = depth - across
       const x = width / 2 + (across - along) * pitch * size * Math.SQRT1_2
       const y = front + (depth - count + 1) * pitch * size * Math.SQRT1_2 * 0.58
-      for (const half of [0, 1]) {
-        const wave = Math.sin(time * 0.5 + across * 1.1 - along * 0.8 + half * 2.1)
-        solid(context, x, y, size, half, 0.42 + 0.3 * wave)
-      }
+      const tall = 0.42 + 0.3 * Math.sin(time * 0.5 + across * 1.1 - along * 0.8)
+      for (const half of [0, 1]) solid(context, x, y, size, half, tall)
     }
   }
 })
