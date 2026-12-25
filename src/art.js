@@ -359,25 +359,93 @@ canvas('.loose', (context, width, height, time) => {
   }
 }
 
-// Morph: a wave passes through, and each circle grows into a square and back.
-canvas('.morph', (context, width, height, time) => {
-  const { step, left } = pageColumns(context, width)
-  const first = -Math.ceil(left / step)
-  const rows = Math.ceil(height / step) + 1
-  const top = (height - rows * step) / 2
-  context.fillStyle = RED
-  context.beginPath()
-  for (let row = 0; row < rows; row++) {
-    for (let column = first; column < 12 - first; column++) {
-      const x = left + (column + 0.5) * step
-      const y = top + (row + 0.5) * step
-      const wave = 0.5 + 0.5 * Math.sin(Math.hypot(column - 3, (row - rows / 2) * 1.3) * 0.62 - time * 0.9)
-      const side = step * (0.2 + 0.72 * wave)
-      context.roundRect(x - side / 2, y - side / 2, side, side, (side / 2) * (1 - wave ** 2))
+// Five plates share one lattice, a cell for every column of the page and more on both sides,
+// and hand each cell's middle to the drawing together with a wave that rises and falls between 0 and 1.
+function lattice(selector, colour, wave, draw) {
+  canvas(selector, (context, width, height, time) => {
+    const { step, left } = pageColumns(context, width)
+    const first = -Math.ceil(left / step)
+    const rows = Math.ceil(height / step) + 1
+    const top = (height - rows * step) / 2
+    context.fillStyle = colour
+    context.beginPath()
+    for (let row = 0; row < rows; row++) {
+      for (let column = first; column < 12 - first; column++) {
+        const rise = 0.5 + 0.5 * Math.sin(wave(column, row - rows / 2, time))
+        draw(context, left + (column + 0.5) * step, top + (row + 0.5) * step, step, rise, column + row)
+      }
     }
-  }
-  context.fill()
-})
+    context.fill()
+  })
+}
+
+// Morph: a wave passes through, and each circle grows into a square and back.
+lattice(
+  '.morph',
+  RED,
+  (column, row, time) => Math.hypot(column - 3, row * 1.3) * 0.62 - time * 0.9,
+  (context, x, y, step, rise) => {
+    const side = step * (0.2 + 0.72 * rise)
+    context.roundRect(x - side / 2, y - side / 2, side, side, (side / 2) * (1 - rise ** 2))
+  },
+)
+
+// Stretch: the dots grow sideways only, until they touch and a row becomes a line.
+lattice(
+  '.stretch',
+  TEAL,
+  (column, row, time) => column * 0.42 + Math.sin(row * 0.8) * 1.5 - time * 0.8,
+  (context, x, y, step, rise) => {
+    const wide = step * (0.24 + 1.1 * rise)
+    const tall = step * 0.24
+    context.roundRect(x - wide / 2, y - tall / 2, wide, tall, tall / 2)
+  },
+)
+
+// Turn: squares on their points that come round to stand on their sides as they grow.
+lattice(
+  '.turn',
+  PAPER,
+  (column, row, time) => (column + row) * 0.45 - time * 0.8,
+  (context, x, y, step, rise) => {
+    const reach = (step * (0.16 + 0.78 * rise)) / Math.SQRT2
+    const angle = (rise * Math.PI) / 4
+    for (let corner = 0; corner < 4; corner++) {
+      const at = angle + (corner * Math.PI) / 2
+      context[corner ? 'lineTo' : 'moveTo'](x + Math.cos(at) * reach, y + Math.sin(at) * reach)
+    }
+    context.closePath()
+  },
+)
+
+// Hollow: the discs keep their size and open from the middle.
+lattice(
+  '.hollow',
+  PAPER,
+  (column, row, time) => Math.hypot(column - 8.5, row * 1.2) * 0.55 - time * 0.8,
+  (context, x, y, step, rise) => {
+    const outer = step * 0.44
+    const inner = outer * Math.max(0, rise * 1.04 - 0.1)
+    context.moveTo(x + outer, y)
+    context.arc(x, y, outer, 0, Math.PI * 2)
+    context.moveTo(x + inner, y)
+    context.arc(x, y, inner, 0, Math.PI * 2, true)
+    context.closePath()
+  },
+)
+
+// Weight: upright and level bars take turns, from a hairline to a full square.
+lattice(
+  '.weight',
+  INK,
+  (column, row, time) => column * 0.36 - row * 0.5 - time * 0.8,
+  (context, x, y, step, rise, sum) => {
+    const long = step * 0.92
+    const thick = step * (0.03 + 0.89 * rise ** 1.6)
+    const [wide, tall] = sum % 2 ? [long, thick] : [thick, long]
+    context.rect(x - wide / 2, y - tall / 2, wide, tall)
+  },
+)
 
 // Strings: six square frames with strings from side to side. Places on a frame are numbered from 0 to 1,
 // clockwise from its top left corner, and every curve is only where the straight lines meet.
@@ -512,6 +580,80 @@ canvas('.pleats', (context, width, height, time) => {
       context.lineWidth = 0.6
       context.fill()
       context.stroke()
+    }
+  }
+})
+
+// Fills a shape and closes the hairline between it and its neighbours.
+function facet(context, colour, points) {
+  context.beginPath()
+  for (const point of points) context.lineTo(...point)
+  context.closePath()
+  context.fillStyle = context.strokeStyle = colour
+  context.lineWidth = 0.6
+  context.fill()
+  context.stroke()
+}
+
+// Studs: a square for every column, folded into four triangles whose tip follows a wave.
+canvas('.studs', (context, width, height, time) => {
+  const side = width / 12
+  for (let row = 0; row < 7; row++) {
+    for (let column = 0; column < 12; column++) {
+      const [x, y] = [column * side, row * side]
+      const turn = time * 0.7 - column * 0.45 - row * 0.3
+      const tip = [x + side * (0.5 + 0.36 * Math.cos(turn)), y + side * (0.5 + 0.36 * Math.sin(turn))]
+      const corners = [[x, y], [x + side, y], [x + side, y + side], [x, y + side]]
+      ;[PALE_RED, PALE_TEAL, TEAL, RED].forEach((colour, n) => facet(context, colour, [corners[n], corners[(n + 1) % 4], tip]))
+    }
+  }
+})
+
+// Facets: rows of triangles, pointing up in red and down in teal, whose corners wander.
+canvas('.facets', (context, width, height, time) => {
+  const wide = width / 8
+  const tall = height / 6
+  const place = (column, row) => {
+    const phase = column * 1.9 + row * 2.6
+    const still = row === 0 || row === 6 ? 0 : 1
+    return [
+      (column + (row % 2 ? 0 : 0.5) - 0.5) * wide + wide * 0.17 * Math.sin(time * 0.6 + phase),
+      row * tall + still * tall * 0.2 * Math.cos(time * 0.5 + phase * 1.4),
+    ]
+  }
+  for (let row = 0; row < 6; row++) {
+    for (let column = -1; column < 10; column++) {
+      const shift = row % 2 ? 0 : 1
+      const [upper, next] = [place(column, row), place(column + 1, row)]
+      const [lower, after] = [place(column + shift, row + 1), place(column + shift + 1, row + 1)]
+      const even = (column + row) % 2 === 0
+      facet(context, even ? TEAL : PALE_TEAL, [upper, next, shift ? lower : after])
+      facet(context, even ? PALE_RED : RED, shift ? [next, lower, after] : [upper, lower, after])
+    }
+  }
+})
+
+// Ribbons: a strip of paper in every column, turning over on its way down. Red in front, teal behind,
+// and each side in two tones, because the light falls on it differently before and after it faces us.
+canvas('.ribbons', (context, width, height, time) => {
+  const step = width / 12
+  const quarter = Math.PI / 2
+  const rate = (quarter * 4.6) / height
+  const colours = [RED, PALE_TEAL, TEAL, PALE_RED]
+  for (let column = 0; column < 12; column++) {
+    const middle = (column + 0.5) * step
+    const start = column * 0.52 - time * 0.6
+    for (let turn = Math.floor(start / quarter); turn * quarter < start + rate * height; turn++) {
+      const right = []
+      const left = []
+      for (let part = 0; part <= 10; part++) {
+        const angle = (turn + part / 10) * quarter
+        const y = (angle - start) / rate
+        const half = (step / 2) * Math.cos(angle)
+        right.push([middle + half, y])
+        left.unshift([middle - half, y])
+      }
+      facet(context, colours[((turn % 4) + 4) % 4], [...right, ...left])
     }
   }
 })

@@ -113,8 +113,27 @@
   aspect-ratio: 1160 / 760;
 }
 
+/* Two across and three down. */
+@media (max-width: 767px) {
+  .strings {
+    aspect-ratio: 342 / 521;
+  }
+}
+
 .pleats {
   aspect-ratio: 1160 / 700;
+}
+
+.studs {
+  aspect-ratio: 12 / 7;
+}
+
+.facets {
+  aspect-ratio: 1160 / 700;
+}
+
+.ribbons {
+  aspect-ratio: 1160 / 760;
 }
 
 .ridges {
@@ -123,9 +142,29 @@
 
 /* Morph and phases --------------------------------------------------------------------------------- */
 
-.morph {
+.morph,
+.stretch,
+.turn,
+.hollow,
+.weight {
   height: clamp(360px, 48vw, 760px);
   background: var(--pale-red);
+}
+
+.stretch {
+  background: var(--pale-teal);
+}
+
+.turn {
+  background: var(--ink);
+}
+
+.hollow {
+  background: var(--red);
+}
+
+.weight {
+  background: #f3f3f3;
 }
 
 .phases {

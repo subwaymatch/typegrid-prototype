@@ -9,16 +9,12 @@
   --capitals: 0.7275em;
 }
 
-:is(.search, .marks) .red {
+.search .red {
   fill: var(--red);
 }
 
-:is(.search, .marks) .teal {
+.search .teal {
   fill: var(--teal);
-}
-
-:is(.search, .marks) .ink-fill {
-  fill: var(--ink);
 }
 
 /* Calendar -------------------------------------------------------------------------- */
@@ -214,24 +210,12 @@
   aspect-ratio: 1160 / 676;
 }
 
-.shade {
-  aspect-ratio: 1160 / 720;
-}
-
-.across {
-  aspect-ratio: 1160 / 680;
-}
-
 .basket {
   aspect-ratio: 1160 / 660;
 }
 
-.modules {
-  aspect-ratio: 1160 / 475;
-}
-
-.echo {
-  height: clamp(300px, 50vw, 800px);
+.basket + .basket {
+  margin-top: var(--tg-gutter);
 }
 
 .figure-ground {
@@ -355,17 +339,6 @@
   transform-origin: 50% 50%;
 }
 
-/* Search and marks ---------------------------------------------------------------------------------- */
-
-:is(.search, .marks) {
-  height: auto;
-  overflow: visible;
-}
-
-.marks path:not(.red) {
-  fill: var(--ink);
-}
-
 /* Rag ---------------------------------------------------------------------------------------- */
 
 .rag {
@@ -392,9 +365,14 @@
 
 /* Search --------------------------------------------------------------------------------------- */
 
+.search {
+  height: auto;
+  overflow: visible;
+}
+
 .search text {
   fill: var(--ink);
-  font-size: 32px;
+  font-size: 29px;
   letter-spacing: 0;
   text-anchor: middle;
 }
@@ -431,52 +409,6 @@
   line-height: 1;
   letter-spacing: 0;
   transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
-}
-
-/* Book -------------------------------------------------------------------------------------------- */
-
-.book {
-  row-gap: var(--tg-gutter);
-}
-
-.spread {
-  position: relative;
-  grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-}
-
-.spread::after {
-  content: '';
-  position: absolute;
-  inset: 0 calc(50% - 40px);
-  background: linear-gradient(90deg, transparent, rgb(0 0 0 / 0.13) 50%, rgb(0 0 0 / 0.05) 51%, transparent);
-}
-
-.leaf .columns {
-  opacity: 0.34;
-}
-
-.leaf .rules {
-  opacity: 0.4;
-}
-
-.leaf text {
-  letter-spacing: -0.014em;
-}
-
-.leaf .huge {
-  letter-spacing: -0.05em;
-}
-
-@media (max-width: 767px) {
-  .spread {
-    grid-template-columns: 1fr;
-  }
-
-  .spread::after {
-    content: none;
-  }
 }
 
 /* Movement ------------------------------------------------------------------------------------------ */
@@ -526,16 +458,6 @@
     animation: roam 7s ease-in-out calc(var(--n) * -1.3s) infinite alternate;
   }
 
-  .marks .hops {
-    --drift: 14px;
-    animation: drift 1.9s ease-in-out calc(var(--i) * -0.37s) infinite alternate;
-  }
-
-  .marks .sways {
-    --drift: 9px;
-    animation: drift-across 3s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
-  }
-
   .print--count .counts {
     --drift: 9px;
     animation: drift-across 3.4s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
@@ -563,15 +485,6 @@
   .print--letters .sways {
     --drift: 16px;
     animation: drift-across 7s ease-in-out infinite alternate;
-  }
-
-  .leaf .columns {
-    --drift: 18px;
-    animation: drift 5s ease-in-out calc(var(--i) * -0.7s) infinite alternate;
-  }
-
-  .leaf .rules {
-    animation: glow-line 3.6s ease-in-out calc(var(--i) * -0.26s) infinite alternate;
   }
 
   .room.is-near {
@@ -637,10 +550,6 @@
     animation: thump 2.6s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
   }
 
-  .leaf .leans {
-    animation: lean 3.4s ease-in-out infinite alternate;
-  }
-
   [data-art]:not(.is-near) span::before {
     animation-play-state: paused;
   }
@@ -649,10 +558,6 @@
   [data-art]:not(.is-near) i::before {
     animation-play-state: paused;
   }
-}
-
-.leaf .leans {
-  transform: rotate(24deg);
 }
 
 @keyframes look-around {
@@ -802,25 +707,5 @@
 
   to {
     transform: scale(0.9);
-  }
-}
-
-@keyframes glow-line {
-  from {
-    opacity: 0.12;
-  }
-
-  to {
-    opacity: 0.6;
-  }
-}
-
-@keyframes lean {
-  from {
-    transform: rotate(-14deg);
-  }
-
-  to {
-    transform: rotate(52deg);
   }
 }

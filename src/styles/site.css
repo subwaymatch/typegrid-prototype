@@ -196,6 +196,13 @@ button:hover {
   text-wrap: balance;
 }
 
+/* Four of the narrower columns are too tight for them, and there is nothing beside them. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .row.plate__text > p {
+    min-width: 360px;
+  }
+}
+
 .photo {
   display: block;
   overflow: clip;
