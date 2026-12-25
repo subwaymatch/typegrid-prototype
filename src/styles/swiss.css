@@ -168,8 +168,16 @@
 
 /* Lights ------------------------------------------------------------------------------------------- */
 
+/* As tall as its rows of square windows, with the same space above the first and below the last. */
 .lights {
-  height: clamp(320px, 47vw, 760px);
+  --rows: 17;
+  height: calc((100cqw - var(--tg-gutter)) / 34.62 * (var(--rows) + 0.38));
+}
+
+@media (max-width: 767px) {
+  .lights {
+    --rows: 25;
+  }
 }
 
 /* Crosses -------------------------------------------------------------------------------------------- */

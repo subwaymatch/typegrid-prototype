@@ -231,12 +231,75 @@ button:hover {
   --print: var(--red);
 }
 
+/* Teal and gray are deeper here than on the rest of the page, so that white can be read on them. */
 .photo--teal {
-  --print: var(--teal);
+  --print: #0ca89b;
 }
 
 .photo--ink {
-  --print: #d9d9d9;
+  --print: #8c8c8c;
+}
+
+/*
+ * The widths of the year, in pixels, set across the photographs like the figures of the 2013 poster.
+ * The line is as tall as a figure, so that figures stand exactly as far from the edge as the words do.
+ */
+.photo {
+  --inset: clamp(16px, 2.4vw, 28px);
+  --figure: 75.6cqw;
+  container-type: inline-size;
+}
+
+.photo--half {
+  --figure: 48.6cqw;
+}
+
+.photo--wide {
+  --figure: 23.45cqw;
+}
+
+.photo__text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: var(--inset);
+  color: var(--paper);
+  line-height: 1;
+}
+
+.photo__text b {
+  font-weight: 600;
+}
+
+.photo__text i {
+  position: absolute;
+  bottom: var(--inset);
+  left: calc(var(--inset) - 0.047em);
+  font-size: var(--figure);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 0.7273;
+  letter-spacing: -0.05em;
+}
+
+/* A 1 begins a little closer to its edge than the other figures do. */
+.photo__text .figure-10,
+.photo__text .figure-1280 {
+  left: calc(var(--inset) - 0.031em);
+}
+
+/* The words on the laptop begin above its 8. */
+.photo__text b + span {
+  position: absolute;
+  left: calc(var(--inset) + max(0.962 * var(--figure), 6.6em));
+}
+
+/* On a phone every figure is as large as the ones on the two small photographs. */
+@media (max-width: 767px) {
+  .photo.mobile-12,
+  .photo--wide {
+    --figure: 36cqw;
+  }
 }
 
 /* Rows sit as far apart as columns do. */

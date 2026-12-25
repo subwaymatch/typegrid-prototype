@@ -178,7 +178,8 @@ canvas('.timetable canvas', (context, width, height, time) => {
 }
 
 // Lights: a façade at night. Now and then the lit windows happen to spell one of the two cities. The two
-// red windows are always lit, and turn out to be the dots of the Ü.
+// red windows are always lit, and turn out to be the dots of the Ü. The windows are squares, thirty-five from one
+// side of the page's columns to the other, and both names begin where the text above them does.
 {
   const letters = {
     B: '####.#...##...#####.#...##...#####.',
@@ -193,49 +194,61 @@ canvas('.timetable canvas', (context, width, height, time) => {
     C: '.#####....#....#....#....#.....####',
     H: '#...##...##...#######...##...##...#',
   }
-  const across = 39
-  const down = 13
+  const count = 35
+  const size = 0.62
   const chance = (n) => {
     const value = Math.sin(n * 127.1 + 11.7) * 43758.5453
     return value - Math.floor(value)
   }
   const spell = (word) => {
     const lit = new Set()
-    const wide = [...word].map((letter) => letters[letter].length / 7)
-    let x = Math.floor((across - wide.reduce((sum, value) => sum + value + 1, -1)) / 2)
-    ;[...word].forEach((letter, n) => {
-      ;[...letters[letter]].forEach((part, k) => {
-        if (part === '#') lit.add((Math.floor(k / wide[n]) + 3) * across + x + (k % wide[n]))
-      })
-      x += wide[n] + 1
-    })
-    return (n) => (lit.has(n) ? 1 : 0)
+    let x = 0
+    for (const letter of word) {
+      const wide = letters[letter].length / 7
+      ;[...letters[letter]].forEach((part, n) => part === '#' && lit.add(`${x + (n % wide)} ${Math.floor(n / wide)}`))
+      x += wide + 1
+    }
+    return (column, row) => (lit.has(`${column} ${row}`) ? 1 : 0)
   }
-  const anyone = (seed) => (n) => {
-    const luck = chance(n + seed * 1000)
+  const anyone = (seed) => (column, row) => {
+    const luck = chance(row * 97 + column + seed * 5000)
     return luck < 0.24 ? [0.3, 0.55, 1][Math.floor(luck * 12.5)] : 0
   }
   const evenings = [spell('BASEL'), anyone(1), spell('ZURICH'), anyone(2)]
-  // The second letter of ZÜRICH starts in the tenth window, six after the first.
-  const always = new Set([across + 10, across + 12])
+  // The U of ZÜRICH is the second letter, and its dots are two rows above it.
+  const always = (column, row) => row === -2 && (column === 7 || column === 9)
   const lasts = 7
+  let measured = 0
+  let left = 0
+  let pitch = 0
 
   canvas('.lights', (context, width, height, time) => {
+    if (width !== measured) {
+      const text = document.querySelector('#lights .row')
+      const { paddingLeft } = getComputedStyle(text)
+      measured = width
+      left = text.getBoundingClientRect().left - context.canvas.getBoundingClientRect().left + parseFloat(paddingLeft)
+      pitch = (text.clientWidth - 2 * parseFloat(paddingLeft)) / (count - 1 + size)
+    }
     context.fillStyle = INK
     context.fillRect(0, 0, width, height)
-    const [wide, tall] = [width / across, height / down]
+    const rows = Math.round(height / pitch - 1 + size)
+    // The names are nine rows tall, dots and all.
+    const first = Math.floor((rows - 9) / 2) + 2
     const evening = Math.floor(time / lasts)
     const now = evenings[evening % evenings.length]
     const before = evenings[(evening + evenings.length - 1) % evenings.length]
-    for (let n = 0; n < across * down; n++) {
-      const x = ((n % across) + 0.2) * wide
-      const y = (Math.floor(n / across) + 0.17) * tall
-      // Everybody finds the switch at their own moment, within the first three seconds.
-      const part = Math.min(1, Math.max(0, ((time % lasts) - chance(n + 0.5) * 3) / 0.35))
-      const light = before(n) + (now(n) - before(n)) * part
-      const tone = Math.round(42 + light * 213)
-      context.fillStyle = always.has(n) ? RED : `rgb(${tone} ${tone} ${tone})`
-      context.fillRect(x, y, wide * 0.6, tall * 0.66)
+    for (let line = 0; line < rows; line++) {
+      const row = line - first
+      const y = (line + 1 - size) * pitch
+      for (let column = -Math.ceil(left / pitch); left + column * pitch < width; column++) {
+        // Everybody finds the switch at their own moment, within the first three seconds.
+        const part = Math.min(1, Math.max(0, ((time % lasts) - chance(line * 53 + column + 0.5) * 3) / 0.35))
+        const light = before(column, row) + (now(column, row) - before(column, row)) * part
+        const tone = Math.round(42 + light * 213)
+        context.fillStyle = always(column, row) ? RED : `rgb(${tone} ${tone} ${tone})`
+        context.fillRect(left + column * pitch, y, pitch * size, pitch * size)
+      }
     }
   })
 }

@@ -62,8 +62,9 @@
   }
 
   .cover--rhythm .beats {
-    --drift: 7px;
-    animation: drift 1.4s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: grow 1.4s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
   }
 
   .cover--hierarchy .steps {
@@ -77,8 +78,9 @@
     animation: slide 3.5s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
   }
 
+  /* The red goes from each half to the next. */
   .cover--proportion .halves {
-    animation: glow 3s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+    animation: take-turns 12s linear calc((var(--i) - 8) * 1.5s) infinite;
   }
 
   .cover--repetition .turns {
@@ -133,6 +135,22 @@
 
   100% {
     transform: rotate(360deg);
+  }
+}
+
+@keyframes take-turns {
+  0%,
+  10% {
+    fill: var(--red);
+  }
+
+  14%,
+  96% {
+    fill: var(--ink);
+  }
+
+  100% {
+    fill: var(--red);
   }
 }
 

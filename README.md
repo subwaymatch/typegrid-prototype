@@ -11,7 +11,8 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Six:** the poster's bar at twice the width, stepping down the page.
 - **Four:** the default grid in red with a second grid in teal over it, one of its four numbers
   changed. Where they overlap, the two multiply.
-- **Three, two and one:** the 2013 site on three phones, two tablets and a laptop.
+- **Three, two and one:** the 2013 site on three phones, two tablets and a laptop, with the width of each
+  in pixels set across them: 320, 1024 and 1280.
 - **A short history of the grid system**, from ruled manuscripts to CSS Grid, with every figure drawn to
   its real proportions and sixteen CSS grid libraries drawn to one scale.
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place

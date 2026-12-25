@@ -147,8 +147,14 @@
 
 /* Sleeves -------------------------------------------------------------------------------------- */
 
-.sleeve--solo .waits {
+.sleeve--solo .waits,
+.sleeve--fade .fades {
   opacity: 0.22;
+}
+
+.sleeve--loud .spreads {
+  fill: none;
+  stroke: var(--ink);
 }
 
 .sleeve--beat .off {
@@ -276,8 +282,17 @@
   }
 
   /* Each letter swells a moment after the one before it. */
+  .sleeve--loud :is(.beats, .spreads) {
+    transform-origin: 130px 114px;
+  }
+
   .sleeve--loud .beats {
-    animation: thump 1.5s ease-in-out calc(var(--i) * 0.2s - 3s) infinite alternate;
+    animation: thump 1.4s ease-in-out infinite alternate;
+  }
+
+  /* By the end each ring has become the next one, so there is no jump when it starts again. */
+  .sleeve--loud .spreads {
+    animation: spread 2.8s linear infinite;
   }
 
   .sleeve--quiet .wanders {
@@ -358,6 +373,12 @@
 
   to {
     transform: scale(1.05);
+  }
+}
+
+@keyframes spread {
+  to {
+    transform: scale(1.45);
   }
 }
 
