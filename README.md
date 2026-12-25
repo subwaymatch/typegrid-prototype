@@ -8,8 +8,8 @@ A portfolio page for Typegrid, a 12-column grid system released in 2013 and feat
 It has one idea. The hero is the 2013 poster, twelve translucent bars over large type, and on
 desktop those bars are the page's real columns. Everything after it divides the same twelve again:
 
-- **Twelve, four and thirteen:** the introduction under three large figures, each drawn with five parallel
-  red lines that thicken and thin in turn.
+- **Twelve, four and thirteen:** the introduction, counted instead of written: twelve columns, bars as long
+  as the four default numbers, and thirteen days, on two lines with one cell left empty.
 - **Six:** the poster's bar at twice the width, stepping down the page.
 - **Four:** the default grid in red with a second grid in teal over it, one of its four numbers
   changed. Where they overlap, the two multiply.
