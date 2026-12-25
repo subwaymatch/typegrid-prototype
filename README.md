@@ -46,6 +46,10 @@ A few rules hold it together: three type sizes (the poster, the messages and the
 typeface, one text color, red and teal only for the grid and the mark, and every element starting on
 a column line. The word search is the one place with another typeface: Archivo, at its widest.
 
+The stamps are twelve summits, five in Korea and seven in Switzerland, from the lowest to the highest:
+Gwanaksan, Bukhansan, Seoraksan, Rigi, Jirisan, Hallasan, Säntis, Titlis, Eiger, Jungfrau, Matterhorn
+and Dufourspitze. The number on each one is its height in meters.
+
 A message is the short line that opens a section. It gets the class `message`: 32px on a desktop,
 28px on a tablet and 24px on a phone, in weight 500. Facts and longer paragraphs stay at 17px.
 "Show the grid" in the masthead, or the `G` key, lays the twelve columns over the page.

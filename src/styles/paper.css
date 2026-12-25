@@ -42,6 +42,51 @@
   }
 }
 
+/* Stamps ----------------------------------------------------------------------------------------- */
+
+/* White paper on a white page: only its shadow shows where the perforated edge is. */
+.stamp {
+  filter: drop-shadow(0 0 0.75px rgb(0 0 0 / 0.32)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14));
+}
+
+.stamp .height {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.stamp .ice {
+  fill: var(--pale-teal);
+}
+
+.stamp .mint {
+  fill: #7debe1;
+}
+
+.stamp .rose {
+  fill: #f58b7f;
+}
+
+.stamp .wine {
+  fill: #7c160c;
+}
+
+.stamp .mist {
+  fill: #ececec;
+}
+
+.stamp .stone {
+  fill: #555;
+}
+
+.stamp .coal {
+  fill: #2a2a2a;
+}
+
+.stamp .dusk {
+  fill: #052925;
+}
+
 /* Movement ---------------------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -93,10 +138,23 @@
     animation: drift 5s ease-in-out infinite alternate;
   }
 
-  .stamp .grows {
-    transform-box: fill-box;
-    transform-origin: 50% 100%;
-    animation: grow 3.4s ease-in-out calc(var(--i) * -0.42s) infinite alternate;
+  /* The day goes by: the shade moves over each summit, and the sun or the moon sinks a little. */
+  .stamp .ridge {
+    animation: daylight 6s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+  }
+
+  .stamp .sun {
+    --drift: 5px;
+    animation: drift 6s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+  }
+
+  .stamp .ripple {
+    --by: 10px;
+    animation: slide 4s ease-in-out infinite alternate;
+  }
+
+  .stamp .ripple:last-of-type {
+    animation-direction: alternate-reverse;
   }
 
   .underground .train {
@@ -151,6 +209,16 @@
 
   100% {
     fill: var(--red);
+  }
+}
+
+@keyframes daylight {
+  from {
+    transform: skewX(-6deg);
+  }
+
+  to {
+    transform: skewX(6deg);
   }
 }
 
