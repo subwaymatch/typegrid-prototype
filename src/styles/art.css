@@ -109,14 +109,6 @@
 
 /* Canvas plates in a row, and their proportions -------------------------------------------------- */
 
-.gravel {
-  aspect-ratio: 1160 / 660;
-}
-
-.paths {
-  aspect-ratio: 2;
-}
-
 .strings {
   aspect-ratio: 1160 / 760;
 }
@@ -127,37 +119,6 @@
 
 .ridges {
   aspect-ratio: 1160 / 800;
-}
-
-/* Rings ------------------------------------------------------------------------------------------ */
-
-.rings {
-  position: relative;
-  height: clamp(420px, 52vw, 800px);
-  isolation: isolate;
-}
-
-.rings i {
-  --ring: max(15px, 1.9vw);
-  position: absolute;
-  inset: -40vw;
-  background: repeating-radial-gradient(
-    circle at var(--at) 50%,
-    var(--c) 0 calc(var(--ring) / 2 - 0.5px),
-    transparent calc(var(--ring) / 2 + 0.5px) calc(var(--ring) - 0.5px),
-    var(--c) var(--ring)
-  );
-  mix-blend-mode: multiply;
-}
-
-.rings i:first-child {
-  --c: var(--red);
-  --at: 44%;
-}
-
-.rings i:last-child {
-  --c: var(--teal);
-  --at: 56%;
 }
 
 /* Combinations ------------------------------------------------------------------------------------ */
@@ -472,16 +433,6 @@
     transform-box: fill-box;
     transform-origin: 50% 50%;
     animation: pulse 3s ease-in-out calc(var(--i) * -0.22s) infinite alternate;
-  }
-
-  .rings i {
-    --drift: 13vw;
-    animation: drift-across 17s ease-in-out -5s infinite alternate;
-  }
-
-  .rings i:last-child {
-    animation-duration: 23s;
-    animation-direction: alternate-reverse;
   }
 
   .combination i {

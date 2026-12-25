@@ -359,62 +359,6 @@ canvas('.loose', (context, width, height, time) => {
   }
 }
 
-// Gravel: twenty-two columns of twelve squares, each turned and pushed further than the one before.
-{
-  const random = sequence(5)
-  const stones = Array.from({ length: 22 * 12 }, () => [random() - 0.5, random() - 0.5, random() - 0.5, random() * 6.28])
-  canvas('.gravel', (context, width, height, time) => {
-    const side = width / 23.4
-    const top = (height - side * 12) / 2
-    context.lineWidth = Math.max(1, width / 800)
-    stones.forEach(([turn, x, y, phase], n) => {
-      const column = Math.floor(n / 12)
-      const loose = (column / 21) ** 1.6 * (1 + 0.35 * Math.sin(time * 0.7 + phase))
-      context.save()
-      context.translate(
-        (column + 0.5 + x * loose * 1.1) * side + context.lineWidth,
-        top + ((n % 12) + 0.5 + y * loose * 1.1) * side,
-      )
-      context.rotate(turn * loose * 1.9 + loose * 0.12 * Math.sin(time * 0.5 + phase))
-      context.strokeStyle = n === 197 ? RED : INK
-      if (n === 197) {
-        context.fillStyle = RED
-        context.fillRect(-side / 2, -side / 2, side, side)
-      }
-      context.strokeRect(-side / 2, -side / 2, side, side)
-      context.restore()
-    })
-  })
-}
-
-// Paths: a tile with four lines around each of two corners. A quarter turn always joins up again.
-{
-  const random = sequence(23)
-  const tiles = Array.from({ length: 72 }, () => [Math.floor(random() * 2), 7 + random() * 9, random()])
-  canvas('.paths', (context, width, height, time) => {
-    const side = width / 12
-    context.lineWidth = side * 0.085
-    tiles.forEach(([start, period, phase], n) => {
-      const cycle = time / period + phase
-      const move = ease(Math.max(0, ((cycle % 1) - 0.84) / 0.16))
-      context.save()
-      context.translate(((n % 12) + 0.5) * side, (Math.floor(n / 12) + 0.5) * side)
-      context.rotate(((start + Math.floor(cycle) + move) * Math.PI) / 2)
-      for (const corner of [-1, 1]) {
-        const from = corner < 0 ? 0 : Math.PI
-        ;[0.29, 0.43, 0.57, 0.71].forEach((radius, line) => {
-          context.beginPath()
-          // A hair longer than a quarter, so that no gap shows where two tiles meet.
-          context.arc((corner * side) / 2, (corner * side) / 2, radius * side, from - 0.012, from + Math.PI / 2 + 0.012)
-          context.strokeStyle = line % 3 ? RED : INK
-          context.stroke()
-        })
-      }
-      context.restore()
-    })
-  })
-}
-
 // Combinations: four directions of line give fifteen different mixtures.
 {
   const element = document.querySelector('.combinations')
