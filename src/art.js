@@ -122,25 +122,6 @@ export function follow(selector, wander) {
   }
 }
 
-// Fold: a chequerboard whose columns close up around a line that wanders from side to side.
-canvas('.fold', (context, width, height, time) => {
-  const rows = 12
-  const columns = width > 700 ? 56 : 28
-  const centre = columns * (0.5 + 0.3 * Math.sin(time * 0.32))
-  const widths = Array.from({ length: columns }, (_, n) => {
-    const distance = (n + 0.5 - centre) / (columns * 0.3)
-    return 1 - 0.94 * Math.exp(-distance * distance)
-  })
-  const unit = width / widths.reduce((sum, value) => sum + value, 0)
-  const tall = height / rows
-  context.fillStyle = INK
-  let x = 0
-  widths.forEach((value, column) => {
-    for (let row = column % 2; row < rows; row += 2) context.fillRect(x, row * tall, value * unit, tall)
-    x += value * unit
-  })
-})
-
 // Needles: every line turns to face the pointer, or a slow wandering point when there is none.
 {
   const point = follow('.needles', (width, height, time) => [

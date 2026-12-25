@@ -180,35 +180,6 @@
   }
 }
 
-/* Crosses -------------------------------------------------------------------------------------------- */
-
-.crosses {
-  row-gap: var(--tg-gutter);
-}
-
-.cross {
-  display: block;
-  width: 100%;
-  overflow: hidden;
-}
-
-.cross rect {
-  fill: var(--ink);
-  transform-origin: 50% 50%;
-}
-
-.cross .ground {
-  fill: #f3f3f3;
-}
-
-.cross--flag rect {
-  fill: var(--paper);
-}
-
-.cross--flag .ground {
-  fill: var(--red);
-}
-
 /* Movement ------------------------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
@@ -245,14 +216,6 @@
 
   .street-posters .lit {
     animation: go-out 5s ease-in-out infinite alternate;
-  }
-
-  .cross:not(.cross--flag) .upright {
-    animation: thicken-across 5s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
-  }
-
-  .cross:not(.cross--flag) .level {
-    animation: thicken-down 5s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
   }
 }
 
@@ -293,25 +256,5 @@
 
   100% {
     opacity: 0.25;
-  }
-}
-
-@keyframes thicken-across {
-  from {
-    transform: scaleX(0.7);
-  }
-
-  to {
-    transform: scaleX(1.3);
-  }
-}
-
-@keyframes thicken-down {
-  from {
-    transform: scaleY(0.7);
-  }
-
-  to {
-    transform: scaleY(1.3);
   }
 }

@@ -252,19 +252,3 @@ canvas('.timetable canvas', (context, width, height, time) => {
     }
   })
 }
-
-// Crosses: arms of every proportion. The red one is the flag's, and it does not move.
-{
-  const element = document.querySelector('.crosses')
-  const shapes = [[1, 20], [10, 30], [3, 12], [12, 24], [4, 32], [8, 14], [2, 9], [6, 20], [10, 18], [1, 32], [15, 32], [3, 26]]
-  shapes.forEach(([thick, long], n) => {
-    const flag = thick === 6
-    const bar = (wide, tall, name) =>
-      `<rect class="${name}" x="${16 - wide / 2}" y="${16 - tall / 2}" width="${wide}" height="${tall}" />`
-    element?.insertAdjacentHTML(
-      'beforeend',
-      `<svg class="cross col-2 tablet-2 mobile-4 ${flag ? 'cross--flag' : ''}" style="--i: ${n}" viewBox="0 0 32 32">
-        <rect class="ground" width="32" height="32" />${bar(thick, long, 'upright')}${bar(long, thick, 'level')}</svg>`,
-    )
-  })
-}
