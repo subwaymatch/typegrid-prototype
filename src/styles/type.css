@@ -317,7 +317,7 @@
     --drift: 24px;
   }
 
-  /* The letter moves and the edge between its two colours stays where it is. */
+  /* The letter moves and the edge between its two colors stays where it is. */
   .sleeve--a .huge {
     --drift: 22px;
     animation: drift-across 7s ease-in-out infinite alternate;

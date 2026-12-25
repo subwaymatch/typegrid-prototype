@@ -8,6 +8,8 @@ A portfolio page for Typegrid, a 12-column grid system released in 2013 and feat
 It has one idea. The hero is the 2013 poster, twelve translucent bars over large type, and on
 desktop those bars are the page's real columns. Everything after it divides the same twelve again:
 
+- **Twelve, four and thirteen:** the introduction on three red posters. Each figure is cut into as many
+  pieces as it says, and a wave runs through them.
 - **Six:** the poster's bar at twice the width, stepping down the page.
 - **Four:** the default grid in red with a second grid in teal over it, one of its four numbers
   changed. Where they overlap, the two multiply.
@@ -17,14 +19,14 @@ desktop those bars are the page's real columns. Everything after it divides the 
   its real proportions, and the CSS grid libraries of 2007 to 2013 with their logos.
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place
   and a line about it. Red is kept for a poster, an arrow and the fire station's letters, and the ticket
-  machine keeps its own colours. Those three are AVIF files, because WebP blurs the edges of a colour.
+  machine keeps its own colors. Those three are AVIF files, because WebP blurs the edges of a color.
 - **After the photographs:** six plates made from what is in them, all in black, white and red: a street
   through twelve columns, arrows that turn to a red square, a day of trains, six street posters, the 26
   cantons in the order they joined, and a façade whose windows spell Basel and Zürich.
   They are in `src/swiss.js` and `src/styles/swiss.css`.
 - **The mark**, eight columns wide.
 
-Between and after those come the decorative plates, all drawn from the same columns and colours:
+Between and after those come the decorative plates, all drawn from the same columns and colors:
 light, arches, posters, pages, quarter circles, needles, blocks, burst, loose, strings, half
 step, pleats, ridges and overprint. Then a set made of lettering: calendar, rag, less and more,
 search, eight paperbacks, basket, twelve stamps, figure, twelve record sleeves, underground, noon
@@ -34,7 +36,7 @@ inline SVG, drawn at the size they have on the full page. Each plate is one comm
 it.
 
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
-colour, red and teal only for the grid and the mark, and every element starting on a column line. The
+color, red and teal only for the grid and the mark, and every element starting on a column line. The
 word search is the one place with another typeface: Archivo, at its widest.
 "Show the grid" in the masthead, or the `G` key, lays the twelve columns over the page.
 
@@ -52,7 +54,7 @@ word search is the one place with another typeface: Archivo, at its widest.
   screen. With reduced motion, everything is still.
 - Inter (variable), self-hosted through Fontsource, in weights 400 and 600.
 - The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
-  black and white with only the teal and red on the screens left in colour. A name and an
+  black and white with only the teal and red on the screens left in color. A name and an
   email address visible in one of them were painted out.
 
 ## Sources for the history

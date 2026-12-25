@@ -75,8 +75,8 @@ lettering('.figure-ground', (context, width, height, time) => {
   // The second word is 3.261 ems wide, so it runs from the first column to the last.
   const size = width / 3.262
   context.font = face(size)
-  const words = (colour) => {
-    context.fillStyle = colour
+  const words = (color) => {
+    context.fillStyle = color
     spell(context, 'Figure', 0, size * 0.78, size)
     spell(context, 'Ground', 0, size * 1.72, size)
   }
@@ -127,7 +127,7 @@ lettering('.figure-ground', (context, width, height, time) => {
     for (const outline of outlines) {
       outline.forEach(([x, y], n) => {
         const [nextX, nextY] = outline[(n + 1) % outline.length]
-        // All drawn the same way round, so that where they overlap they add up instead of cancelling out.
+        // All drawn the same way round, so that where they overlap they add up instead of canceling out.
         const corners = [
           [x, y],
           [nextX, nextY],

@@ -97,10 +97,10 @@ canvas('.timetable canvas', (context, width, height, time) => {
   const hour = (hours[11].offsetLeft - hours[0].offsetLeft) / 22
   const line = Math.max(1, Math.min(2, width / 580))
   const edge = line * 2
-  const run = (from, down, colour, wide) => {
+  const run = (from, down, color, wide) => {
     const [x, y] = [from * hour, down ? edge : height - edge]
     const [dx, dy] = [(58 / 60) * hour, (height - edge * 2) * (down ? 1 : -1)]
-    context.strokeStyle = colour
+    context.strokeStyle = color
     context.lineWidth = wide
     context.beginPath()
     context.moveTo(x, y)

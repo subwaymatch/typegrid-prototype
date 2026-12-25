@@ -15,6 +15,13 @@ Always give the user the preview URL as soon as it is available, after every pus
 - If the build fails, say so and give the reason instead of an old preview.
 - `main` is the live site: https://typegrid.subwaymatch.workers.dev
 
+## Language
+
+Write in US English everywhere: the page, alt text, notes, code, commit messages and pull requests.
+
+- Spelling: "color", "center", "gray", "centimeters". Dates: "July 23, 2024".
+- Names and titles stay as they were published, such as *Designing Programmes*.
+
 ## Generating images
 
 Use OpenAI's GPT Image 2.6 for every generated image, with these settings:

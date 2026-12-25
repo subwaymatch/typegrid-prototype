@@ -30,13 +30,13 @@ document.addEventListener('keydown', (event) => {
 
 // The mosaic: one quarter circle per module, in a fixed but irregular order.
 const tiles = document.querySelector('.tiles')
-const colours = ['--red', '--teal', '--red', '--ink', '--teal', '--pale-red', '--pale-teal']
+const colors = ['--red', '--teal', '--red', '--ink', '--teal', '--pale-red', '--pale-teal']
 let seed = 7
 const next = (n) => (seed = (seed * 16807) % 2147483647) % n
 
 for (let i = 0; i < 72; i++) {
   const tile = document.createElement('i')
-  tile.style.setProperty('--c', `var(${colours[next(colours.length)]})`)
+  tile.style.setProperty('--c', `var(${colors[next(colors.length)]})`)
   tile.style.setProperty('--turn', `${next(4) * 90}deg`)
   tile.style.setProperty('--when', `${-next(32000)}ms`)
   tiles.append(tile)

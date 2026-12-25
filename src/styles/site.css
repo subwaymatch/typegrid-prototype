@@ -1,11 +1,11 @@
 /*
- * Typegrid. Layout comes from /typegrid.css; this file is type, colour and the plates.
+ * Typegrid. Layout comes from /typegrid.css; this file is type, color and the plates.
  *
  * The page is one idea: the hero is twelve columns, and every plate after it divides
  * them again, into six, four, three, two and one.
  *
  * - Two type sizes, the poster and the text. Only the poster and the name are semibold.
- * - One text colour. Red and teal belong to the grid and the mark.
+ * - One text color. Red and teal belong to the grid and the mark.
  * - Every text starts at column 1, 5 or 9. No borders, boxes or buttons.
  */
 
@@ -155,7 +155,7 @@ button:hover {
  * The bars are drawn over the type, so the letters turn oxblood where they cross.
  * Opacity eases from nothing to one half at about 60% of the height and back again.
  * Each bar is a part of its own, longer than the poster, and slides up and down behind a mask
- * that always lets the colour end in the same two places.
+ * that always lets the color end in the same two places.
  */
 .poster__bars {
   display: flex;
@@ -205,9 +205,54 @@ button:hover {
   );
 }
 
+/* Tally: twelve columns, four numbers and September 13 -------------------------- */
+
 .intro {
-  row-gap: var(--line);
+  row-gap: var(--tg-gutter);
   margin-top: clamp(40px, 6.5vw, 96px);
+}
+
+/* The text is at the head of the poster and the figure on its foot, as on the others. */
+.tally {
+  --inset: clamp(16px, 2.4vw, 28px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 48px;
+  min-height: 509px;
+  padding: var(--inset);
+  overflow: hidden;
+  background: var(--red);
+}
+
+.tally p {
+  margin-top: -0.35em;
+}
+
+.tally a:hover {
+  color: inherit;
+  text-decoration-thickness: 2px;
+}
+
+.tally__figure {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  fill: var(--paper);
+}
+
+/* Each piece is seen through a frame of its own, and slides one way or the other behind it. */
+.tally .piece {
+  --far: 9px;
+  transform: translate(calc(var(--x, 0) * var(--at, 1) * var(--far)), calc(var(--y, 0) * var(--at, 1) * var(--far)));
+}
+
+.tally--twelve .piece {
+  --y: 1;
+}
+
+.tally--thirteen .piece {
+  --x: 1;
 }
 
 /* Plates --------------------------------------------------------------------- */
@@ -522,8 +567,8 @@ figcaption {
 
 /*
  * The column edges, measured from the middle of the page, are the radii of the rings.
- * One mask draws the rings above the centre line and the bars below it; a single sweep
- * of colour turns behind it.
+ * One mask draws the rings above the center line and the bars below it; a single sweep
+ * of color turns behind it.
  */
 .arches {
   --k: calc(100cqw / 1160);
@@ -728,7 +773,7 @@ figcaption {
   );
 }
 
-/* A still shape, with a band of colour behind it that is free to travel. */
+/* A still shape, with a band of color behind it that is free to travel. */
 .block,
 .fields,
 .asymmetric i:first-child {
@@ -1030,13 +1075,18 @@ figcaption {
  * Movement ----------------------------------------------------------------------------
  *
  * Two kinds, both small. As a plate scrolls in, its bars start together and then part.
- * After that they never quite stop: the colour drifts up and down the bars, and the
+ * After that they never quite stop: the color drifts up and down the bars, and the
  * changed grids breathe against the default one. The drift only uses transform and
  * scale, so it runs off the main thread.
  */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* The poster's bars come down one after another. By then a wave of colour is running through them. */
+  /* A wave runs through the pieces of each figure. */
+  .tally .piece {
+    animation: slide-apart 2.8s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--i) * -0.48s) infinite alternate;
+  }
+
+  /* The poster's bars come down one after another. By then a wave of color is running through them. */
   .poster__bars i {
     --lag: 0.95s;
     transform-origin: 50% 0;
@@ -1198,7 +1248,7 @@ figcaption {
   }
 
   /* Nothing moves while it is out of sight. */
-  [data-art]:not(.is-near) :is(i, img, svg, path),
+  [data-art]:not(.is-near) :is(i, img, svg, path, use),
   [data-art]:not(.is-near) i::before,
   [data-art]:not(.is-near) i::after {
     animation-play-state: paused;
@@ -1254,17 +1304,6 @@ figcaption {
       animation-range: entry 0% cover 18%;
     }
 
-    /* The first text may already be on the screen, so it settles as soon as it is all in view. */
-    .intro {
-      view-timeline: --intro;
-    }
-
-    .intro p {
-      animation: rise linear backwards;
-      animation-timeline: --intro;
-      animation-range: entry 0% entry 100%;
-    }
-
     /* Only the part that runs on its own stops out of sight. The part tied to scrolling must not. */
     .mark[data-art]:not(.is-near) path {
       animation-play-state: paused, running;
@@ -1291,6 +1330,16 @@ figcaption {
 
   to {
     transform: translateY(11%);
+  }
+}
+
+@keyframes slide-apart {
+  from {
+    transform: translate(calc(var(--x, 0) * var(--far) * -1), calc(var(--y, 0) * var(--far) * -1));
+  }
+
+  to {
+    transform: translate(calc(var(--x, 0) * var(--far)), calc(var(--y, 0) * var(--far)));
   }
 }
 

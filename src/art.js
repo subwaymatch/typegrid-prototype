@@ -161,11 +161,11 @@ canvas('.blocks', (context, width, height, time) => {
   const down = across / 2
   const foot = 0.8
   const base = height - count * 2 * down
-  const face = (colour, points) => {
+  const face = (color, points) => {
     context.beginPath()
     points.forEach(([x, y]) => context.lineTo(x, y))
     context.closePath()
-    context.fillStyle = colour
+    context.fillStyle = color
     context.fill()
   }
   for (let row = 0; row < count; row++) {
@@ -183,15 +183,15 @@ canvas('.blocks', (context, width, height, time) => {
   }
 })
 
-// Loose: the page's twelve columns printed in both colours, drifting apart on the way down.
+// Loose: the page's twelve columns printed in both colors, drifting apart on the way down.
 canvas('.loose', (context, width, height, time) => {
   const { step, left } = pageColumns(context, width)
   const wide = document.querySelector('.overlay i').getBoundingClientRect().width || step * 0.6
   context.globalCompositeOperation = 'multiply'
-  for (const [colour, side] of [[RED, 1], [TEAL, -1]]) {
-    context.fillStyle = colour
+  for (const [color, side] of [[RED, 1], [TEAL, -1]]) {
+    context.fillStyle = color
     for (let column = 0; column < 12; column++) {
-      const centre = (y) => {
+      const center = (y) => {
         const slack = Math.max(0, y / height - 0.12) ** 1.7
         return (
           left + (column + 0.5) * step +
@@ -201,8 +201,8 @@ canvas('.loose', (context, width, height, time) => {
       }
       context.beginPath()
       const steps = 120
-      for (let n = 0; n <= steps; n++) context.lineTo(centre((n / steps) * height) - wide / 2, (n / steps) * height)
-      for (let n = steps; n >= 0; n--) context.lineTo(centre((n / steps) * height) + wide / 2, (n / steps) * height)
+      for (let n = 0; n <= steps; n++) context.lineTo(center((n / steps) * height) - wide / 2, (n / steps) * height)
+      for (let n = steps; n >= 0; n--) context.lineTo(center((n / steps) * height) + wide / 2, (n / steps) * height)
       context.fill()
     }
   }
@@ -246,8 +246,8 @@ canvas('.loose', (context, width, height, time) => {
       } else if (kind === 'h') {
         page.append(svg('rect', { class: 'ink-fill', x, y, width: Math.min(width, 100), height: 12 }))
       } else {
-        const colour = kind === 'r' ? 'red' : 'ink-fill'
-        page.append(svg('rect', { class: `${colour} picture`, style: `--i: ${count++}`, x, y, width, height }))
+        const color = kind === 'r' ? 'red' : 'ink-fill'
+        page.append(svg('rect', { class: `${color} picture`, style: `--i: ${count++}`, x, y, width, height }))
       }
     }
     element.append(page)
@@ -351,7 +351,7 @@ canvas('.pleats', (context, width, height, time) => {
     const fold = deepest * (0.52 + 0.48 * Math.sin(time * 0.8 - column * 0.26))
     return [lean + column * wide + (row % 2 ? lean : -lean), deepest + row * tall + (column % 2 ? fold : -fold)]
   }
-  const colours = [RED, PALE_RED, TEAL, PALE_TEAL]
+  const colors = [RED, PALE_RED, TEAL, PALE_TEAL]
   for (let row = 0; row < rows; row++) {
     for (let column = 0; column < columns; column++) {
       context.beginPath()
@@ -360,7 +360,7 @@ canvas('.pleats', (context, width, height, time) => {
       context.lineTo(...place(column + 1, row + 1))
       context.lineTo(...place(column, row + 1))
       context.closePath()
-      context.fillStyle = context.strokeStyle = colours[(row % 2) * 2 + (column % 2)]
+      context.fillStyle = context.strokeStyle = colors[(row % 2) * 2 + (column % 2)]
       context.lineWidth = 0.6
       context.fill()
       context.stroke()
