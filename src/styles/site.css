@@ -329,41 +329,6 @@ figcaption {
   margin-top: 14px;
 }
 
-/* Letters ----------------------------------------------------------------------- */
-
-/* Each letter is far larger than its module, and is printed once in red and once in teal. */
-.letters {
-  row-gap: var(--tg-gutter);
-}
-
-.letters i {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: clip;
-  isolation: isolate;
-  container-type: inline-size;
-  font-style: normal;
-}
-
-.letters i::before,
-.letters i::after {
-  content: attr(data-letter);
-  position: absolute;
-  top: var(--y);
-  left: var(--x);
-  color: var(--red);
-  font-size: calc(var(--size) * 1cqw);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  mix-blend-mode: multiply;
-}
-
-.letters i::after {
-  color: var(--teal);
-  translate: 7cqw 6cqw;
-}
-
 /* Arches ------------------------------------------------------------------------- */
 
 /*
@@ -1031,14 +996,6 @@ figcaption {
     animation: surface 10s ease-in-out calc(var(--n) * -2s) infinite;
   }
 
-  .letters i::before {
-    animation: register 7s ease-in-out calc(var(--i) * -1.7s) infinite alternate;
-  }
-
-  .letters i::after {
-    animation: register 9s ease-in-out calc(var(--i) * -2.3s) infinite alternate-reverse;
-  }
-
   .arches i::before {
     animation: turn 24s linear infinite;
   }
@@ -1317,16 +1274,6 @@ figcaption {
 
   to {
     translate: 0 var(--apart);
-  }
-}
-
-@keyframes register {
-  from {
-    transform: translate(-3cqw, -2cqw);
-  }
-
-  to {
-    transform: translate(4cqw, 3cqw);
   }
 }
 
