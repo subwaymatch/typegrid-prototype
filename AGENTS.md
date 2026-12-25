@@ -32,6 +32,9 @@ Use OpenAI's GPT Image 2.6 for every generated image, with these settings:
   detail or a precise edit.
 - A transparent background needs `webp` or `png`. Ask for it in the prompt as well, and check that the
   file really has an alpha channel before you use it.
-- The endpoints are `/v1/images/generations` and `/v1/images/edits`. For several images that nobody is
-  waiting for, send the same requests through the Batch API, `/v1/batches`.
+- Always send the requests through the Batch API, `/v1/batches`, even for a single image, unless the user
+  says otherwise. Each line of the batch file is one request to `/v1/images/generations` or
+  `/v1/images/edits`, with the settings above as its `body`.
+- A batch can take up to 24 hours. Tell the user that it has been sent, and carry on with other work
+  until it is done. If the batch is refused or fails, say so and ask before you send a direct request.
 - The key is in `OPENAI_API_KEY`. Never print it or commit it.
