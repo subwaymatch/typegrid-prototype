@@ -23,7 +23,7 @@ desktop those bars are the page's real columns. Everything after it divides the 
   the line is about. The hospital and the three with red are AVIF files, because WebP blurs the edges of a
   color.
 - **After the photographs:** six plates made from what is in them, all in black, white and red: a street
-  through twelve columns, arrows that turn to a red square, the lines of a timetable with a train every hour, six
+  through twelve columns, arrows that turn to a red square, railroad tracks with a train every hour, six
   street posters, the 26 cantons in the order they joined, and a façade whose windows spell Basel and
   Zürich. They are in `src/swiss.js` and `src/styles/swiss.css`. The trains are three of the
   Swiss railroads, seen from above: the Twindexx of the IC 3, a Re 460 with double-deck coaches, and the

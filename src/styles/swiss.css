@@ -76,11 +76,9 @@
 
 /* Timetable ------------------------------------------------------------------------------------ */
 
-/* The trains on the last line are wider than the line, so the canvas goes past the edge of the page by half a train. */
 .timetable canvas {
   display: block;
-  width: calc(100% + 16px);
-  max-width: none;
+  width: 100%;
   height: var(--tall);
 }
 
@@ -88,52 +86,28 @@
   --tall: clamp(420px, 50vw, 640px);
 }
 
-/* The first hour is at the left end of the lines and the last one at the right end. The first two columns are for
-   the names of the stations, and a third one on a phone. */
+/* An hour is one column, and two on a phone. The first two columns are for the names of the stations. */
 .timetable__hours {
+  --hour: calc(2 * var(--p));
   display: flex;
   justify-content: space-between;
   margin-top: 12px;
-  margin-left: calc(3 * var(--p));
+  margin-left: calc(2 * var(--p));
 }
 
 .timetable__hours span {
-  display: flex;
-  justify-content: center;
-  width: 0;
+  width: calc(0.8 * (var(--hour) - var(--tg-gutter)));
 }
 
-.timetable__hours span:first-child {
-  justify-content: start;
-}
-
-.timetable__hours span:last-child {
-  justify-content: end;
-}
-
-/* Fewer hours on a phone. */
 @media (max-width: 767px) {
-  .timetable__hours span:nth-child(-n + 2),
-  .timetable__hours span:nth-child(n + 6) {
+  .timetable__hours span:is(:first-child, :nth-child(n + 7)) {
     display: none;
-  }
-
-  .timetable__hours span:nth-child(3) {
-    justify-content: start;
-  }
-
-  .timetable__hours span:nth-child(5) {
-    justify-content: end;
   }
 }
 
 @media (min-width: 768px) {
-  .timetable canvas {
-    width: calc(100% + 24px);
-  }
-
   .timetable__hours {
-    margin-left: calc(2 * var(--p));
+    --hour: var(--p);
   }
 }
 
