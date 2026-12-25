@@ -27,10 +27,9 @@ desktop those bars are the page's real columns. Everything after it divides the 
   street posters, the 26 cantons in the order they joined, and a façade whose windows spell Basel and
   Zürich. They are in `src/swiss.js` and `src/styles/swiss.css`. The trains are generated images:
   four cars seen from above, in `src/assets/trains`, which the canvas sets on the tracks.
-- **Five artworks made from the logo**, at the end of the page: the logo at twelve weights, its two halves
-  coming apart and closing again, towers with every floor turned a little further than the last, turning
-  cubes, and a town in which every block is a logo around a courtyard. They are in `src/mark.js` and
-  `src/styles/mark.css`.
+- **Four artworks made from the logo**, at the end of the page: the logo at twelve weights, its two halves
+  coming apart and closing again, towers with every floor turned a little further than the last, and a town
+  in which every block is a logo around a courtyard. They are in `src/mark.js` and `src/styles/mark.css`.
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colors:

@@ -4,8 +4,7 @@
 
 .weights,
 .towers,
-.fit,
-.cubes {
+.fit {
   --gap: 16px;
   column-gap: var(--gap);
 }
@@ -24,10 +23,6 @@
   aspect-ratio: 1 / 1.2;
 }
 
-.cubes {
-  aspect-ratio: 1 / 1.14;
-}
-
 .courtyards {
   aspect-ratio: 1 / 0.7;
 }
@@ -35,8 +30,7 @@
 @media (min-width: 768px) {
   .weights,
   .towers,
-  .fit,
-  .cubes {
+  .fit {
     --gap: var(--tg-gutter);
   }
 
@@ -47,10 +41,6 @@
 
   .fit {
     aspect-ratio: 3 / 1.12;
-  }
-
-  .cubes {
-    aspect-ratio: 3 / 1.04;
   }
 
   .courtyards {

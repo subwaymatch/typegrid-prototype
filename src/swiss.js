@@ -94,13 +94,14 @@ function whileSeen(element, step) {
   }
 }
 
-// Timetable: an hour is one column of the page, and a railroad track is as wide as one. The trains between two
+// Timetable: an hour is one column of the page, and a railroad track is a little narrower. The trains between two
 // cities leave at the same minutes of every hour, so their tracks make a lattice. One of them is the 10:02.
 // A run of 58 minutes is drawn as a whole hour, so that every track starts and ends on a column.
 {
   const hours = [...document.querySelectorAll('.timetable__hours span')]
   // The places on a track are this far apart.
   const FINE = 4
+  const TIES = 0.8
   let shape = null
 
   // The line in the middle of a track, as places that are equally far apart: x, y and the direction.
@@ -134,7 +135,7 @@ function whileSeen(element, step) {
     return { element, width: element.width / scale, height: element.height / scale }
   }
 
-  const drawTrack = (context, color, { wide, places }) => {
+  const drawTrack = (context, color, { wide, ties, places }) => {
     const along = (side) => {
       context.beginPath()
       for (const [x, y, dx, dy] of places) context.lineTo(x - dy * side, y + dx * side)
@@ -143,7 +144,7 @@ function whileSeen(element, step) {
     context.translate(wide, 0)
     // Paper around the track, so that it crosses over the one below it.
     context.strokeStyle = PAPER
-    context.lineWidth = wide * 1.24
+    context.lineWidth = wide * (TIES + 0.24)
     along(0)
     context.strokeStyle = color
     context.lineWidth = wide * 0.13
@@ -151,8 +152,8 @@ function whileSeen(element, step) {
     const pitch = Math.max(2, Math.round((wide * 0.34) / FINE))
     for (let n = Math.round(pitch / 2); n < places.length; n += pitch) {
       const [x, y, dx, dy] = places[n]
-      context.moveTo(x - (dy * wide) / 2, y + (dx * wide) / 2)
-      context.lineTo(x + (dy * wide) / 2, y - (dx * wide) / 2)
+      context.moveTo(x - (dy * ties) / 2, y + (dx * ties) / 2)
+      context.lineTo(x + (dy * ties) / 2, y - (dx * ties) / 2)
     }
     context.stroke()
     context.lineWidth = wide * 0.075
@@ -163,8 +164,10 @@ function whileSeen(element, step) {
   const prepare = (width, height, scale) => {
     const stops = hours.filter((stop) => stop.offsetParent).map((stop) => [+stop.textContent, stop.offsetLeft])
     const hour = stops[1][1] - stops[0][1]
-    const wide = hour - parseFloat(getComputedStyle(hours[0].parentElement).columnGap)
-    const plan = { width, height, scale, stops, wide, places: lay(hour, height, FINE) }
+    // The ties are 0.8 of what everything else is measured in.
+    const ties = hours[1].getBoundingClientRect().width
+    const wide = ties / TIES
+    const plan = { width, height, scale, stops, wide, ties, places: lay(hour, height, FINE) }
     plan.tracks = [INK, RED].map((color) =>
       picture(hour + wide * 2, height, scale, (context) => drawTrack(context, color, plan)),
     )
@@ -186,7 +189,7 @@ function whileSeen(element, step) {
     if (shape?.width !== width || shape.height !== height || shape.scale !== scale) {
       shape = prepare(width, height, scale)
     }
-    const { stops, wide, places, tracks } = shape
+    const { stops, wide, ties, places, tracks } = shape
 
     // Where a train is on the track, and a little before and after it.
     const place = (far) => {
@@ -198,7 +201,7 @@ function whileSeen(element, step) {
 
     const run = (x, up, red, front) => {
       context.save()
-      context.translate(x + wide / 2, up ? height : 0)
+      context.translate(x + ties / 2, up ? height : 0)
       if (up) context.scale(1, -1)
       const track = tracks[+red]
       context.drawImage(track.element, -wide, 0, track.width, track.height)

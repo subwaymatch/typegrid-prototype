@@ -11,12 +11,6 @@ export const PAPER = '#fff'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 
-function svg(name, attributes = {}) {
-  const node = document.createElementNS('http://www.w3.org/2000/svg', name)
-  for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
-  return node
-}
-
 // Where the page's columns fall inside a canvas as wide as the window.
 export function pageColumns(context, width) {
   const row = context.canvas.parentElement.clientWidth
@@ -99,6 +93,18 @@ export function canvas(selector, paint, time = 4) {
     last = performance.now()
     frame = requestAnimationFrame(tick)
   })
+}
+
+// A flat shape with a hairline of its own color, so that no paper shows between it and its neighbors.
+export function flat(context, points, color) {
+  context.fillStyle = context.strokeStyle = color
+  context.lineWidth = 0.5
+  context.lineJoin = 'round'
+  context.beginPath()
+  for (const point of points) context.lineTo(...point)
+  context.closePath()
+  context.fill()
+  context.stroke()
 }
 
 // The pointer while it is over an element, and otherwise a point that wanders by itself.
@@ -208,10 +214,9 @@ canvas('.loose', (context, width, height, time) => {
   }
 })
 
-// Pages: small layouts on one grid of four by six. Each block is column, row, width, height and kind:
-// r and i are pictures in red and ink, h is a headline and x is text.
+// Pages: small layouts on one grid of four by six, seen as buildings on a site. Each block is column, row,
+// width, height and kind: r and i are pictures in red and ink, h is a headline and x is text.
 {
-  const element = document.querySelector('.pages')
   const layouts = [
     '0042r 0221x 2221x 0510h',
     '0011h 0143i 0421x 2421x',
@@ -226,32 +231,80 @@ canvas('.loose', (context, width, height, time) => {
     '0026i 2011h 2222x 2521x',
     '0011r 1111i 2211r 3311i 0412x 2412x',
   ]
-  const [margin, gap, wide, tall] = [12, 5, 30.25, 29.5]
-  let count = 0
-  for (const layout of element ? layouts : []) {
-    const page = svg('svg', { viewBox: '0 0 160 226', class: 'page col-2 tablet-4 mobile-6' })
-    page.append(svg('rect', { class: 'sheet-fill', width: 160, height: 226 }))
-    for (const block of layout.split(' ')) {
-      const [column, row, across, down] = [...block].map(Number)
-      const kind = block[4]
-      const x = margin + column * (wide + gap)
-      const y = margin + row * (tall + gap)
-      const width = across * (wide + gap) - gap
-      const height = Math.max(1, down) * (tall + gap) - gap
-      if (kind === 'x') {
-        for (let line = 0; line * 6 + 2 <= height; line++) {
-          const end = (line + 1) * 6 + 2 > height ? 0.6 : 1
-          page.append(svg('rect', { class: 'type-line', x, y: y + line * 6, width: width * end, height: 2 }))
-        }
-      } else if (kind === 'h') {
-        page.append(svg('rect', { class: 'ink-fill', x, y, width: Math.min(width, 100), height: 12 }))
-      } else {
-        const color = kind === 'r' ? 'red' : 'ink-fill'
-        page.append(svg('rect', { class: `${color} picture`, style: `--i: ${count++}`, x, y, width, height }))
-      }
-    }
-    element.append(page)
+  const [sheetWidth, sheetHeight] = [160, 226]
+  const [margin, between, wide, tall] = [12, 5, 30.25, 29.5]
+  // How high each kind stands, and the colors of its roof, its left wall and its right wall.
+  const kinds = {
+    r: [48, RED, '#cf3725', '#9c2114'],
+    i: [34, '#3a3a3a', '#242424', INK],
+    h: [20, '#3a3a3a', '#242424', INK],
+    x: [4, '#dcdcdc', '#c9c9c9', '#b5b5b5'],
   }
+
+  const sites = layouts.map((layout) => {
+    const blocks = layout.split(' ').map((code) => {
+      const [column, row, across, down] = [...code].map(Number)
+      const kind = code[4]
+      const left = margin + column * (wide + between)
+      const top = margin + row * (tall + between)
+      const width = across * (wide + between) - between
+      const height = Math.max(1, down) * (tall + between) - between
+      return {
+        kind,
+        left,
+        top,
+        right: left + (kind === 'h' ? Math.min(width, 100) : width),
+        bottom: top + (kind === 'h' ? 12 : height),
+      }
+    })
+    // From the back to the front: a block comes after everything that ends where it has not begun yet.
+    const isBehind = (a, b) => a.right <= b.left || a.bottom <= b.top
+    const order = []
+    while (blocks.length) {
+      const next = blocks.findIndex((b) => !blocks.some((a) => a !== b && isBehind(a, b) && !isBehind(b, a)))
+      order.push(...blocks.splice(Math.max(0, next), 1))
+    }
+    // A headline inside a picture stands on its roof.
+    for (const block of order) {
+      block.under = order.find(
+        (a) => a !== block && a.left <= block.left && a.right >= block.right && a.top <= block.top && a.bottom >= block.bottom,
+      )
+    }
+    return order.sort((a, b) => (a.under === b) - (b.under === a))
+  })
+
+  canvas('.pages', (context, width, height, time) => {
+    const style = getComputedStyle(context.canvas)
+    const across = +style.getPropertyValue('--across')
+    const gap = parseFloat(style.columnGap)
+    const site = (width - gap * (across - 1)) / across
+    // A sheet is as wide as its columns from corner to corner.
+    const size = site / (sheetWidth + sheetHeight)
+    const deep = site * 0.58
+    const rows = layouts.length / across
+    const pitch = rows > 1 ? (height - deep - 60 * size) / (rows - 1) : 0
+
+    sites.forEach((blocks, n) => {
+      const row = Math.floor(n / across)
+      const x = (n % across) * (site + gap) + sheetHeight * size
+      const y = height - deep - (rows - 1 - row) * pitch
+      const place = (a, b, up) => [x + (a - b) * size, y + (a + b) * size * 0.58 - up * size]
+      const box = (left, top, right, bottom, from, to, [roof, leftWall, rightWall]) => {
+        flat(context, [place(left, bottom, from), place(right, bottom, from), place(right, bottom, to), place(left, bottom, to)], leftWall)
+        flat(context, [place(right, top, from), place(right, bottom, from), place(right, bottom, to), place(right, top, to)], rightWall)
+        flat(context, [place(left, top, to), place(right, top, to), place(right, bottom, to), place(left, bottom, to)], roof)
+      }
+      flat(context, [place(0, 0, 0), place(sheetWidth, 0, 0), place(sheetWidth, sheetHeight, 0), place(0, sheetHeight, 0)], '#f3f3f3')
+      // The buildings rise and sink again, slowly, one site after the other.
+      const tallness = ({ kind }, index) =>
+        kinds[kind][0] * (kind === 'x' ? 1 : 0.6 + 0.5 * Math.sin(time * 0.5 - n * 0.7 - index * 0.5))
+      blocks.forEach((block, index) => {
+        const from = block.under ? tallness(block.under, blocks.indexOf(block.under)) : 0
+        const { left, top, right, bottom, kind } = block
+        box(left, top, right, bottom, from, from + tallness(block, index), kinds[kind].slice(1))
+      })
+    })
+  })
 }
 
 // Strings: six square frames with strings from side to side. Places on a frame are numbered from 0 to 1,

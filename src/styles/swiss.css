@@ -86,33 +86,31 @@
   --tall: clamp(420px, 50vw, 640px);
 }
 
+/* An hour is one column, and two on a phone. The first two columns are for the names of the stations. */
 .timetable__hours {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  column-gap: var(--tg-gutter);
+  --hour: calc(2 * var(--p));
+  display: flex;
+  justify-content: space-between;
   margin-top: 12px;
+  margin-left: calc(2 * var(--p));
 }
 
-.timetable__hours span:first-child {
-  grid-column-start: 3;
+.timetable__hours span {
+  width: calc(0.8 * (var(--hour) - var(--tg-gutter)));
 }
 
-/* On a phone, five hours of two columns each. */
 @media (max-width: 767px) {
-  .timetable__hours {
-    grid-template-columns: repeat(6, 1fr);
-  }
-
   .timetable__hours span:is(:first-child, :nth-child(n + 7)) {
     display: none;
   }
+}
 
-  .timetable__hours span:nth-child(2) {
-    grid-column-start: 2;
+@media (min-width: 768px) {
+  .timetable__hours {
+    --hour: var(--p);
   }
 }
 
-/* The first two columns are for the names of the stations. */
 .timetable p {
   position: absolute;
   top: 0;
