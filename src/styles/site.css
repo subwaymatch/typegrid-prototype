@@ -192,7 +192,7 @@ button:hover {
 }
 
 /* Captions are a line or two, so the lines are made about as long as each other. */
-:is(.plate__text, .combinations) > p {
+.plate__text > p {
   text-wrap: balance;
 }
 

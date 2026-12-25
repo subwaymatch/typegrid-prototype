@@ -359,25 +359,6 @@ canvas('.loose', (context, width, height, time) => {
   }
 }
 
-// Combinations: four directions of line give fifteen different mixtures.
-{
-  const element = document.querySelector('.combinations')
-  const directions = ['upright', 'level', 'rising', 'falling']
-  const mixtures = Array.from({ length: 15 }, (_, n) => directions.filter((_, bit) => (n + 1) & (1 << bit)))
-  mixtures.sort((a, b) => a.length - b.length)
-  for (const mixture of element ? mixtures : []) {
-    const cell = document.createElement('div')
-    cell.className = 'combination col-3 tablet-3 mobile-4'
-    cell.setAttribute('aria-hidden', 'true')
-    for (const direction of mixture) {
-      const layer = document.createElement('i')
-      layer.className = direction
-      cell.append(layer)
-    }
-    element.append(cell)
-  }
-}
-
 // Morph: a wave passes through, and each circle grows into a square and back.
 canvas('.morph', (context, width, height, time) => {
   const { step, left } = pageColumns(context, width)

@@ -121,59 +121,6 @@
   aspect-ratio: 1160 / 800;
 }
 
-/* Combinations ------------------------------------------------------------------------------------ */
-
-/* The text takes the first of sixteen places and the fifteen drawings take the rest. */
-.combinations {
-  row-gap: var(--tg-gutter);
-}
-
-.combination {
-  position: relative;
-  aspect-ratio: 260 / 200;
-  overflow: clip;
-  isolation: isolate;
-}
-
-.combination i {
-  --gap: 13px;
-  position: absolute;
-  inset: calc(var(--gap) * -2);
-  background: repeating-linear-gradient(
-    var(--angle),
-    var(--c) 0 2.5px,
-    transparent 3px calc(var(--gap) - 0.5px),
-    var(--c) var(--gap)
-  );
-  mix-blend-mode: multiply;
-}
-
-.combination .upright {
-  --angle: 90deg;
-  --c: var(--red);
-  --across: var(--gap);
-}
-
-.combination .level {
-  --angle: 180deg;
-  --c: var(--teal);
-  --down: var(--gap);
-}
-
-.combination .rising {
-  --angle: 45deg;
-  --c: var(--ink);
-  --across: calc(var(--gap) * 0.7071);
-  --down: calc(var(--gap) * -0.7071);
-}
-
-.combination .falling {
-  --angle: 135deg;
-  --c: var(--ink);
-  --across: calc(var(--gap) * 0.7071);
-  --down: calc(var(--gap) * 0.7071);
-}
-
 /* Morph, phases and tunnel ------------------------------------------------------------------------ */
 
 .morph {
@@ -435,10 +382,6 @@
     animation: pulse 3s ease-in-out calc(var(--i) * -0.22s) infinite alternate;
   }
 
-  .combination i {
-    animation: march 6s linear infinite;
-  }
-
   .halves i {
     animation: halves 16s cubic-bezier(0.7, 0, 0.3, 1) calc(var(--n) * 0.12s - 1s) infinite;
   }
@@ -518,12 +461,6 @@
 
   to {
     transform: scale(1);
-  }
-}
-
-@keyframes march {
-  to {
-    transform: translate(var(--across, 0), var(--down, 0));
   }
 }
 
