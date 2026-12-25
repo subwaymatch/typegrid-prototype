@@ -1,11 +1,11 @@
 /*
- * Typegrid. Layout comes from /typegrid.css; this file is type, colour and the plates.
+ * Typegrid. Layout comes from /typegrid.css; this file is type, color and the plates.
  *
  * The page is one idea: the hero is twelve columns, and every plate after it divides
  * them again, into six, four, three, two and one.
  *
- * - Two type sizes, the poster and the text. Only the poster and the name are semibold.
- * - One text colour. Red and teal belong to the grid and the mark.
+ * - Three type sizes: the poster, the messages that open the sections, and the text.
+ * - One text color. Red and teal belong to the grid and the mark.
  * - Every text starts at column 1, 5 or 9. No borders, boxes or buttons.
  */
 
@@ -14,14 +14,30 @@
   --paper: #fff;
   --red: #ee4432;
   --teal: #10decd;
+  --deep-teal: #063f3a;
+  --pale-red: #fbd0cb;
+  --pale-teal: #c3f6f2;
 
   --text: 17px;
   --line: 25px;
+  --message: 24px;
   --display: clamp(44px, 10.2vw, 86px);
 
   /* Between one plate and the next, and between a plate and its text. */
   --space: clamp(112px, 16vw, 220px);
   --near: 25px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --message: 28px;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --message: 32px;
+  }
 }
 
 @media (min-width: 1280px) {
@@ -43,6 +59,7 @@ html {
 
 body {
   margin: 0;
+  overflow-x: clip;
   background: var(--paper);
   color: var(--ink);
   font: 400 var(--text) / var(--line) 'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif;
@@ -70,9 +87,10 @@ p {
   text-wrap: pretty;
 }
 
-/* A subhead is the first line of its text, set the same. */
+/* A subhead is the first line of its text, set the same but semibold. */
 h3 {
   font: inherit;
+  font-weight: 600;
 }
 
 img,
@@ -149,32 +167,86 @@ button:hover {
 /*
  * The bars are drawn over the type, so the letters turn oxblood where they cross.
  * Opacity eases from nothing to one half at about 60% of the height and back again.
+ * Each bar is a part of its own, longer than the poster, and slides up and down behind a mask
+ * that always lets the color end in the same two places.
  */
 .poster__bars {
+  display: flex;
+  justify-content: space-between;
   position: absolute;
   inset: 0 calc(var(--tg-gutter) / 2);
   z-index: 1;
-  /* Fluid ranges: five bars and four gaps of equal width, as on the 2013 poster. */
-  background: linear-gradient(90deg, var(--red) 50%, transparent 0) 0 0 / calc(200% / 9) 100%;
-  mask-image: linear-gradient(
-    to bottom,
-    transparent 0%,
-    rgb(0 0 0 / 0.04) 10%,
-    rgb(0 0 0 / 0.17) 23%,
-    rgb(0 0 0 / 0.4) 41%,
-    rgb(0 0 0 / 0.49) 53%,
-    rgb(0 0 0 / 0.5) 59%,
-    rgb(0 0 0 / 0.4) 66%,
-    rgb(0 0 0 / 0.18) 79%,
-    rgb(0 0 0 / 0.04) 91%,
-    transparent 100%
-  );
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
   pointer-events: none;
 }
 
+/* Fluid ranges: five bars and four gaps of equal width, as on the 2013 poster. */
+.poster__bars i {
+  --bar: calc(100% / 9);
+  flex: none;
+  position: relative;
+  width: var(--bar);
+}
+
+.poster__bars i:nth-child(n + 6) {
+  display: none;
+}
+
+.poster__bars i::before {
+  content: '';
+  position: absolute;
+  inset: -20% 0;
+  background: var(--red);
+  /* From -20% to 120% of the poster. At rest, this and the mask above make the poster of 2013. */
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(0 0 0 / 0.08) 14.3%,
+    rgb(0 0 0 / 0.08) 21.4%,
+    rgb(0 0 0 / 0.14) 28.6%,
+    rgb(0 0 0 / 0.17) 30.7%,
+    rgb(0 0 0 / 0.4) 43.6%,
+    rgb(0 0 0 / 0.49) 52.1%,
+    rgb(0 0 0 / 0.5) 56.4%,
+    rgb(0 0 0 / 0.4) 61.4%,
+    rgb(0 0 0 / 0.18) 70.7%,
+    rgb(0 0 0 / 0.168) 71.4%,
+    rgb(0 0 0 / 0.089) 79.3%,
+    rgb(0 0 0 / 0.089) 85.7%,
+    transparent 100%
+  );
+}
+
+/* Tally: twelve columns, four numbers and thirteen days, on two lines with one cell left empty */
+
 .intro {
-  row-gap: var(--line);
+  row-gap: 64px;
   margin-top: clamp(40px, 6.5vw, 96px);
+}
+
+/* All three are drawn on one field, 348 by 204, with 12 between any two shapes. */
+.tally__art {
+  display: block;
+  width: 100%;
+  margin-bottom: 24px;
+  overflow: visible;
+  fill: var(--red);
+}
+
+/* The cell beside the first one stays empty. */
+@media (min-width: 768px) {
+  .tally--numbers {
+    grid-column-start: 1;
+  }
+}
+
+.tally :is(rect, circle) {
+  transform-box: fill-box;
+}
+
+.tally--days circle:not(:last-of-type) {
+  fill: var(--pale-red);
 }
 
 /* Plates --------------------------------------------------------------------- */
@@ -187,10 +259,198 @@ button:hover {
   margin-bottom: var(--near);
 }
 
+/* Captions are a line or two, so the lines are made about as long as each other. */
+.plate__text p {
+  text-wrap: balance;
+}
+
+.plate__text p + p {
+  margin-top: 16px;
+}
+
+/* A message: one thought at the head of a section, larger than the text. */
+.message {
+  font-size: var(--message);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Each part starts its own line and is balanced by itself. */
+.message span {
+  display: block;
+}
+
+/* Beside a picture, the capitals start level with its top edge. */
+:is(.cantons, .prints, .steps) .message {
+  text-box: trim-start cap alphabetic;
+}
+
+.row.plate__text:has(.message) {
+  margin-bottom: 40px;
+}
+
+/* Four of the narrower columns are too tight for the text, and there is nothing beside them. */
+@media (min-width: 1000px) and (max-width: 1279px) {
+  .row.plate__text > * {
+    min-width: 360px;
+  }
+}
+
+.photo {
+  position: relative;
+  display: block;
+  overflow: clip;
+  isolation: isolate;
+}
+
+/* Each photograph is printed in one ink. */
+.photo img {
+  filter: grayscale(1) contrast(1.08);
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--print);
+  mix-blend-mode: multiply;
+}
+
+.photo--red {
+  --print: var(--red);
+}
+
+/* Teal and gray are deeper here than on the rest of the page, so that white can be read on them. */
+.photo--teal {
+  --print: #0ca89b;
+}
+
+.photo--ink {
+  --print: #8c8c8c;
+}
+
+/*
+ * The widths of the year, in pixels, set across the photographs like the figures of the 2013 poster.
+ * The line is as tall as a figure, so that figures stand exactly as far from the edge as the words do.
+ */
+.photo {
+  --inset: clamp(16px, 2.4vw, 28px);
+  --figure: 75.6cqw;
+  container-type: inline-size;
+}
+
+.photo--half {
+  --figure: 48.6cqw;
+}
+
+.photo--wide {
+  --figure: 23.45cqw;
+}
+
+.photo__text {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  padding: var(--inset);
+  color: var(--paper);
+  line-height: 1;
+}
+
+.photo__text b {
+  font-weight: 600;
+}
+
+.photo__text i {
+  position: absolute;
+  bottom: var(--inset);
+  left: calc(var(--inset) - 0.047em);
+  font-size: var(--figure);
+  font-style: normal;
+  font-weight: 600;
+  line-height: 0.7273;
+  letter-spacing: -0.05em;
+}
+
+/* A 1 begins a little closer to its edge than the other figures do. */
+.photo__text .figure-10,
+.photo__text .figure-1280 {
+  left: calc(var(--inset) - 0.031em);
+}
+
+/* The words on the laptop begin above its 8. */
+.photo__text b + span {
+  position: absolute;
+  left: calc(var(--inset) + max(0.962 * var(--figure), 6.6em));
+}
+
+/* On a phone every figure is as large as the ones on the two small photographs. */
+@media (max-width: 767px) {
+  .photo.mobile-12,
+  .photo--wide {
+    --figure: 36cqw;
+  }
+}
+
 /* Rows sit as far apart as columns do. */
 .four,
 .photos {
   row-gap: var(--tg-gutter);
+}
+
+/* Basel and Zürich --------------------------------------------------------------- */
+
+/* The photographs are black and white, and what is red in them is red in the files. */
+.views {
+  row-gap: 48px;
+}
+
+.view__print {
+  position: relative;
+  overflow: clip;
+}
+
+.view img {
+  object-fit: cover;
+}
+
+.view figcaption {
+  max-width: 27em;
+  margin-top: 12px;
+}
+
+.view figcaption p {
+  text-wrap: balance;
+}
+
+.view .name {
+  white-space: nowrap;
+}
+
+/* The train on the ticket machine. */
+.view svg {
+  position: absolute;
+  inset: 0;
+  fill: #eb0000;
+}
+
+@media (max-width: 767px) {
+  .view--tall img {
+    aspect-ratio: 4 / 5;
+    object-position: 50% 40%;
+  }
+}
+
+/* Four columns, as tall as the 4:3 picture on the eight beside them. */
+@media (min-width: 768px) {
+  .view--tall {
+    container-type: inline-size;
+  }
+
+  .view--tall img {
+    height: calc((200cqw + var(--tg-gutter)) * 0.75);
+  }
 }
 
 /* Six ------------------------------------------------------------------------- */
@@ -320,11 +580,165 @@ figcaption {
   margin-top: 14px;
 }
 
-/* A short history of the grid system --------------------------------------------- */
+/* Arches ------------------------------------------------------------------------- */
 
-/* Text in the first four columns, figures in the other eight. */
-.history {
-  --sheet: rgb(17 17 17 / 0.05);
+/*
+ * The column edges, measured from the middle of the page, are the radii of the rings.
+ * One mask draws the rings above the center line and the bars below it; a single sweep
+ * of color turns behind it.
+ */
+.arches {
+  --k: calc(100cqw / 1160);
+  position: relative;
+  aspect-ratio: 1160 / 860;
+  container-type: inline-size;
+  isolation: isolate;
+}
+
+.arches i {
+  position: absolute;
+  inset: 0;
+  overflow: clip;
+  border-radius: calc(580 * var(--k)) calc(580 * var(--k)) 0 0;
+  mask-image:
+    repeating-radial-gradient(
+      circle at 50% calc(580 * var(--k)),
+      transparent 0 calc(20 * var(--k) - 0.5px),
+      #000 calc(20 * var(--k) + 0.5px) calc(80 * var(--k) - 0.5px),
+      transparent calc(80 * var(--k) + 0.5px) calc(100 * var(--k))
+    ),
+    repeating-linear-gradient(90deg, #000 0 calc(60 * var(--k)), transparent 0 calc(100 * var(--k)));
+  mask-repeat: no-repeat;
+  mask-position:
+    0 0,
+    0 calc(580 * var(--k));
+  mask-size:
+    100% calc(580 * var(--k)),
+    100% calc(280 * var(--k));
+}
+
+.arches i::before {
+  content: '';
+  position: absolute;
+  top: calc(580 * var(--k) - 80cqw);
+  left: -30cqw;
+  width: 160cqw;
+  height: 160cqw;
+  background: conic-gradient(
+    rgb(16 222 205 / 0),
+    rgb(16 222 205 / 0.12) 5%,
+    rgb(16 222 205 / 0.5) 13%,
+    rgb(16 222 205 / 0.88) 20%,
+    var(--teal) 25%,
+    rgb(16 222 205 / 0.88) 30%,
+    rgb(16 222 205 / 0.5) 37%,
+    rgb(16 222 205 / 0.12) 45%,
+    rgb(16 222 205 / 0) 50%,
+    rgb(238 68 50 / 0) 50%,
+    rgb(238 68 50 / 0.12) 55%,
+    rgb(238 68 50 / 0.5) 63%,
+    rgb(238 68 50 / 0.88) 70%,
+    var(--red) 75%,
+    rgb(238 68 50 / 0.88) 80%,
+    rgb(238 68 50 / 0.5) 87%,
+    rgb(238 68 50 / 0.12) 95%,
+    rgb(238 68 50 / 0)
+  );
+}
+
+/* The full width of the window. Inside, 100cqw is still the width of a row. */
+.plate--bleed {
+  container-type: inline-size;
+}
+
+.bleed {
+  display: block;
+  width: 100vw;
+  margin-inline: calc(50% - 50vw);
+  overflow: clip;
+}
+
+/* Two grids, as light -------------------------------------------------------------- */
+
+/*
+ * The full width of the window. A row is twelve columns and twelve gutters wide, so a
+ * twelfth of it is one step of the grid. Red has four bars to a step, in line with the
+ * page; teal is the same grid at a slightly different scale.
+ */
+.night {
+  --step: calc(100cqw / 12);
+  position: relative;
+  height: clamp(420px, 52vw, 760px);
+  isolation: isolate;
+  background: var(--ink);
+}
+
+.night i {
+  position: absolute;
+  inset: -12% -12vw;
+  background-image: linear-gradient(90deg, var(--c) 60%, transparent 0);
+  background-position: calc(62vw - 50cqw + var(--tg-gutter) / 2) 0;
+  background-size: calc(var(--step) / var(--bars, 4)) 100%;
+  mix-blend-mode: screen;
+}
+
+.night i:first-child {
+  --c: var(--red);
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 18%,
+    rgb(0 0 0 / 0.2) 32%,
+    rgb(0 0 0 / 0.7) 48%,
+    #000 60%,
+    rgb(0 0 0 / 0.7) 69%,
+    rgb(0 0 0 / 0.2) 78%,
+    transparent 86%
+  );
+}
+
+.night i:last-child {
+  --c: var(--teal);
+  scale: 0.94 1;
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 15%,
+    rgb(0 0 0 / 0.2) 22%,
+    rgb(0 0 0 / 0.7) 31%,
+    #000 40%,
+    rgb(0 0 0 / 0.7) 52%,
+    rgb(0 0 0 / 0.2) 68%,
+    transparent 82%
+  );
+}
+
+@media (max-width: 767px) {
+  .night {
+    --bars: 2;
+  }
+}
+
+/* Quarter circles ------------------------------------------------------------------- */
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+}
+
+.tiles i {
+  aspect-ratio: 1;
+  border-radius: 100% 0 0;
+  background: var(--c);
+  transform: rotate(var(--turn));
+}
+
+.tiles i:hover {
+  transform: rotate(calc(var(--turn) + 90deg));
+}
+
+/* How I came to the grid ----------------------------------------------------------- */
+
+/* Text in the first four columns, pictures in the other eight. */
+.story {
   margin-top: var(--space);
 }
 
@@ -334,104 +748,66 @@ figcaption {
 }
 
 .poster__text + .chapter,
-.history > .row:first-child + .chapter {
+.story > .row:first-child + .chapter {
   margin-top: clamp(56px, 6vw, 88px);
 }
 
-.chapter__text p + :is(p, h3) {
+.chapter p + p {
   margin-top: var(--line);
 }
 
-/* Sheets of paper, seen flat. */
-.sheet {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  overflow: clip;
-  background: var(--sheet);
+.story h3 + p {
+  margin-top: 12px;
 }
 
-.sheet--a {
-  aspect-ratio: 1 / 1.414;
+.chapter figcaption {
+  text-wrap: balance;
 }
 
-.sheet i {
-  position: absolute;
+/* The captions of the photographs keep their own distance. */
+.chapter--photos {
+  row-gap: 48px;
 }
 
-.sheet--ninths {
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(17 17 17 / 0.035) 0 calc(100% / 9),
-    rgb(17 17 17 / 0.065) 0 calc(200% / 9)
-  );
+/* More photographs of the chapter above. In a row of their own, so that its text, which stays in sight, stops there. */
+.chapter--more {
+  margin-top: 48px;
 }
 
-/* One ninth inside and above, two ninths outside and below. */
-.block {
-  inset: calc(100% / 9) calc(200% / 9) calc(200% / 9) calc(100% / 9);
-  background: var(--red);
-  mask-image: linear-gradient(to bottom, rgb(0 0 0 / 0.12), #000 62%, rgb(0 0 0 / 0.3));
+/* A heading with its two paragraphs beside it. On a phone they follow each other like any other text. */
+.chapter--note {
+  row-gap: 0;
 }
 
-.block--lines {
-  background: linear-gradient(90deg, var(--red) 46.5%, transparent 0 53.5%, var(--red) 0);
-  mask-image: repeating-linear-gradient(
-    to bottom,
-    #000 0 calc(100% / 42 * 0.55),
-    transparent 0 calc(100% / 42)
-  );
+/* Eight covers, on the columns of the page. */
+.rack {
+  display: block;
+  width: 100%;
+  column-gap: var(--tg-gutter);
+  aspect-ratio: 760 / 460;
 }
 
-.asymmetric i:nth-child(1) {
-  inset: 0 auto 0 33.3%;
-  width: 7%;
-  background: var(--red);
-  mask-image: linear-gradient(to bottom, #000 45%, rgb(0 0 0 / 0.1));
-}
-
-.asymmetric i:nth-child(2) {
-  inset: 13% 9% auto 44%;
-  height: 7%;
-  background: var(--ink);
-}
-
-.asymmetric i:nth-child(n + 3) {
-  background: repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.55) 0 3px, transparent 0 8px);
-}
-
-.asymmetric i:nth-child(3) {
-  inset: 52% 9% 12% 44%;
-}
-
-.asymmetric i:nth-child(4) {
-  inset: 52% 71% 34% 7%;
-}
-
-.fields {
-  inset: 5% 7%;
-  background: repeating-linear-gradient(90deg, var(--red) 0 22%, transparent 0 26%);
-  mask-image:
-    linear-gradient(to bottom, rgb(0 0 0 / 0.14), #000 62%, rgb(0 0 0 / 0.4)),
-    repeating-linear-gradient(to bottom, #000 0 17.6%, transparent 0 20.6%);
-  mask-composite: intersect;
-}
-
-/* 58 units: n columns of (60 / n - 2), two units apart, and the same again for rows. */
-.gerstner {
+/* 60 units: a row for each split, n columns of (60 / n - 2) and two units between everything. */
+.splits {
   position: relative;
   aspect-ratio: 1;
-  isolation: isolate;
 }
 
-.gerstner i {
+.splits i {
   --cell: calc((60 / var(--n) - 2) / 58 * 100%);
   --step: calc(60 / var(--n) / 58 * 100%);
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, var(--teal) 0 var(--cell), transparent 0 var(--step));
-  mask-image: repeating-linear-gradient(to bottom, #000 0 var(--cell), transparent 0 var(--step));
-  mix-blend-mode: multiply;
-  opacity: 0.36;
+  inset: calc(var(--row) * 12 / 58 * 100%) 0 auto;
+  height: calc(10 / 58 * 100%);
+  background: repeating-linear-gradient(90deg, #ececec 0 var(--cell), transparent 0 var(--step));
+}
+
+.splits i::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(var(--at) * var(--step));
+  width: var(--cell);
+  background: var(--red);
 }
 
 .reflow {
@@ -450,122 +826,31 @@ figcaption {
 .reflow i {
   aspect-ratio: 3 / 2;
   background: var(--red);
+  opacity: calc(var(--i) / 6);
 }
 
 .reflow i:nth-child(1) {
-  opacity: 0.16;
+  --i: 1;
 }
 
 .reflow i:nth-child(2) {
-  opacity: 0.32;
+  --i: 2;
 }
 
 .reflow i:nth-child(3) {
-  opacity: 0.5;
+  --i: 3;
 }
 
 .reflow i:nth-child(4) {
-  opacity: 0.68;
+  --i: 4;
 }
 
 .reflow i:nth-child(5) {
-  opacity: 0.84;
+  --i: 5;
 }
 
-/* The libraries, stacked without gaps so that where they agree, their columns join up. */
-.libs {
-  margin-top: calc(var(--line) * 2.5);
-}
-
-.lib {
-  align-items: center;
-}
-
-.lib dd:last-child {
-  container-type: inline-size;
-}
-
-.lib i {
-  --k: calc(100cqw / 1140);
-  display: block;
-  width: calc((var(--n) * (var(--w) + var(--g)) - var(--g)) * var(--k));
-  height: 28px;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--c, var(--teal)) 0 calc(var(--w) * var(--k)),
-    transparent 0 calc((var(--w) + var(--g)) * var(--k))
-  );
-}
-
-.lib--own {
-  --c: var(--red);
-}
-
-.entries {
-  row-gap: clamp(56px, 6vw, 88px);
-}
-
-.entries article {
-  display: grid;
-  grid-template-rows: 80px auto auto;
-  align-content: start;
-}
-
-.entries h3 {
-  margin-top: 18px;
-}
-
-.entries img,
-.entries svg {
-  align-self: end;
-  width: auto;
-  height: var(--h);
-}
-
-/* Rows as well as columns. */
-.weave {
-  margin-top: calc(var(--line) * 2.5);
-}
-
-.weave div {
-  position: relative;
-  aspect-ratio: 1160 / 560;
-  container-type: inline-size;
-  isolation: isolate;
-}
-
-.weave i {
-  --k: calc(100cqw / 1160);
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    var(--angle),
-    var(--c) 0 calc(60 * var(--k)),
-    transparent 0 calc(100 * var(--k))
-  );
-  mask-image: linear-gradient(
-    var(--angle-of-fade),
-    transparent,
-    rgb(0 0 0 / 0.12) 14%,
-    rgb(0 0 0 / 0.5) 32%,
-    #000 58%,
-    rgb(0 0 0 / 0.75) 72%,
-    rgb(0 0 0 / 0.2) 88%,
-    transparent
-  );
-  mix-blend-mode: multiply;
-}
-
-.weave i:first-child {
-  --angle: 90deg;
-  --angle-of-fade: 180deg;
-  --c: var(--red);
-}
-
-.weave i:last-child {
-  --angle: 180deg;
-  --angle-of-fade: 90deg;
-  --c: var(--teal);
+.reflow i:nth-child(6) {
+  --i: 6;
 }
 
 /* The mark --------------------------------------------------------------------- */
@@ -610,35 +895,11 @@ figcaption {
   .four {
     row-gap: 40px;
   }
-
-  .lib + .lib {
-    margin-top: 10px;
-  }
-
-  .lib i {
-    height: 20px;
-    margin-top: 2px;
-  }
-
-  .entries article {
-    grid-template-rows: auto;
-  }
 }
 
 /* Tablet and up ---------------------------------------------------------------------- */
 
 @media (min-width: 768px) {
-  /* In the corner the bars leave empty as they step down. */
-  .steps__text {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 1;
-  }
-
-  .steps__text p {
-    grid-column-start: 9;
-  }
-
   /* The text waits beside a tall figure. */
   .chapter__text {
     position: sticky;
@@ -646,8 +907,8 @@ figcaption {
     align-self: start;
   }
 
-  .lib i {
-    height: 46px;
+  .story .chapter--note > p {
+    margin-top: 0;
   }
 
   /* The text hangs from the top of the mark and stands on its foot. */
@@ -665,16 +926,29 @@ figcaption {
 /* Desktop: the poster's bars become the page's real columns ------------------------ */
 
 @media (min-width: 1000px) {
-  .poster__bars {
-    --bar: var(--column-width);
-    background: linear-gradient(90deg, var(--red) calc(var(--bar) * 1px), transparent 0) 0 0 /
-      calc((var(--bar) + var(--gutter-width)) * 1px) 100%;
+  .poster__bars i {
+    --bar: calc(var(--column-width) * 1px);
+  }
+
+  .poster__bars i:nth-child(n + 6) {
+    display: block;
   }
 }
 
 @media (min-width: 1280px) {
-  .poster__bars {
-    --bar: var(--column-width-widescreen);
+  /* In the corner the bars leave empty as they step down. */
+  .steps__text {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+  }
+
+  .steps__text p {
+    grid-column-start: 9;
+  }
+
+  .poster__bars i {
+    --bar: calc(var(--column-width-widescreen) * 1px);
   }
 }
 
@@ -682,15 +956,49 @@ figcaption {
  * Movement ----------------------------------------------------------------------------
  *
  * Two kinds, both small. As a plate scrolls in, its bars start together and then part.
- * After that they never quite stop: the colour drifts up and down the bars, and the
+ * After that they never quite stop: the color drifts up and down the bars, and the
  * changed grids breathe against the default one. The drift only uses transform and
  * scale, so it runs off the main thread.
  */
 
 @media (prefers-reduced-motion: no-preference) {
-  .poster__bars {
-    --drift: clamp(14px, 2.4vw, 34px);
-    animation: drift 5s ease-in-out -2.5s infinite alternate;
+  /* A wave runs along the twelve columns. */
+  .tally--columns rect {
+    transform-origin: 50% 0;
+    animation: grow-down 3.6s ease-in-out calc(var(--i) * -0.42s) infinite alternate;
+  }
+
+  /* The four numbers are changed one at a time, and changed back. */
+  .tally--numbers rect {
+    transform-origin: 0 50%;
+    animation: adjust 9.6s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--i) * 2.4s) infinite;
+  }
+
+  /* The days are counted, and the last one is the 13th. */
+  .tally--days circle {
+    animation: count-up 8s linear calc(var(--i) * 0.4s) infinite;
+  }
+
+  .tally--days circle:last-of-type {
+    transform-origin: 50% 50%;
+    animation-name: arrive;
+  }
+
+  /* The poster's bars come down one after another. By then a wave of color is running through them. */
+  .poster__bars i {
+    --lag: 0.95s;
+    transform-origin: 50% 0;
+    animation: come-down 1.5s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.1s + var(--n) * var(--lag) * 0.16) backwards;
+  }
+
+  .poster__bars i::before {
+    animation: run-through 4.6s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--n) * var(--lag) - 14s) infinite alternate;
+  }
+
+  @media (min-width: 1000px) {
+    .poster__bars i {
+      --lag: 0.46s;
+    }
   }
 
   /* The same drift, each bar a little behind the last, makes a slow wave. */
@@ -737,19 +1045,72 @@ figcaption {
     transform-origin: 50% 50%;
   }
 
-  .weave i:first-child {
-    --drift: clamp(10px, 2.2vw, 32px);
-    animation: drift 6s ease-in-out -3s infinite alternate;
+  /* Each split comes forward in turn. */
+  .splits i::before {
+    animation: surface 10s ease-in-out calc(var(--row) * -2s) infinite;
   }
 
-  .weave i:last-child {
-    --drift: clamp(12px, 3vw, 44px);
-    animation: drift-across 8s ease-in-out -4s infinite alternate;
+  .arches i::before {
+    animation: turn 24s linear infinite;
   }
 
-  /* Each of Gerstner's grids comes forward in turn. */
-  .gerstner i {
-    animation: surface 10s ease-in-out calc(var(--n) * -2s) infinite;
+  .night i:first-child {
+    --drift: 4%;
+    animation: drift 9s ease-in-out -3s infinite alternate;
+  }
+
+  .night i:last-child {
+    --drift: -5%;
+    animation:
+      drift 11s ease-in-out -6s infinite alternate,
+      beat 18s ease-in-out infinite alternate;
+  }
+
+  .tiles i {
+    transition: transform 0.7s cubic-bezier(0.3, 0, 0.1, 1);
+    animation: quarter-turns 32s cubic-bezier(0.5, 0, 0.1, 1) var(--when) infinite;
+  }
+
+  .photo img {
+    animation: approach 14s ease-in-out infinite alternate;
+  }
+
+  .view img {
+    animation: approach 18s ease-in-out infinite alternate;
+  }
+
+  .photo:nth-child(even) img,
+  .view:nth-child(even) img {
+    animation-direction: alternate-reverse;
+  }
+
+  .view--screen img {
+    animation: none;
+  }
+
+  .commutes {
+    animation: commute 7s ease-in-out infinite alternate;
+  }
+
+  /* The same block lights up at the same moment in all three widths. */
+  .reflow i {
+    animation: light-up 7.2s ease-in-out calc(var(--i) * 0.6s - 7.2s) infinite;
+  }
+
+  .mark path {
+    --apart: -0.07px;
+    animation: breathe-apart 5s ease-in-out infinite alternate;
+  }
+
+  .mark path:last-child {
+    --apart: 0.07px;
+  }
+
+  /* Nothing moves while it is out of sight. */
+  [data-art]:not(.is-near) :is(i, img, svg, path, rect, circle),
+  [data-art]:not(.is-near) i::before,
+  [data-art]:not(.is-near) i::after {
+    animation-play-state: paused;
   }
 
   @supports (animation-timeline: view()) {
@@ -781,14 +1142,100 @@ figcaption {
     }
 
     .mark path {
-      animation: close linear backwards;
-      animation-timeline: --mark;
-      animation-range: entry 25% entry 100%;
+      animation:
+        breathe-apart 5s ease-in-out infinite alternate,
+        close linear backwards;
+      animation-timeline: auto, --mark;
+      animation-range: normal, entry 25% entry 100%;
+    }
+
+    /* Words and small things rise into place. */
+    .story h2,
+    .plate__text p,
+    .chapter__text > *,
+    .chapter > :is(h3, p),
+    .chapter > div > :is(h3, p),
+    figcaption,
+    .colophon__text p {
+      animation: rise linear backwards;
+      animation-timeline: view();
+      animation-range: entry 0% cover 18%;
+    }
+
+    /* The last lines of the page are close to its end, so they are done as soon as they are in sight. */
+    .colophon__text p {
+      animation-range: entry 0% entry 100%;
+    }
+
+    /* Only the part that runs on its own stops out of sight. The part tied to scrolling must not. */
+    .mark[data-art]:not(.is-near) path {
+      animation-play-state: paused, running;
     }
 
     .mark path:last-child {
       --from: 0.4px;
     }
+  }
+}
+
+@keyframes come-down {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+/* The bar is 1.4 times as tall as the poster, so this is a sixth of the poster either way. */
+@keyframes run-through {
+  from {
+    transform: translateY(-13%);
+  }
+
+  to {
+    transform: translateY(11%);
+  }
+}
+
+@keyframes grow-down {
+  from {
+    transform: scaleY(0.62);
+  }
+}
+
+@keyframes adjust {
+  0%,
+  25%,
+  100% {
+    transform: none;
+  }
+
+  10%,
+  15% {
+    transform: scaleX(0.72);
+  }
+}
+
+@keyframes count-up {
+  0%,
+  16%,
+  100% {
+    fill: var(--pale-red);
+  }
+
+  5% {
+    fill: var(--red);
+  }
+}
+
+@keyframes arrive {
+  0%,
+  16%,
+  100% {
+    transform: none;
+  }
+
+  6% {
+    transform: scale(1.14);
   }
 }
 
@@ -827,6 +1274,106 @@ figcaption {
 @keyframes breathe {
   to {
     scale: var(--breath, 1) 1;
+  }
+}
+
+/* A small change of scale moves the interference a long way. */
+@keyframes beat {
+  from {
+    scale: 0.9 1;
+  }
+
+  to {
+    scale: 1.08 1;
+  }
+}
+
+/* From the first station on the screen to the second, with a stop at each. */
+@keyframes commute {
+  0%,
+  14% {
+    transform: none;
+  }
+
+  86%,
+  100% {
+    transform: translateY(417px);
+  }
+}
+
+@keyframes approach {
+  from {
+    transform: scale(1.005);
+  }
+
+  to {
+    transform: scale(1.09) translate(0.8%, -1.2%);
+  }
+}
+
+@keyframes light-up {
+  0%,
+  60%,
+  100% {
+    opacity: 0.2;
+  }
+
+  25% {
+    opacity: 1;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0.25;
+    transform: translateY(36px);
+  }
+}
+
+@keyframes breathe-apart {
+  from {
+    translate: 0;
+  }
+
+  to {
+    translate: 0 var(--apart);
+  }
+}
+
+@keyframes turn {
+  from {
+    transform: rotate(0);
+  }
+
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+/* Four quarter turns with a long rest after each. */
+@keyframes quarter-turns {
+  0%,
+  20% {
+    rotate: 0deg;
+  }
+
+  25%,
+  45% {
+    rotate: 90deg;
+  }
+
+  50%,
+  70% {
+    rotate: 180deg;
+  }
+
+  75%,
+  95% {
+    rotate: 270deg;
+  }
+
+  100% {
+    rotate: 360deg;
   }
 }
 

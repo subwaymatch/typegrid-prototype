@@ -1,0 +1,277 @@
+/*
+ * The Swiss plates, in black, white and red like the photographs they are made from.
+ * To remove one, delete its section from index.html, its block here and its block in swiss.js.
+ */
+
+/* Through ---------------------------------------------------------------------------------- */
+
+/* One photograph as wide as the page, behind its twelve columns. */
+.through {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--tg-gutter);
+  aspect-ratio: 1160 / 660;
+}
+
+.through i {
+  position: relative;
+  overflow: clip;
+}
+
+.through i::before {
+  content: '';
+  position: absolute;
+  inset-block: -13%;
+  left: calc(var(--n) * var(--p) * -1);
+  width: 100cqw;
+}
+
+.through.has-picture i::before {
+  background: url('../assets/switzerland/through.avif') 50% 50% / cover;
+}
+
+@media (max-width: 767px) {
+  .through {
+    --tg-gutter: 8px;
+    aspect-ratio: 342 / 400;
+  }
+}
+
+/* Arrows ------------------------------------------------------------------------------------- */
+
+.arrows {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(var(--tg-gutter) * 0.4);
+}
+
+.arrows i {
+  aspect-ratio: 1;
+  background: var(--ink);
+}
+
+/* A thin arrow: its shaft and the two strokes of its head are equally thick. */
+.arrows i::before {
+  content: '';
+  display: block;
+  height: 100%;
+  background: var(--paper);
+  clip-path: polygon(9% 47%, 79.5% 47%, 53.5% 21%, 62% 21%, 91% 50%, 62% 79%, 53.5% 79%, 79.5% 53%, 9% 53%);
+  transform: rotate(var(--turn, 0deg));
+}
+
+.arrows .is-goal {
+  background: var(--red);
+}
+
+.arrows .is-goal::before {
+  opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .arrows {
+    grid-template-columns: repeat(8, 1fr);
+  }
+}
+
+/* Timetable ------------------------------------------------------------------------------------ */
+
+.timetable canvas {
+  display: block;
+  width: 100%;
+  height: var(--tall);
+}
+
+.timetable {
+  --tall: clamp(420px, 50vw, 640px);
+}
+
+/* An hour is one column, and two on a phone. The first two columns are for the names of the stations. */
+.timetable__hours {
+  --hour: calc(2 * var(--p));
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  margin-left: calc(2 * var(--p));
+}
+
+.timetable__hours span {
+  width: calc(0.8 * (var(--hour) - var(--tg-gutter)));
+}
+
+@media (max-width: 767px) {
+  .timetable__hours span:is(:first-child, :nth-child(n + 7)) {
+    display: none;
+  }
+}
+
+@media (min-width: 768px) {
+  .timetable__hours {
+    --hour: var(--p);
+  }
+}
+
+.timetable p {
+  position: absolute;
+  top: 0;
+  left: 0;
+  max-width: calc(1.9 * var(--p));
+  line-height: 1.2;
+}
+
+.timetable p + p {
+  top: auto;
+  bottom: calc(100% - var(--tall));
+}
+
+/* Cantons ---------------------------------------------------------------------------------------- */
+
+.cantons {
+  row-gap: 32px;
+}
+
+.cantons .plate__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: 0;
+}
+
+/* The names stand on the year, however many of them there are. */
+.cantons .cantons__names {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2lh;
+}
+
+.cantons .cantons__year {
+  margin: 16px 0 0 -0.05em;
+  font-size: clamp(88px, 11.6vw, 150px);
+  font-weight: 600;
+  line-height: 0.73;
+  letter-spacing: -0.05em;
+}
+
+.cantons__map {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: calc(var(--tg-gutter) * 0.2);
+}
+
+.cantons__map i {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1;
+  background: #f0f0f0;
+  color: transparent;
+  font-style: normal;
+}
+
+.cantons__map .is-in {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.cantons__map .is-new {
+  background: var(--red);
+}
+
+@media (min-width: 768px) {
+  .cantons .cantons__names {
+    min-height: 3lh;
+    margin-top: auto;
+  }
+}
+
+/* Lights ------------------------------------------------------------------------------------------- */
+
+/* As tall as its rows of square windows, with the same space above the first and below the last. */
+.lights {
+  --rows: 17;
+  height: calc((100cqw - var(--tg-gutter)) / 34.62 * (var(--rows) + 0.38));
+}
+
+@media (max-width: 767px) {
+  .lights {
+    --rows: 25;
+  }
+}
+
+/* Movement ------------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  /* The columns leave the street and find it again. */
+  .through i::before {
+    animation: leave 13s cubic-bezier(0.65, 0, 0.35, 1) calc(var(--n) * 0.12s) infinite;
+  }
+
+  .through i:nth-child(even)::before {
+    --side: -1;
+  }
+
+  .arrows i::before {
+    transition: transform 0.9s cubic-bezier(0.6, 0, 0.2, 1) var(--when, 0s), opacity 0.4s;
+  }
+
+  .arrows i {
+    transition: background-color 0.4s;
+  }
+
+  .cantons__map i {
+    transition: background-color 0.7s, color 0.7s;
+  }
+
+  .street-posters .nears {
+    transform-origin: 50% 40%;
+    animation: come-nearer 16s ease-in-out infinite alternate;
+  }
+
+  .street-posters .leans {
+    transform-origin: 70% 100%;
+    animation: lean 7s ease-in-out infinite alternate;
+  }
+
+  .street-posters .lit {
+    animation: go-out 5s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes leave {
+  0%,
+  22%,
+  100% {
+    transform: none;
+  }
+
+  50%,
+  72% {
+    transform: translateY(calc(var(--side, 1) * 9%));
+  }
+}
+
+@keyframes come-nearer {
+  to {
+    transform: scale(1.07);
+  }
+}
+
+@keyframes lean {
+  from {
+    transform: rotate(-1.4deg);
+  }
+
+  to {
+    transform: rotate(1.4deg);
+  }
+}
+
+@keyframes go-out {
+  0%,
+  40% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0.25;
+  }
+}

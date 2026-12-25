@@ -1,0 +1,47 @@
+/*
+ * Artworks made from the logo, at the end of the page. They are drawn in src/mark.js.
+ */
+
+.weights,
+.towers,
+.fit {
+  --gap: 16px;
+  column-gap: var(--gap);
+}
+
+/* Twelve logos: three, four or six in a row. */
+.weights {
+  aspect-ratio: 3 / 4.1;
+}
+
+.towers {
+  height: clamp(520px, 58vw, 740px);
+}
+
+/* A phone shows one of them, as wide as the page. */
+.fit {
+  aspect-ratio: 1 / 1.2;
+}
+
+@media (min-width: 768px) {
+  .weights,
+  .towers,
+  .fit {
+    --gap: var(--tg-gutter);
+  }
+
+  .weights {
+    aspect-ratio: auto;
+    height: calc((100cqw - 3 * var(--gap)) / 4 * 3 + 2 * var(--gap));
+  }
+
+  .fit {
+    aspect-ratio: 3 / 1.12;
+  }
+}
+
+@media (min-width: 1000px) {
+  .weights {
+    height: calc((100cqw - 5 * var(--gap)) / 6 * 2 + var(--gap));
+  }
+}

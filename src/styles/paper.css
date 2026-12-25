@@ -1,0 +1,247 @@
+/*
+ * Printed matter: numbers in two inks, paperbacks, stamps and an underground map.
+ * They are inline SVG like the posters, and take their colors from art.css.
+ */
+
+/* Underground ----------------------------------------------------------------------------------- */
+
+.underground path {
+  fill: none;
+  stroke-width: 20;
+}
+
+.underground .line--red {
+  stroke: var(--red);
+}
+
+.underground .line--teal {
+  stroke: var(--teal);
+}
+
+.underground .line--ink {
+  stroke: var(--ink);
+}
+
+.underground .train {
+  stroke: var(--paper);
+  stroke-width: 6;
+  stroke-dasharray: 26 974;
+  stroke-dashoffset: -300;
+}
+
+.underground .change {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+/* On a phone the map runs off the right side, so that its names can still be read. */
+@media (max-width: 767px) {
+  .underground {
+    aspect-ratio: 500 / 488;
+  }
+}
+
+/* Stamps ----------------------------------------------------------------------------------------- */
+
+/* White paper on a white page: only its shadow shows where the perforated edge is. */
+.stamp {
+  filter: drop-shadow(0 0 0.75px rgb(0 0 0 / 0.32)) drop-shadow(0 3px 6px rgb(0 0 0 / 0.14));
+}
+
+.stamp .height {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+}
+
+.stamp .ice {
+  fill: var(--pale-teal);
+}
+
+.stamp .mint {
+  fill: #7debe1;
+}
+
+.stamp .sea {
+  fill: #0a8f85;
+}
+
+.stamp .rose {
+  fill: #f58b7f;
+}
+
+.stamp .wine {
+  fill: #7c160c;
+}
+
+.stamp .mist {
+  fill: #ececec;
+}
+
+.stamp .stone {
+  fill: #555;
+}
+
+.stamp .slate {
+  fill: #3d3d3d;
+}
+
+.stamp .coal {
+  fill: #2a2a2a;
+}
+
+.stamp .dusk {
+  fill: #052925;
+}
+
+/* Movement ---------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .overprint .meets {
+    --drift: 16px;
+    animation: drift-across 6s ease-in-out calc(var(--i) * -6s) infinite alternate;
+  }
+
+  /* The beam tips on the point of its support. */
+  .cover--balance .tips {
+    transform-origin: 96.5px 266px;
+    animation: tip 4s ease-in-out infinite alternate;
+  }
+
+  .cover--contrast .sinks {
+    --drift: 34px;
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+
+  .cover--rhythm .beats {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: grow 1.4s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+  }
+
+  .cover--hierarchy .steps {
+    transform-box: fill-box;
+    transform-origin: 0 0;
+    animation: shrink 4s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+  }
+
+  .cover--alignment .strays {
+    --by: 40px;
+    animation: slide 3.5s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+  }
+
+  /* The red goes from each half to the next. */
+  .cover--proportion .halves {
+    animation: take-turns 12s linear calc((var(--i) - 8) * 1.5s) infinite;
+  }
+
+  .cover--repetition .turns {
+    transform-box: view-box;
+    animation: turn-over 6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+
+  .cover--white .floats {
+    --drift: 6px;
+    animation: drift 5s ease-in-out infinite alternate;
+  }
+
+  /* The day goes by: the shade moves over each summit, and the sun or the moon sinks a little. */
+  .stamp .ridge {
+    animation: daylight 6s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+  }
+
+  .stamp .sun {
+    --drift: 5px;
+    animation: drift 6s ease-in-out calc(var(--i) * -0.8s) infinite alternate;
+  }
+
+  .stamp .ripple {
+    --by: 10px;
+    animation: slide 4s ease-in-out infinite alternate;
+  }
+
+  .stamp .ripple:last-of-type {
+    animation-direction: alternate-reverse;
+  }
+
+  .underground .train {
+    animation: ride 26s linear calc(var(--i) * -9s) infinite;
+  }
+
+  .underground .train:nth-of-type(even) {
+    animation-direction: reverse;
+  }
+
+  [data-art]:not(.is-near) :is(circle, rect, path, g, text) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes tip {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes shrink {
+  to {
+    transform: scale(0.86);
+  }
+}
+
+@keyframes turn-over {
+  50% {
+    transform: rotate(180deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes take-turns {
+  0%,
+  10% {
+    fill: var(--red);
+  }
+
+  14%,
+  96% {
+    fill: var(--ink);
+  }
+
+  100% {
+    fill: var(--red);
+  }
+}
+
+@keyframes daylight {
+  from {
+    transform: skewX(-6deg);
+  }
+
+  to {
+    transform: skewX(6deg);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.8);
+  }
+}
+
+@keyframes ride {
+  from {
+    stroke-dashoffset: 26;
+  }
+
+  to {
+    stroke-dashoffset: -974;
+  }
+}

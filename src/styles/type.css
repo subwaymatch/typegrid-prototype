@@ -1,0 +1,503 @@
+/*
+ * The plates made of letters. They use the same units as the plates in art.css.
+ *
+ * Inter's capitals sit exactly in the middle of its line box, so a line-height of 0.7275em
+ * makes a box that is the capitals and nothing else. Several plates here rely on that.
+ */
+
+:root {
+  --capitals: 0.7275em;
+}
+
+/* Calendar -------------------------------------------------------------------------- */
+
+.calendar {
+  --row: calc(64 * var(--u));
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(48 * var(--u)) var(--tg-gutter);
+  font-weight: 600;
+}
+
+/* The month stands as tall as its own six weeks. */
+.calendar b {
+  grid-area: 2 / 1 / auto / 6;
+  font-size: calc(704 * var(--u));
+  font-weight: 600;
+  line-height: var(--capitals);
+  letter-spacing: -0.05em;
+  text-indent: -0.05em;
+}
+
+.calendar p,
+.calendar div {
+  grid-column: 6 / -1;
+  display: grid;
+  grid-template-columns: subgrid;
+}
+
+.calendar p {
+  grid-row: 1;
+  margin: 0;
+  font-weight: 400;
+}
+
+.calendar div {
+  grid-row: 2;
+  row-gap: var(--row);
+  counter-reset: day;
+}
+
+.calendar i {
+  position: relative;
+  justify-self: start;
+  counter-increment: day;
+  font-size: calc(44 * var(--u));
+  font-style: normal;
+  font-variant-numeric: tabular-nums;
+  line-height: var(--capitals);
+  letter-spacing: -0.03em;
+}
+
+/* The first was a Sunday. */
+.calendar i:first-child {
+  grid-column: 7;
+}
+
+.calendar i::after {
+  content: counter(day);
+}
+
+.calendar i::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 50%;
+  width: 1.9em;
+  height: 1.9em;
+  margin: -0.95em;
+  border-radius: 50%;
+  background: var(--pale-red);
+  scale: 0;
+}
+
+.calendar i:nth-child(13) {
+  color: var(--paper);
+}
+
+.calendar i:nth-child(13)::before {
+  background: var(--red);
+  scale: 1;
+}
+
+@media (max-width: 767px) {
+  .calendar {
+    --row: 32px;
+    row-gap: 32px;
+  }
+
+  .calendar b {
+    grid-area: 1 / 1 / auto / -1;
+    font-size: 72cqw;
+  }
+
+  .calendar p,
+  .calendar div {
+    grid-column: 1 / -1;
+    grid-template-columns: repeat(7, 1fr);
+  }
+
+  .calendar p {
+    grid-row: 2;
+  }
+
+  .calendar div {
+    grid-row: 3;
+  }
+
+  .calendar i {
+    font-size: 24px;
+  }
+}
+
+/* Canvas plates, and their proportions ----------------------------------------------------- */
+
+.basket {
+  aspect-ratio: 1160 / 660;
+}
+
+.figure-ground {
+  aspect-ratio: 1160 / 618;
+}
+
+.noon {
+  --gutter: var(--tg-gutter);
+  height: calc((100cqw - var(--tg-gutter)) * 0.66);
+  background: var(--pale-red);
+}
+
+.hours {
+  aspect-ratio: 1160 / 660;
+}
+
+.slats {
+  aspect-ratio: 1160 / 480;
+}
+
+/* Sleeves -------------------------------------------------------------------------------------- */
+
+.sleeve--solo .waits,
+.sleeve--fade .fades {
+  opacity: 0.22;
+}
+
+.sleeve--loud .spreads {
+  fill: none;
+  stroke: var(--ink);
+}
+
+.sleeve--beat .off {
+  transform: rotate(18deg);
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Rag ---------------------------------------------------------------------------------------- */
+
+.rag {
+  margin: 0;
+  font-size: calc(84 * var(--u));
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+}
+
+.rag span {
+  display: flex;
+  white-space: nowrap;
+}
+
+/* What is left of each line, which together is the shape of the rag. */
+.rag i {
+  flex: 1;
+  height: calc(100% + 1px);
+  min-height: calc(1.12em + 1px);
+  margin: 0 0 -1px 0.24em;
+  background: var(--red);
+  transform-origin: 100% 50%;
+}
+
+/* Search --------------------------------------------------------------------------------------- */
+
+.search {
+  height: auto;
+  overflow: visible;
+}
+
+/* Archivo at its widest. The capitals are 0.686 em tall, and stand in the middle of their rows. */
+.search text {
+  fill: var(--ink);
+  font-family: 'Archivo Variable', 'Inter Variable', sans-serif;
+  font-size: 27px;
+  font-stretch: 125%;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-anchor: middle;
+}
+
+.search rect {
+  fill: var(--ink);
+}
+
+.search .word text {
+  fill: var(--paper);
+}
+
+/* The words on a slant. As wide as a bar can be without touching the letters beside it. */
+.search .slant rect {
+  fill: var(--red);
+}
+
+/* Movement ------------------------------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: no-preference) {
+  .calendar i::before {
+    animation: day 9s ease-in-out calc(var(--n) * 0.17s) infinite;
+  }
+
+  .calendar i:nth-child(13)::before {
+    animation: thirteenth 4.5s ease-in-out infinite alternate;
+  }
+
+  .rag i {
+    animation: ebb 5s ease-in-out infinite alternate;
+  }
+
+  .rag span:nth-child(3n + 2) i {
+    animation-delay: -2.1s;
+  }
+
+  .rag span:nth-child(3n) i {
+    animation-delay: -3.7s;
+  }
+
+  /* A bar slides through a frame of its own size. The white word it uncovers slides back as fast, so stays put. */
+  .search .bar {
+    animation: find 15.4s ease-in-out calc(var(--i) * -1.1s) infinite;
+  }
+
+  .search .word {
+    animation: stay 15.4s ease-in-out calc(var(--i) * -1.1s) infinite;
+  }
+
+  .print--count .counts {
+    --drift: 9px;
+    animation: drift-across 3.4s ease-in-out calc(var(--i) * -0.5s) infinite alternate;
+  }
+
+  .print--and .rises {
+    --drift: 20px;
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+
+  .print--sizes .sizes {
+    --drift: 14px;
+    animation: drift 2.6s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+  }
+
+  .print--quiet .walks {
+    animation: walk 14s ease-in-out infinite;
+  }
+
+  .print--frame .breathes {
+    transform-origin: 180px 254.5px;
+    animation: breathe-frame 6s ease-in-out infinite alternate;
+  }
+
+  .print--letters .sways {
+    --drift: 16px;
+    animation: drift-across 7s ease-in-out infinite alternate;
+  }
+
+  /* Each letter swells a moment after the one before it. */
+  .sleeve--loud :is(.beats, .spreads) {
+    transform-origin: 130px 114px;
+  }
+
+  .sleeve--loud .beats {
+    animation: thump 1.4s ease-in-out infinite alternate;
+  }
+
+  /* By the end each ring has become the next one, so there is no jump when it starts again. */
+  .sleeve--loud .spreads {
+    animation: spread 2.8s linear infinite;
+  }
+
+  .sleeve--quiet .wanders {
+    animation: stray 13s ease-in-out infinite alternate;
+  }
+
+  .sleeve--slow .crosses {
+    --drift: 74px;
+    animation: drift-across 12s ease-in-out infinite alternate;
+  }
+
+  .sleeve--fast .runs {
+    --drift: 46px;
+    animation: drift-across 1.6s ease-in-out calc(var(--i) * -0.32s) infinite alternate;
+  }
+
+  .sleeve--33 .sways,
+  .sleeve--duet .meets {
+    --drift: 9px;
+    animation: drift-across 4s ease-in-out calc(var(--i, 0) * -4s) infinite alternate;
+  }
+
+  .sleeve--duet .meets {
+    --drift: 24px;
+  }
+
+  /* The letter moves and the edge between its two colors stays where it is. */
+  .sleeve--a .huge {
+    --drift: 22px;
+    animation: drift-across 7s ease-in-out infinite alternate;
+  }
+
+  .sleeve--b .huge {
+    --drift: 16px;
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+
+  .sleeve--45 .rolls {
+    --drift: 16px;
+    animation: drift-across 3.2s ease-in-out infinite alternate;
+  }
+
+  .sleeve--solo .plays {
+    --drift: 14px;
+    animation: drift 1.8s ease-in-out infinite alternate;
+  }
+
+  .sleeve--beat .off {
+    animation: off-beat 2.4s ease-in-out infinite alternate;
+  }
+
+  .sleeve--fade .fades {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: fade-out 3.4s ease-in-out calc(var(--i) * 0.3s - 6.8s) infinite alternate;
+  }
+
+  [data-art]:not(.is-near) span::before {
+    animation-play-state: paused;
+  }
+
+  [data-art]:not(.is-near) :is(i, g, rect, path, text),
+  [data-art]:not(.is-near) i::before {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    transform: scaleY(0.45);
+  }
+}
+
+@keyframes thump {
+  from {
+    transform: scale(0.88);
+  }
+
+  to {
+    transform: scale(1.12);
+  }
+}
+
+@keyframes spread {
+  to {
+    transform: scale(1.45);
+  }
+}
+
+@keyframes stray {
+  40% {
+    transform: translate(190px, 60px);
+  }
+
+  70% {
+    transform: translate(70px, 150px);
+  }
+
+  to {
+    transform: translate(216px, 178px);
+  }
+}
+
+@keyframes off-beat {
+  from {
+    transform: rotate(-6deg);
+  }
+
+  to {
+    transform: rotate(38deg) translateY(-4px);
+  }
+}
+
+@keyframes day {
+  0%,
+  16%,
+  100% {
+    scale: 0;
+  }
+
+  8% {
+    scale: 1;
+  }
+}
+
+@keyframes thirteenth {
+  from {
+    scale: 0.94;
+  }
+
+  to {
+    scale: 1.14;
+  }
+}
+
+@keyframes ebb {
+  from {
+    transform: scaleX(0.84);
+  }
+
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes find {
+  0% {
+    transform: translate(calc(var(--across, 0px) * -1), calc(var(--down, 0px) * -1));
+  }
+
+  7%,
+  62% {
+    transform: none;
+  }
+
+  69%,
+  100% {
+    transform: translate(var(--across, 0px), var(--down, 0px));
+  }
+}
+
+@keyframes stay {
+  0% {
+    transform: translate(var(--across, 0px), var(--down, 0px));
+  }
+
+  7%,
+  62% {
+    transform: none;
+  }
+
+  69%,
+  100% {
+    transform: translate(calc(var(--across, 0px) * -1), calc(var(--down, 0px) * -1));
+  }
+}
+
+/* Around the margin of the quiet poster, one side at a time. */
+@keyframes walk {
+  0%,
+  6%,
+  100% {
+    transform: translate(0, 0);
+  }
+
+  25%,
+  31% {
+    transform: translate(0, -403px);
+  }
+
+  50%,
+  56% {
+    transform: translate(288px, -403px);
+  }
+
+  75%,
+  81% {
+    transform: translate(288px, 0);
+  }
+}
+
+@keyframes breathe-frame {
+  from {
+    transform: scale(1);
+  }
+
+  to {
+    transform: scale(0.9);
+  }
+}

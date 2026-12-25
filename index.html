@@ -38,37 +38,82 @@
 
     <main class="container">
       <!-- Twelve: the 2013 poster -->
-      <section class="poster">
+      <section id="twelve" class="poster">
         <div class="row">
           <h1 class="poster__text">
             typegrid<br />
             the most lightweight and agile grid system that ever existed
           </h1>
         </div>
-        <div class="poster__bars" aria-hidden="true"></div>
+        <div class="poster__bars is-near" aria-hidden="true" data-art>
+          <i style="--n: 0"></i><i style="--n: 1"></i><i style="--n: 2"></i><i style="--n: 3"></i><i style="--n: 4"></i><i style="--n: 5"></i><i style="--n: 6"></i><i style="--n: 7"></i><i style="--n: 8"></i><i style="--n: 9"></i><i style="--n: 10"></i><i style="--n: 11"></i>
+        </div>
       </section>
 
-      <section class="row intro">
-        <p class="col-4 tablet-4">
-          Typegrid is a grid system for designers and developers, without the bells and whistles. Easy setup,
-          update on the fly.
-        </p>
-        <p class="col-4 tablet-4">
-          It was built in 2013, when a responsive layout meant floats, clearfixes and a calculator. It ran on
-          less.js, and four numbers drew every column on the page.
-        </p>
-        <p class="col-4 tablet-4">
-          On September 13 that year it was featured on
-          <a href="https://www.behance.net/gallery/9386529/Typegrid" target="_blank" rel="noopener"
-            >Best of Behance</a
-          >.
-        </p>
+      <!-- Tally: twelve columns, the four default numbers (40, 12, 40, 60) and thirteen days, counted and not written -->
+      <section id="tally" class="row intro">
+        <div class="tally tally--columns col-6 tablet-6">
+          <svg data-art class="tally__art" viewBox="0 0 348 204" aria-hidden="true">
+            <linearGradient id="fading" x2="0" y2="1"><stop style="stop-color: var(--red)" /><stop offset="1" style="stop-color: var(--red); stop-opacity: 0" /></linearGradient>
+            <g fill="url(#fading)">
+              <rect style="--i: 0" x="0" width="18" height="204" />
+              <rect style="--i: 1" x="30" width="18" height="204" />
+              <rect style="--i: 2" x="60" width="18" height="204" />
+              <rect style="--i: 3" x="90" width="18" height="204" />
+              <rect style="--i: 4" x="120" width="18" height="204" />
+              <rect style="--i: 5" x="150" width="18" height="204" />
+              <rect style="--i: 6" x="180" width="18" height="204" />
+              <rect style="--i: 7" x="210" width="18" height="204" />
+              <rect style="--i: 8" x="240" width="18" height="204" />
+              <rect style="--i: 9" x="270" width="18" height="204" />
+              <rect style="--i: 10" x="300" width="18" height="204" />
+              <rect style="--i: 11" x="330" width="18" height="204" />
+            </g>
+          </svg>
+          <p>
+            Typegrid is a grid system for designers and developers, without the bells and whistles. Easy setup,
+            update on the fly.
+          </p>
+        </div>
+        <div class="tally tally--numbers col-6 tablet-6">
+          <svg data-art class="tally__art" viewBox="0 0 348 204" aria-hidden="true">
+            <rect style="--i: 0" y="0" width="192" height="42" />
+            <rect style="--i: 1" y="54" width="57.6" height="42" />
+            <rect style="--i: 2" y="108" width="192" height="42" />
+            <rect style="--i: 3" y="162" width="288" height="42" />
+          </svg>
+          <p>
+            It was built in 2013, when a responsive layout meant floats, clearfixes and a calculator. It ran on
+            less.js, and four numbers drew every column on the page.
+          </p>
+        </div>
+        <div class="tally tally--days col-6 tablet-6">
+          <svg data-art class="tally__art" viewBox="0 0 348 204" aria-hidden="true">
+            <circle style="--i: 0" cx="30" cy="30" r="30" />
+            <circle style="--i: 1" cx="102" cy="30" r="30" />
+            <circle style="--i: 2" cx="174" cy="30" r="30" />
+            <circle style="--i: 3" cx="246" cy="30" r="30" />
+            <circle style="--i: 4" cx="318" cy="30" r="30" />
+            <circle style="--i: 5" cx="30" cy="102" r="30" />
+            <circle style="--i: 6" cx="102" cy="102" r="30" />
+            <circle style="--i: 7" cx="174" cy="102" r="30" />
+            <circle style="--i: 8" cx="246" cy="102" r="30" />
+            <circle style="--i: 9" cx="318" cy="102" r="30" />
+            <circle style="--i: 10" cx="30" cy="174" r="30" />
+            <circle style="--i: 11" cx="102" cy="174" r="30" />
+            <circle style="--i: 12" cx="174" cy="174" r="30" />
+          </svg>
+          <p>
+            On September 13 that year it was featured on
+            <a href="https://www.behance.net/gallery/9386529/Typegrid" target="_blank" rel="noopener">Best of Behance</a>.
+          </p>
+        </div>
       </section>
 
       <!-- Six -->
-      <section class="plate steps">
+      <section id="six" class="plate steps">
         <div class="row plate__text steps__text">
-          <p class="col-4 tablet-4">Twelve divides by six, four, three, two and one. So does this page.</p>
+          <p class="message col-4 tablet-8"><span>Twelve is generous.</span> <span>It divides by two, three, four and six.</span></p>
         </div>
         <div class="row six" aria-hidden="true">
           <i class="col-2 tablet-2 mobile-2" style="--i: 0"></i>
@@ -81,11 +126,9 @@
       </section>
 
       <!-- Four: one number changed at a time -->
-      <section class="plate">
+      <section id="four" class="plate">
         <div class="row plate__text">
-          <p class="col-4 tablet-6">
-            Red is the grid as it ships. Teal is the same grid with one of its four numbers changed.
-          </p>
+          <p class="message col-6 tablet-8">Change one number and the whole page shifts its weight.</p>
         </div>
         <div class="row four">
           <figure class="col-3 tablet-3 mobile-6" data-plate="column">
@@ -108,159 +151,182 @@
       </section>
 
       <!-- Three, two and one: the 2013 site -->
-      <section class="plate">
+      <section id="three-two-and-one" class="plate">
         <div class="row plate__text">
-          <p class="col-4 tablet-6">
-            The 2013 site. The columns stack on a phone, stretch on a tablet and lock to 960 pixels on a laptop.
+          <p class="message col-6 tablet-8">
+            In 2013 a layout had to learn three postures: in the hand, on the lap and at the desk.
           </p>
         </div>
-        <div class="row photos">
-          <img
-            class="col-4 tablet-4 mobile-12"
-            src="/src/assets/phone-1.webp"
-            width="720"
-            height="960"
-            loading="lazy"
-            alt="The 2013 Typegrid home page on a white phone held in one hand: the headline Set up your grid within minutes, above a teal Documentation button and a red Download button"
-          />
-          <img
-            class="col-4 tablet-4 mobile-6"
-            src="/src/assets/phone-2.webp"
-            width="638"
-            height="850"
-            loading="lazy"
-            alt="The Change options step on a phone, listing the four less variables"
-          />
-          <img
-            class="col-4 tablet-4 mobile-6"
-            src="/src/assets/phone-3.webp"
-            width="638"
-            height="850"
-            loading="lazy"
-            alt="The Typegrid home page on a black phone"
-          />
-          <img
-            class="col-6 tablet-6 mobile-12"
-            src="/src/assets/tablet-2.webp"
-            width="1137"
-            height="853"
-            loading="lazy"
-            alt="The Ready, Set and Go steps and the start of the documentation on a tablet"
-          />
-          <img
-            class="col-6 tablet-6 mobile-12"
-            src="/src/assets/tablet-1.webp"
-            width="1137"
-            height="853"
-            loading="lazy"
-            alt="The foot of the 2013 site on a tablet: a black panel reading For the designers, by a developer, with a teal Sign Up button"
-          />
-          <img
-            src="/src/assets/laptop.webp"
-            width="1280"
-            height="720"
-            loading="lazy"
-            alt="The 2013 Typegrid home page on a laptop, with its three steps in three columns under the headline"
-          />
+        <div class="row photos" data-art>
+          <span class="photo photo--red col-4 tablet-4 mobile-12">
+            <img
+              src="/src/assets/phone-1.webp"
+              width="720"
+              height="960"
+              loading="lazy"
+              alt="The 2013 Typegrid home page on a white phone held in one hand: the headline Set up your grid within minutes, above a teal Documentation button and a red Download button"
+            />
+            <span class="photo__text" aria-hidden="true"><b>In the hand</b><i class="figure-3">3</i></span>
+          </span>
+          <span class="photo photo--ink col-4 tablet-4 mobile-6">
+            <img
+              src="/src/assets/phone-2.webp"
+              width="638"
+              height="850"
+              loading="lazy"
+              alt="The Change options step on a phone, listing the four less variables"
+            />
+            <span class="photo__text" aria-hidden="true"><span>320 pixels</span><i class="figure-2">2</i></span>
+          </span>
+          <span class="photo photo--teal col-4 tablet-4 mobile-6">
+            <img
+              src="/src/assets/phone-3.webp"
+              width="638"
+              height="850"
+              loading="lazy"
+              alt="The Typegrid home page on a black phone"
+            />
+            <span class="photo__text" aria-hidden="true"><i class="figure-0">0</i></span>
+          </span>
+          <span class="photo photo--teal photo--half col-6 tablet-6 mobile-12">
+            <img
+              src="/src/assets/tablet-2.webp"
+              width="1137"
+              height="853"
+              loading="lazy"
+              alt="The Ready, Set and Go steps and the start of the documentation on a tablet"
+            />
+            <span class="photo__text" aria-hidden="true"><b>On the lap</b><i class="figure-10">10</i></span>
+          </span>
+          <span class="photo photo--red photo--half col-6 tablet-6 mobile-12">
+            <img
+              src="/src/assets/tablet-1.webp"
+              width="1137"
+              height="853"
+              loading="lazy"
+              alt="The foot of the 2013 site on a tablet: a black panel reading For the designers, by a developer, with a teal Sign Up button"
+            />
+            <span class="photo__text" aria-hidden="true"><span>1024 pixels</span><i class="figure-24">24</i></span>
+          </span>
+          <span class="photo photo--ink photo--wide col-12">
+            <img
+              src="/src/assets/laptop.webp"
+              width="1280"
+              height="720"
+              loading="lazy"
+              alt="The 2013 Typegrid home page on a laptop, with its three steps in three columns under the headline"
+            />
+            <span class="photo__text" aria-hidden="true"><b>At the desk</b><span>1280 pixels</span><i class="figure-1280">1280</i></span>
+          </span>
         </div>
       </section>
-      <!-- A short history of the grid system -->
-      <section class="history">
+
+      <!-- Two grids, as light -->
+      <section id="two-grids-as-light" class="plate plate--bleed">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8"><span>Ink adds up to black.</span> <span>Light adds up to white.</span></p>
+        </div>
+        <div class="night bleed" data-art aria-hidden="true"><i></i><i></i></div>
+      </section>
+
+      <!-- Six arches -->
+      <section id="six-arches" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Two columns that lean toward each other make a doorway.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="arches" data-art><i></i></div>
+        </div>
+      </section>
+
+      <!-- How I came to the grid -->
+      <section id="how-i-came-to-the-grid" class="story">
         <div class="row">
-          <h2 class="poster__text">A short history<br />of the grid system</h2>
+          <h2 class="poster__text">How I came<br />to the grid</h2>
         </div>
 
         <div class="row chapter">
           <div class="chapter__text col-4 tablet-4">
-            <h3>Before 1500</h3>
+            <h3>2000 to 2002</h3>
             <p>
-              Scribes ruled the page before they wrote on it, and placed the text by proportion rather than
-              measurement. One method, reconstructed centuries later by J. A. van de Graaf and made famous by Jan
-              Tschichold, divides the page into ninths. The text takes six and the margins share the rest.
+              When I was in middle school, I used to follow my parents to large bookstores. One of them was
+              Youngpoong, at the Express Bus Terminal in Seoul, which opened in 2000 with 800,000 books.
             </p>
             <p>
-              Printing kept the habit. Gutenberg’s Bible, finished around 1455, sets two columns of 42 lines on a
-              page modeled on the manuscripts of its day.
+              It sold back issues of foreign magazines for very little, and I bought the ones about design. I just
+              thought design was cool. I didn’t know what it was, or how many kinds of it there were.
             </p>
           </div>
           <div class="col-8 tablet-8">
-            <div class="row pair">
-              <figure class="col-6 tablet-6 mobile-6">
-                <div class="sheet sheet--ninths" aria-hidden="true"><i class="block"></i></div>
-                <figcaption>A page in ninths</figcaption>
-              </figure>
-              <figure class="col-6 tablet-6 mobile-6">
-                <div class="sheet sheet--ninths" aria-hidden="true"><i class="block block--lines"></i></div>
-                <figcaption>Two columns, 42 lines</figcaption>
-              </figure>
-            </div>
+            <canvas class="rack" role="img" aria-label="Eight magazine covers made of simple shapes, each with one large initial. Together they spell Typegrid"></canvas>
           </div>
         </div>
 
         <div class="row chapter">
           <div class="chapter__text col-4 tablet-4">
-            <h3>1928</h3>
+            <h3>College</h3>
             <p>
-              Jan Tschichold published Die neue Typographie. He was 26, and he wanted asymmetric layouts, sans-serif
-              type and standard paper sizes in place of the centered page.
+              I had been making websites since I was a kid, but it wasn’t until college that I learned about the grid
+              system.
             </p>
-            <h3>1958</h3>
             <p>
-              In Zurich, Josef Müller-Brockmann, Richard Paul Lohse, Hans Neuburg and Carlo Vivarelli founded the
-              journal Neue Grafik and set it on four columns. Swiss designers were now dividing the page in both
-              directions, into fields that text and pictures could share. Müller-Brockmann wrote the method down in
-              Grid Systems in Graphic Design, in 1981.
+              I was terrible at designing things, and I’m still bad at it. But I loved browsing through Behance, and
+              the grid fascinated me.
             </p>
           </div>
-          <div class="col-8 tablet-8">
-            <div class="row pair">
-              <figure class="col-6 tablet-6 mobile-6">
-                <div class="sheet sheet--a asymmetric" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-                <figcaption>Off the center line</figcaption>
-              </figure>
-              <figure class="col-6 tablet-6 mobile-6">
-                <div class="sheet sheet--a" aria-hidden="true"><i class="fields"></i></div>
-                <figcaption>Twenty fields, four by five</figcaption>
-              </figure>
+          <figure class="view col-8 tablet-8" data-art>
+            <div class="view__print">
+              <img src="/src/assets/seoul/windows.avif" width="1520" height="1009" loading="lazy" alt="Apartment towers at night, out of focus. Their lit windows are soft round dots, stacked in columns" />
             </div>
-          </div>
-        </div>
-
-        <div class="row chapter">
-          <div class="chapter__text col-4 tablet-4">
-            <h3>1962</h3>
-            <p>
-              For the magazine Capital, Karl Gerstner drew a square of 58 units with two units between columns.
-              Add those two and you have 60, which divides by every number up to six. One square holds five grids.
-            </p>
-            <p>
-              Laid over each other they look like noise. Used one at a time, they let any page be different and
-              still belong. He called it a mobile grid, and published it in Designing Programmes.
-            </p>
-          </div>
-          <figure class="col-8 tablet-8">
-            <div class="gerstner" aria-hidden="true">
-              <i style="--n: 2"></i><i style="--n: 3"></i><i style="--n: 4"></i><i style="--n: 5"></i
-              ><i style="--n: 6"></i>
-            </div>
-            <figcaption>Two, three, four, five and six columns in the same 58 units</figcaption>
+            <figcaption>On the way home from Camp Red Cloud</figcaption>
           </figure>
         </div>
 
         <div class="row chapter">
           <div class="chapter__text col-4 tablet-4">
-            <h3>1990s to 2010</h3>
+            <h3>2009</h3>
             <p>
-              The web began without columns. Designers borrowed them from tables, then from floats, which were made
-              for wrapping text around pictures, and most pages settled on one fixed width.
+              Seoul was putting design at the center of how the city was planned. In 2007 it had set up a headquarters
+              for it, called Design Seoul, and in 2010 it was going to be the World Design Capital.
             </p>
             <p>
-              In March 2009 Ethan Marcotte showed how to set a grid in percentages. In May 2010 he added flexible
-              images and media queries, and called it responsive web design.
+              That October I went to the Seoul Design Olympics, and saw good design by university students, professors
+              and&nbsp;professionals.
+            </p>
+          </div>
+          <figure class="view col-8 tablet-8" data-art>
+            <div class="view__print">
+              <img src="/src/assets/seoul/olympiad.avif" width="1520" height="1009" loading="lazy" alt="The Olympic Stadium in Seoul under the five rings, with banners for the Seoul Design Olympics 2009. Large painted lion-like sculptures sit in two rows in front of it, and two visitors look at them" />
+            </div>
+            <figcaption>Seoul Design Olympics, October 2009</figcaption>
+          </figure>
+        </div>
+
+        <div class="row chapter chapter--photos chapter--more">
+          <figure class="view col-6 tablet-6" data-art>
+            <div class="view__print">
+              <img src="/src/assets/seoul/anyangcheon.avif" width="1280" height="850" loading="lazy" alt="A wide stream between green banks in Seoul, with a long row of apartment towers, a mountain behind them and a tall white chimney on the right" />
+            </div>
+            <figcaption>Anyangcheon, Seoul</figcaption>
+          </figure>
+          <figure class="view col-6 tablet-6" data-art>
+            <div class="view__print">
+              <img src="/src/assets/seoul/line-2.avif" width="1280" height="850" loading="lazy" alt="A green and cream train at the platform of Bangbae Station in Seoul. The ceiling is stripped down to its pipes, and white railings run along the edge" />
+            </div>
+            <figcaption>Bangbae Station, Seoul</figcaption>
+          </figure>
+        </div>
+
+        <div class="row chapter">
+          <div class="chapter__text col-4 tablet-4">
+            <h3>At the university</h3>
+            <p>
+              I worked as a student web developer, paid by the hour, and started using grid systems for the websites I
+              made there. I used them for my hobby websites too.
             </p>
           </div>
           <figure class="col-8 tablet-8">
-            <div class="reflow" aria-hidden="true">
+            <div data-art class="reflow" aria-hidden="true">
               <div style="--cols: 1; --size: 320"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div style="--cols: 2; --size: 768"><i></i><i></i><i></i><i></i><i></i><i></i></div>
               <div style="--cols: 3; --size: 1200"><i></i><i></i><i></i><i></i><i></i><i></i></div>
@@ -270,174 +336,1112 @@
         </div>
 
         <div class="row chapter">
-          <div class="col-4 tablet-4">
-            <h3>2007 to 2013</h3>
-            <p>
-            Making columns out of floats took arithmetic, so people packaged the arithmetic. Blueprint arrived in
-            2007 and the 960 Grid System a year later. Soon there were dozens.
-            </p>
-          </div>
-          <p class="col-4 tablet-4">
-            These sixteen are drawn to one scale from the numbers in their own source code, the fluid ones at
-            their widest. Most agree on twelve columns. The 1140 grid explained why: “Twelve divides into even columns of two, three, four or
-            six.”
-          </p>
-        </div>
-        <dl class="libs">
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Blueprint</dt>
-            <dd class="col-1 tablet-1 mobile-3">2007</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 24; --w: 30; --g: 10"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">960 Grid System</dt>
-            <dd class="col-1 tablet-1 mobile-3">2008</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">BlueTrip</dt>
-            <dd class="col-1 tablet-1 mobile-3">2008</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 24; --w: 30; --g: 10"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Susy</dt>
-            <dd class="col-1 tablet-1 mobile-3">2009</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 64; --g: 16"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">1140 CSS Grid</dt>
-            <dd class="col-1 tablet-1 mobile-3">2010</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 55.3; --g: 43.3"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Less Framework</dt>
-            <dd class="col-1 tablet-1 mobile-3">2010</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 10; --w: 68; --g: 24"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Skeleton</dt>
-            <dd class="col-1 tablet-1 mobile-3">2011</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 40; --g: 20"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Golden Grid System</dt>
-            <dd class="col-1 tablet-1 mobile-3">2011</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 39.3; --g: 24"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Semantic.gs</dt>
-            <dd class="col-1 tablet-1 mobile-3">2011</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Bootstrap</dt>
-            <dd class="col-1 tablet-1 mobile-3">2011</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 40; --g: 20"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Frameless</dt>
-            <dd class="col-1 tablet-1 mobile-3">2011</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 16; --w: 48; --g: 24"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Foundation</dt>
-            <dd class="col-1 tablet-1 mobile-3">2011</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 42.1; --g: 43.1"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Bootstrap 2</dt>
-            <dd class="col-1 tablet-1 mobile-3">2012</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Gumby</dt>
-            <dd class="col-1 tablet-1 mobile-3">2012</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 60; --g: 20"></i></dd>
-          </div>
-          <div class="row lib">
-            <dt class="col-3 tablet-3 mobile-9">Neat</dt>
-            <dd class="col-1 tablet-1 mobile-3">2012</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 67.8; --g: 25.9"></i></dd>
-          </div>
-          <div class="row lib lib--own">
-            <dt class="col-3 tablet-3 mobile-9">Typegrid</dt>
-            <dd class="col-1 tablet-1 mobile-3">2013</dd>
-            <dd class="col-8 tablet-8"><i style="--n: 12; --w: 40; --g: 40"></i></dd>
-          </div>
-        </dl>
-
-        <div class="row chapter">
           <div class="chapter__text col-4 tablet-4">
+            <h3>2013</h3>
             <p>
-              They came with names, logos and arguments, and a few became the way a whole generation learned to
-              build for the web.
+              I made Typegrid, a tiny CSS library. It began as plain CSS, and I converted it to LESS to make it more
+              flexible.
             </p>
+            <p>In September it was featured on Behance, and it gained traction from there.</p>
           </div>
-          <div class="col-8 tablet-8">
-            <div class="row entries">
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/960.webp" width="300" height="197" style="--h: 64px" loading="lazy" alt="960 Grid System logo" />
-              <h3>960 Grid System, 2008</h3>
-              <p>Nathan Smith cut 960 pixels into 12 or 16 columns. Skeleton, Semantic.gs and the first Bootstrap all took their numbers from it.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/less-framework.webp" width="86" height="90" style="--h: 64px" loading="lazy" alt="Less Framework logo" />
-              <h3>Less Framework, 2010</h3>
-              <p>Joni Korpi laid out four screen sizes on one grid of 68-pixel columns. In 2011 he followed it with the Golden Grid System, which folds from 16 columns to 8 to 4, and Frameless, which has no last column.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/skeleton.webp" width="114" height="114" style="--h: 64px" loading="lazy" alt="Skeleton logo" />
-              <h3>Skeleton, 2011</h3>
-              <p>Dave Gamache called it “a dead simple, responsive boilerplate”: the 960 grid, restacked for tablets and phones, and little else.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/bootstrap.webp" width="144" height="144" style="--h: 64px" loading="lazy" alt="Bootstrap logo" />
-              <h3>Bootstrap, 2011</h3>
-              <p>Mark Otto and Jacob Thornton built it to keep Twitter’s internal tools consistent. The first release had 16 columns. Version 2 moved to 12 and became responsive, and much of the web moved with it.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/foundation.svg" width="108" height="125" style="--h: 80px" loading="lazy" alt="Foundation’s yeti" />
-              <h3>Foundation, 2011</h3>
-              <p>ZURB’s in-house style guide, released to everyone. It was responsive from its first public version, and with version 4 it was written for phones first.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/neat.svg" width="465" height="122" style="--h: 48px" loading="lazy" alt="Neat logo" />
-              <h3>Neat, 2012</h3>
-              <p>thoughtbot’s grid for Sass. Columns and gutters are both steps of the golden ratio, and they are named in the stylesheet, not in the markup.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <img src="/src/assets/logos/gumby.webp" width="330" height="87" style="--h: 52px" loading="lazy" alt="Gumby logo" />
-              <h3>Gumby, 2012</h3>
-              <p>Digital Surgeons’ responsive take on the 960 grid, with buttons, forms and dropdowns included.</p>
-            </article>
-            <article class="col-6 tablet-6">
-              <svg viewBox="0 0 11 11" style="--h: 64px" shape-rendering="crispEdges" role="img" aria-label="Typegrid logo">
-                <path fill="#10decd" d="M0 0h11v4H4v3H0z" />
-                <path fill="#ee4432" d="M11 4v7H0V7h7V4z" />
-              </svg>
-              <h3>Typegrid, 2013</h3>
-              <p>Four numbers, twelve columns, and gutters as wide as the columns between them. This page still runs on it.</p>
-            </article>
+          <figure class="col-8 tablet-8">
+            <div data-art class="splits" aria-hidden="true">
+              <i style="--n: 2; --row: 0; --at: 0"></i><i style="--n: 3; --row: 1; --at: 2"></i
+              ><i style="--n: 4; --row: 2; --at: 1"></i><i style="--n: 6; --row: 3; --at: 4"></i
+              ><i style="--n: 12; --row: 4; --at: 7"></i>
             </div>
-          </div>
+            <figcaption>Twelve columns, split into two, three, four, six and twelve</figcaption>
+          </figure>
         </div>
 
-        <div class="row chapter">
+        <div class="row chapter chapter--photos">
           <div class="col-4 tablet-4">
-            <h3>Since 2017</h3>
+            <h3>Grids today</h3>
             <p>
-            In March 2017 Firefox, Chrome and Safari all shipped CSS Grid. The browser finally understood rows as
-            well as columns, and a framework became a choice.
+              Every browser now supports grids on its own, so a grid library in LESS or CSS is no longer needed. The
+              idea is still the same.
             </p>
           </div>
-          <p class="col-4 tablet-4">
-            By 2023 every major browser had subgrid, which lets a nested element keep its parent’s lines, and
-            container queries, which let a layout answer to its own width instead of the screen’s.
-          </p>
-          <p class="col-4 tablet-4">The question is still the scribe’s: how to divide the page.</p>
+          <div class="col-4 tablet-4">
+            <h3>Other work</h3>
+            <p>
+              I had the chance to work on the branding of Berkeley’s Master of Development Practice program when it was
+              just starting, and on many other small projects.
+            </p>
+          </div>
+          <div class="col-4 tablet-4">
+            <h3>Still learning</h3>
+            <p>AI has replaced a lot of the manual work of design. I am still learning what good design is.</p>
+          </div>
+          <figure class="view col-12" data-art>
+            <div class="view__print">
+              <img src="/src/assets/seoul/yeouido.avif" width="2000" height="1328" loading="lazy" alt="Yeouido in Seoul at sunset, seen over the water behind two long bridges, with the golden 63 Building, the green dome of the National Assembly and the moon in a clear sky" />
+            </div>
+          </figure>
         </div>
-        <div class="row weave" aria-hidden="true">
-          <div><i></i><i></i></div>
+
+        <div class="row chapter chapter--note">
+          <h3 class="col-4 tablet-4">About this page</h3>
+          <p class="col-4 tablet-4">
+            In 2013, the Typegrid website had one job: to show you how to set up a grid within minutes. Those
+            instructions are out of date now, so you will only see that website here in a few&nbsp;photographs.
+          </p>
+          <p class="col-4 tablet-4">
+            This page explores the idea behind it instead. I kept the poster, the logo and the twelve columns, and
+            tried them on things that have nothing to do with a browser: stamps, book covers, record sleeves, a
+            calendar and a subway map.
+          </p>
+        </div>
+      </section>
+
+      <!-- Basel and Zürich: photographs from the summer of 2024, in black and white, with red kept for three signs -->
+      <section id="basel-and-zurich" class="plate">
+        <div class="row plate__text">
+          <div class="col-4 tablet-6">
+            <p>I took these photographs in Switzerland in the summer of 2024.</p>
+            <p>Swiss design grew up in two of its cities, an hour apart by train.</p>
+          </div>
+        </div>
+        <div class="row views" data-art>
+          <figure class="view col-8 tablet-8">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/street.webp" width="1520" height="1140" loading="lazy" alt="A cobblestone street in Basel in early sun, with old plastered houses on the left and a glass department store on the right" />
+            </div>
+            <figcaption>
+              <h3>Hutgasse, Basel</h3>
+              <p>A lane in the old town, leading down to the market square and its red town hall, begun in 1504. Old houses on one side, a grid on the other.</p>
+            </figcaption>
+          </figure>
+          <figure class="view view--tall col-4 tablet-4">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/market.avif" width="1080" height="1711" loading="lazy" alt="A supermarket in Basel. A sign with a white arrow on a red square and the word Kassen points to the checkout" />
+            </div>
+            <figcaption>
+              <h3>Aeschenvorstadt, Basel</h3>
+              <p>The road out of the medieval city, through a gate pulled down in 1861. Today an&nbsp;arrow and one word lead to the checkout.</p>
+            </figcaption>
+          </figure>
+          <figure class="view col-6 tablet-6">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/kunsthalle.avif" width="1520" height="1140" loading="lazy" alt="Two posters at the door of the Kunsthalle Basel: a white one full of type and dates, and a red one that says only 4–10 p.m. in the middle" />
+            </div>
+            <figcaption>
+              <h3>Kunsthalle, Basel</h3>
+              <p>An art hall since 1872, now shared with the Swiss Architecture Museum. Its poster is two numbers and an empty sheet.</p>
+            </figcaption>
+          </figure>
+          <figure class="view col-6 tablet-6">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/column.webp" width="1280" height="960" loading="lazy" alt="Someone reading their phone beside a round poster column in Basel, under a tree, with the Predigerkirche on the right" />
+            </div>
+            <figcaption>
+              <h3>Predigerkirche, Basel</h3>
+              <p>Until 1805 the churchyard wall here carried a painted Dance of Death. The pictures in the street are posters now, and the show never closes.</p>
+            </figcaption>
+          </figure>
+          <figure class="view col-12">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/fire.avif" width="2000" height="862" loading="lazy" alt="The fire station in Basel, a long white building behind trees, with Berufsfeuerwehr Basel-Stadt across it in red sans-serif letters" />
+            </div>
+            <figcaption>
+              <h3>Lützelhof, Basel</h3>
+              <p>The city’s fire department has been stationed here since 1903. One&nbsp;typeface, one size, one color.</p>
+            </figcaption>
+          </figure>
+          <figure class="view view--tall col-4 tablet-4">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/tram.webp" width="760" height="1204" loading="lazy" alt="A tram in Basel turning between a glass front and a rounded stone corner building" />
+            </div>
+            <figcaption>
+              <h3>Bankverein, Basel</h3>
+              <p>A tram crossing named after the bank on the corner. Glass on one side, stone on the other, and both count in windows.</p>
+            </figcaption>
+          </figure>
+          <figure class="view col-8 tablet-8">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/facade.avif" width="1520" height="1140" loading="lazy" alt="The University Children’s Hospital in Basel, with bands that run from yellow to red between its rows of windows. A cyclist passes in front" />
+            </div>
+            <figcaption>
+              <h3>Spitalstrasse, Basel</h3>
+              <p>The University Children’s Hospital, opened in 2011. Its bands change color as you walk past, and its rows never move.</p>
+            </figcaption>
+          </figure>
+          <figure class="view view--screen col-6 tablet-6">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/screen.webp" width="1280" height="960" loading="lazy" alt="The screen of a Swiss train ticket machine: Basel SBB to Zürich HB on July 23, 2024, leaving at 10:02 from platform 5 and arriving at 11:00 on platform 11, 58 minutes" />
+              <!-- the train, on its way down the line and back -->
+              <svg viewBox="0 0 1800 1350" aria-hidden="true"><circle class="commutes" cx="254.5" cy="364" r="14" /></svg>
+            </div>
+            <figcaption>
+              <h3>Basel SBB to Zürich HB</h3>
+              <p>I was delighted to see Swiss design in action inside Basel SBB station, even on the ticket machine.</p>
+            </figcaption>
+          </figure>
+          <figure class="view col-6 tablet-6">
+            <div class="view__print">
+              <img src="/src/assets/switzerland/zurich.webp" width="1280" height="960" loading="lazy" alt="Bahnhofstrasse in Zürich, with tram tracks and overhead wires running between two rows of trees to a crane and a Swiss flag" />
+            </div>
+            <figcaption>
+              <h3>Bahnhofstrasse, Zürich</h3>
+              <p>Until the 1860s this was the city moat, known as the ditch of frogs. Now rails, wires and trees all point one way.</p>
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <!-- Through -->
+      <section id="through" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">The same street through twelve columns. The&nbsp;eye fills in the gutters.</p>
+        </div>
+        <div class="row">
+          <div class="art"><div class="through" data-repeat="12" data-art role="img" aria-label="Bahnhofstrasse in Zürich, seen through twelve columns that slide apart and line up again"></div></div>
+        </div>
+      </section>
+
+      <!-- Arrows -->
+      <section id="arrows" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8"><span>An arrow is a sentence</span> <span>with nothing in it but a verb.</span></p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><div class="arrows" data-art></div></div>
+        </div>
+      </section>
+
+      <!-- Timetable -->
+      <section id="timetable" class="plate">
+        <div class="row plate__text">
+          <div class="col-6 tablet-8">
+            <p class="message">Miss the 10:02 and you already know when the next one goes.</p>
+            <p>Swiss trains have kept the same minutes every hour since 1982.</p>
+          </div>
+        </div>
+        <div class="row">
+          <div class="art"><div class="timetable" role="img" aria-label="Hourly trains between Basel and Zürich, seen from above on railroad tracks that cross"><canvas></canvas><p>Basel SBB</p><p>Zürich HB</p><div class="timetable__hours"><span>7</span><span>8</span><span>9</span><span>10</span><span>11</span><span>12</span><span>13</span><span>14</span><span>15</span><span>16</span></div></div></div>
+        </div>
+      </section>
+
+      <!-- Street posters: six words for what is in the photographs -->
+      <section id="street-posters" class="plate">
+        <div class="row plate__text">
+          <div class="col-6 tablet-8">
+            <p class="message">A small rule leaves a lot of room.</p>
+            <p>Swiss street posters have shared one size for more than a hundred years, 90.5 by 128 centimeters.</p>
+          </div>
+        </div>
+        <div class="row prints street-posters">
+          <svg class="print  col-4 tablet-6" viewBox="0 0 360 509" role="img" aria-label="Poster: the word Glas over a wall of windows, printed dark" data-art>
+            <image class="nears" href="/src/assets/switzerland/glas.webp" y="0" width="360" height="509" preserveAspectRatio="xMidYMid slice" />
+            <text class="huge paper" x="10" y="488.3" font-size="170.2">Glas</text>
+            <text class="name paper" x="18" y="34">Glass</text><text class="paper" x="342" y="34" text-anchor="end">Hutgasse, Basel</text>
+          </svg>
+          <svg class="print  col-4 tablet-6" viewBox="0 0 360 509" role="img" aria-label="Poster: the word Draht in red, with tram wires passing in front of it" data-art>
+            <rect class="paper" width="360" height="509" />
+            <text class="huge red" x="9.5" y="196" font-size="136.3">Draht</text>
+            <image class="nears over" href="/src/assets/switzerland/draht.webp" y="0" width="360" height="509" preserveAspectRatio="xMidYMid slice" />
+            <text class="name " x="18" y="34">Wire</text><text class="" x="342" y="34" text-anchor="end">Bankverein, Basel</text>
+          </svg>
+          <svg class="print  col-4 tablet-6" viewBox="0 0 360 509" role="img" aria-label="Poster: a poster column, cut out and standing on red, in front of the word Plakat" data-art>
+            <rect class="red" width="360" height="509" />
+            <text class="huge paper" x="10.4" y="148" font-size="122">Plakat</text>
+            <image class="leans" href="/src/assets/switzerland/plakat.webp" x="96" y="92" width="276" height="427.5" />
+            <text class="name paper" x="18" y="34">Poster</text><text class="paper" x="342" y="34" text-anchor="end">Predigerkirche, Basel</text>
+          </svg>
+          <svg class="print  col-4 tablet-6" viewBox="0 0 360 509" role="img" aria-label="Poster: the word Stein under the corner of a stone building" data-art>
+            <rect class="paper" width="360" height="509" /><svg y="54" width="360" height="300"><image class="nears" href="/src/assets/switzerland/stein.webp" y="-14" width="360" height="400" preserveAspectRatio="xMidYMid slice" /></svg>
+            <text class="huge " x="13.3" y="488.7" font-size="149.8">Stein</text>
+            <text class="name " x="18" y="34">Stone</text><text class="" x="342" y="34" text-anchor="end">Bankverein, Basel</text>
+          </svg>
+          <svg class="print  col-4 tablet-6" viewBox="0 0 360 509" role="img" aria-label="Poster: the word Gleis over tram tracks, printed as a negative" data-art>
+            <linearGradient id="dusk" x2="0" y2="1"><stop offset="0.12" stop-color="#111" /><stop offset="1" stop-color="#111" stop-opacity="0" /></linearGradient>
+            <rect class="ink-fill" width="360" height="509" /><svg y="54" width="360" height="455"><image class="nears" href="/src/assets/switzerland/gleis.webp" y="0" width="360" height="455" preserveAspectRatio="xMidYMid slice" /><rect width="360" height="190" fill="url(#dusk)" /></svg>
+            <text class="huge paper" x="10.9" y="190" font-size="151.9">Gleis</text>
+            <text class="name paper" x="18" y="34">Track</text><text class="paper" x="342" y="34" text-anchor="end">Bahnhofstrasse, Zürich</text>
+          </svg>
+          <svg class="print  col-4 tablet-6" viewBox="0 0 360 509" role="img" aria-label="Poster: the word Fassade under a building with one red room" data-art>
+            <rect class="paper" width="360" height="509" /><svg y="54" width="360" height="350"><g class="nears"><image href="/src/assets/switzerland/fassade.webp" y="0" width="360" height="492" /><path class="red lit" d="M100 220.4L235.6 219.6L242 301.2L101.8 301.2Z" /></g></svg>
+            <text class="huge " x="12.4" y="489.6" font-size="89">Fassade</text>
+            <text class="name " x="18" y="34">Front</text><text class="" x="342" y="34" text-anchor="end">Spitalstrasse, Basel</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Cantons -->
+      <section id="cantons" class="plate">
+        <div class="row cantons">
+          <div class="plate__text col-4 tablet-4">
+            <p class="message">Switzerland was set one square at a time, and it took 688 years.</p>
+            <p class="cantons__names">Jura</p>
+            <p class="cantons__year">1979</p>
+          </div>
+          <div class="cantons__map col-8 tablet-8" role="img" aria-label="A map of Switzerland with one square for each of its 26 cantons, added in the order in which they joined"></div>
+        </div>
+      </section>
+
+      <!-- Lights -->
+      <section id="lights" class="plate plate--bleed">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">After dark a façade becomes a page, and somebody is always still up.</p>
+        </div>
+        <canvas class="lights bleed" role="img" aria-label="A building at night, whose lit windows spell Basel and then Zürich"></canvas>
+      </section>
+
+      <!-- Posters -->
+      <section id="posters" class="plate">
+        <!-- Seven posters leave one place free, and the text takes it. -->
+        <div class="row prints">
+          <div class="plate__text col-6 tablet-6">
+            <p class="message"><span>Say one thing. Say it large.</span> <span>Leave the rest of the paper alone.</span></p>
+          </div>
+          <!-- a large number twelve -->
+          <svg class="print print--twelve col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: a large number twelve, turning white where a black bar crosses it" data-art>
+            <rect class="sheet-fill" width="560" height="792" />
+            <text class="huge" x="-34" y="766" font-size="690">12</text>
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="160" y="44"><tspan x="160" dy="0">Twelve columns</tspan><tspan x="160" dy="22">for designers</tspan><tspan x="160" dy="22">and developers</tspan></text>
+            <text x="424" y="44"><tspan x="424" dy="0">Seoul</tspan><tspan x="424" dy="22">2013</tspan></text>
+            <!-- everything is set again in white, and shows only through the bar -->
+            <g class="slides"><svg x="292" width="108" height="792" viewBox="292 0 108 792">
+              <rect class="ink-fill" x="292" width="108" height="792" />
+              <g class="stays">
+                <text class="paper huge" x="-34" y="766" font-size="690">12</text>
+                <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+                <text class="paper" x="160" y="44"><tspan x="160" dy="0">Twelve columns</tspan><tspan x="160" dy="22">for designers</tspan><tspan x="160" dy="22">and developers</tspan></text>
+                <text class="paper" x="424" y="44"><tspan x="424" dy="0">Seoul</tspan><tspan x="424" dy="22">2013</tspan></text>
+              </g>
+            </svg></g>
+          </svg>
+          <!-- the four numbers of the grid -->
+          <svg class="print print--numbers col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the four numbers of the grid" data-art>
+            <rect class="sheet-fill" width="560" height="792" />
+            <text class="huge lights" style="--i: 0" x="238 385.8" y="200" font-size="240">40</text>
+            <text x="28" y="42"><tspan x="28" dy="0">Column width</tspan></text>
+            <!-- A 1 with a foot as wide as the 4, so that all four numbers begin and end on the same lines. -->
+            <path class="ink-fill lights" style="--i: 1" d="M250.5 386 386 386 386 360.4 333.8 360.4 333.8 211.4 299.2 211.4 260.8 238.8 260.8 268.6 301.6 239.3 302.7 239.3 302.7 360.4 250.5 360.4Z" /><text class="huge lights" style="--i: 1" x="396.9" y="386" font-size="240">2</text>
+            <text x="28" y="228"><tspan x="28" dy="0">Columns</tspan></text>
+            <text class="huge lights" style="--i: 2" x="238 385.8" y="572" font-size="240">40</text>
+            <text x="28" y="414"><tspan x="28" dy="0">Gutter width</tspan></text>
+            <text class="huge lights" style="--i: 3" x="238.4 385.8" y="758" font-size="240">60</text>
+            <text x="28" y="600"><tspan x="28" dy="0">Widescreen</tspan><tspan x="28" dy="22">column width</tspan></text>
+          </svg>
+          <!-- twelve bars from thin to thick -->
+          <svg class="print print--bars col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: twelve bars from thin to thick" data-art>
+            <rect class="ink-fill" width="560" height="792" />
+            <rect class="paper swells" style="--i: 0" x="28" y="28" width="3.0" height="342" /><rect class="paper swells" style="--i: 11" x="28" y="422" width="39.9" height="342" />
+            <rect class="paper swells" style="--i: 1" x="70" y="28" width="6.3" height="342" /><rect class="paper swells" style="--i: 10" x="70" y="422" width="36.5" height="342" />
+            <rect class="paper swells" style="--i: 2" x="112" y="28" width="9.7" height="342" /><rect class="paper swells" style="--i: 9" x="112" y="422" width="33.2" height="342" />
+            <rect class="paper swells" style="--i: 3" x="154" y="28" width="13.1" height="342" /><rect class="red swells" style="--i: 8" x="154" y="422" width="29.8" height="342" />
+            <rect class="paper swells" style="--i: 4" x="196" y="28" width="16.4" height="342" /><rect class="paper swells" style="--i: 7" x="196" y="422" width="26.4" height="342" />
+            <rect class="paper swells" style="--i: 5" x="238" y="28" width="19.8" height="342" /><rect class="paper swells" style="--i: 6" x="238" y="422" width="23.1" height="342" />
+            <rect class="paper swells" style="--i: 6" x="280" y="28" width="23.1" height="342" /><rect class="paper swells" style="--i: 5" x="280" y="422" width="19.8" height="342" />
+            <rect class="paper swells" style="--i: 7" x="322" y="28" width="26.4" height="342" /><rect class="paper swells" style="--i: 4" x="322" y="422" width="16.4" height="342" />
+            <rect class="red swells" style="--i: 8" x="364" y="28" width="29.8" height="342" /><rect class="paper swells" style="--i: 3" x="364" y="422" width="13.1" height="342" />
+            <rect class="paper swells" style="--i: 9" x="406" y="28" width="33.2" height="342" /><rect class="paper swells" style="--i: 2" x="406" y="422" width="9.7" height="342" />
+            <rect class="paper swells" style="--i: 10" x="448" y="28" width="36.5" height="342" /><rect class="paper swells" style="--i: 1" x="448" y="422" width="6.3" height="342" />
+            <rect class="paper swells" style="--i: 11" x="490" y="28" width="39.9" height="342" /><rect class="paper swells" style="--i: 0" x="490" y="422" width="3.0" height="342" />
+            <text class="paper name" x="28" y="402"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text class="paper" x="280" y="402"><tspan x="280" dy="0">From thin to thick, and back</tspan></text>
+          </svg>
+          <!-- nine quarter circles -->
+          <svg class="print print--quarters col-4 tablet-4" viewBox="0 0 360 509" role="img" aria-label="Poster: nine quarter circles" data-art>
+            <rect class="red" width="360" height="509" />
+            <g transform="translate(0 149) rotate(0 60 60)"><path class="paper turns" style="--i: 0" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(120 149) rotate(90 60 60)"><path class="ink-fill turns" style="--i: 5" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(240 149) rotate(180 60 60)"><path class="paper turns" style="--i: 1" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(0 269) rotate(180 60 60)"><path class="ink-fill turns" style="--i: 6" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(120 269) rotate(270 60 60)"><path class="paper turns" style="--i: 2" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(240 269) rotate(90 60 60)"><path class="paper turns" style="--i: 7" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(0 389) rotate(90 60 60)"><path class="paper turns" style="--i: 3" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(120 389) rotate(0 60 60)"><path class="pale turns" style="--i: 8" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <g transform="translate(240 389) rotate(270 60 60)"><path class="ink-fill turns" style="--i: 4" d="M0 120A120 120 0 0 1 120 0V120Z" /></g>
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="212" y="44"><tspan x="212" dy="0">Three by three</tspan></text>
+          </svg>
+          <!-- a photograph of the 2013 site beside its year -->
+          <svg class="print print--photo col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: a photograph of the 2013 site beside its year" data-art>
+            <image class="nears" href="/src/assets/laptop.webp" width="760" height="509" preserveAspectRatio="xMidYMid slice" />
+            <rect class="red over" width="760" height="509" />
+            <!-- The 1 has a foot as wide as the 2, so that both lines begin and end together. -->
+            <text class="huge paper" x="11.2 167.1" y="272" font-size="272">20</text>
+            <path class="paper" d="M28 486 164.4 486 164.4 457 113.8 457 113.8 288.1 74.6 288.1 31.1 319.1 31.1 352.9 77.2 319.7 78.6 319.7 78.6 457 28 457Z" /><text class="huge paper" x="173.5" y="486" font-size="272">3</text>
+            <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text class="paper" x="180.8" y="44"><tspan x="180.8" dy="0">The first site</tspan></text>
+          </svg>
+          <!-- the word from margin to margin, and eight equal bars above it, one for each letter -->
+          <svg class="print print--stairs col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the word Typegrid on one line, with eight bars rising above it" data-art>
+            <defs><linearGradient id="step" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#10decd" stop-opacity="0.08" /><stop offset="1" stop-color="#10decd" /></linearGradient></defs>
+            <rect class="sheet-fill" width="560" height="792" />
+            <rect class="reaches" style="--n: 1" x="28" y="543.38" width="52.5" height="77.62" fill="url(#step)" />
+            <rect class="reaches" style="--n: 2" x="92.5" y="465.75" width="52.5" height="155.25" fill="url(#step)" />
+            <rect class="reaches" style="--n: 3" x="157" y="388.12" width="52.5" height="232.88" fill="url(#step)" />
+            <rect class="reaches" style="--n: 4" x="221.5" y="310.5" width="52.5" height="310.5" fill="url(#step)" />
+            <rect class="reaches" style="--n: 5" x="286" y="232.88" width="52.5" height="388.12" fill="url(#step)" />
+            <rect class="reaches" style="--n: 6" x="350.5" y="155.25" width="52.5" height="465.75" fill="url(#step)" />
+            <rect class="reaches" style="--n: 7" x="415" y="77.62" width="52.5" height="543.38" fill="url(#step)" />
+            <rect class="reaches" style="--n: 8" x="479.5" y="0" width="52.5" height="621" fill="url(#step)" />
+            <text x="22.83" y="736.77" font-size="126.06" font-weight="600" letter-spacing="-0.03em">Typegrid</text>
+            <text x="28" y="44"><tspan x="28" dy="0">Eight letters,</tspan><tspan x="28" dy="22">one step at a time</tspan></text>
+          </svg>
+          <!-- two letters a, one turned upside down -->
+          <svg class="print print--letter col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: two letters a, one turned upside down" data-art>
+            <rect class="teal" width="560" height="792" />
+            <text class="huge paper" x="-26" y="668" font-size="960">a</text>
+            <g class="wanders over"><text class="huge red" x="-26" y="668" font-size="960" transform="rotate(180 280 396)">a</text></g>
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="424" y="44"><tspan x="424" dy="0">One letter,</tspan><tspan x="424" dy="22">twice</tspan></text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Pages -->
+      <section id="pages" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">The same bones, and twelve ways to stand.</p>
+        </div>
+        <div class="row">
+          <div class="art"><canvas class="pages" role="img" aria-label="Twelve page layouts on one grid, seen from a corner. The pictures, headlines and texts stand on each page like buildings"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Quarter circles -->
+      <section id="quarter-circles" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">With a ruler and a compass you can say almost anything.</p>
+        </div>
+        <div class="row" aria-hidden="true"><div class="tiles" data-art></div></div>
+      </section>
+
+      <!-- Needles -->
+      <section id="needles" class="plate plate--bleed">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">A good layout already knows where your eye will go.</p>
+        </div>
+        <canvas class="needles bleed" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- Blocks -->
+      <section id="blocks" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8"><span>A page is a small city.</span> <span>The gutters are its streets.</span></p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="blocks"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Burst -->
+      <section id="burst" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Give a page one fixed point and everything else is free to move.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><div class="burst" data-art><div data-repeat="12"></div><div data-repeat="12"></div></div></div>
+        </div>
+      </section>
+
+      <!-- Loose -->
+      <section id="loose" class="plate plate--bleed">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Learn the rules by heart, then let go of them slowly.</p>
+        </div>
+        <canvas class="loose bleed" aria-hidden="true"></canvas>
+      </section>
+
+      <!-- Strings -->
+      <section id="strings" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Draw enough straight lines and a curve appears by itself.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="strings"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Half step -->
+      <section id="half-step" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Half a step to the side is enough to make a shape.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="half-step"></canvas></div>
+        </div>
+      </section>
+
+      <!-- More posters -->
+      <section id="more-posters" class="plate">
+        <!-- Here too the text takes the place of a poster. -->
+        <div class="row prints">
+          <div class="plate__text col-4 tablet-4">
+            <p class="message">Take the words away and see whether it still speaks.</p>
+          </div>
+          <!-- eleven waves, from thin to thick -->
+          <svg class="print print--waves col-8 tablet-8" viewBox="0 0 760 562" role="img" aria-label="Poster: eleven waves, from thin to thick" data-art>
+            <rect class="ink-fill" width="760" height="562" />
+            <path class="paper-line flows" style="--i: 0" stroke-width="2.0" d="M-253.3 112q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 1" stroke-width="4.4" d="M-253.3 149q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 2" stroke-width="6.8" d="M-253.3 186q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 3" stroke-width="9.2" d="M-253.3 223q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 4" stroke-width="11.6" d="M-253.3 260q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 5" stroke-width="14.0" d="M-253.3 297q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 6" stroke-width="16.4" d="M-253.3 334q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 7" stroke-width="18.8" d="M-253.3 371q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 8" stroke-width="21.2" d="M-253.3 408q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 9" stroke-width="23.6" d="M-253.3 445q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <path class="paper-line flows" style="--i: 10" stroke-width="26.0" d="M-253.3 482q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
+            <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text class="paper" x="502" y="44"><tspan x="502" dy="0">From a whisper up</tspan></text>
+          </svg>
+          <!-- twelve columns, cut to the shape of a circle -->
+          <svg class="print print--disc col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: twelve columns, cut to the shape of a circle" data-art>
+            <rect class="ink-fill" width="560" height="792" />
+            <rect class="paper rises" style="--i: 0" x="28.0" y="432.0" width="26.1" height="160.0" />
+            <rect class="paper rises" style="--i: 1" x="71.4" y="353.0" width="26.1" height="318.0" />
+            <rect class="paper rises" style="--i: 2" x="114.9" y="311.1" width="26.1" height="401.9" />
+            <rect class="paper rises" style="--i: 3" x="158.3" y="284.6" width="26.1" height="454.8" />
+            <rect class="paper rises" style="--i: 4" x="201.8" y="268.6" width="26.1" height="486.9" />
+            <rect class="paper rises" style="--i: 5" x="245.2" y="260.9" width="26.1" height="502.1" />
+            <rect class="paper rises" style="--i: 6" x="288.7" y="260.9" width="26.1" height="502.1" />
+            <rect class="paper rises" style="--i: 7" x="332.1" y="268.6" width="26.1" height="486.9" />
+            <rect class="paper rises" style="--i: 8" x="375.6" y="284.6" width="26.1" height="454.8" />
+            <rect class="paper rises" style="--i: 9" x="419.0" y="311.1" width="26.1" height="401.9" />
+            <rect class="paper rises" style="--i: 10" x="462.5" y="353.0" width="26.1" height="318.0" />
+            <rect class="paper rises" style="--i: 11" x="505.9" y="432.0" width="26.1" height="160.0" />
+            <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text class="paper" x="292" y="44"><tspan x="292" dy="0">Twelve columns,</tspan><tspan x="292" dy="22">one circle</tspan></text>
+          </svg>
+          <!-- twenty-five circles, overlapping into petals -->
+          <svg class="print print--petals col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: twenty-five circles, overlapping into petals" data-art>
+            <rect class="sheet-fill" width="560" height="792" />
+            <circle class="red over pulses" style="--i: 0" cx="28" cy="186" r="89" />
+            <circle class="teal over pulses" style="--i: 1" cx="154" cy="186" r="89" />
+            <circle class="red over pulses" style="--i: 2" cx="280" cy="186" r="89" />
+            <circle class="teal over pulses" style="--i: 3" cx="406" cy="186" r="89" />
+            <circle class="red over pulses" style="--i: 4" cx="532" cy="186" r="89" />
+            <circle class="teal over pulses" style="--i: 1" cx="28" cy="312" r="89" />
+            <circle class="red over pulses" style="--i: 2" cx="154" cy="312" r="89" />
+            <circle class="teal over pulses" style="--i: 3" cx="280" cy="312" r="89" />
+            <circle class="red over pulses" style="--i: 4" cx="406" cy="312" r="89" />
+            <circle class="teal over pulses" style="--i: 5" cx="532" cy="312" r="89" />
+            <circle class="red over pulses" style="--i: 2" cx="28" cy="438" r="89" />
+            <circle class="teal over pulses" style="--i: 3" cx="154" cy="438" r="89" />
+            <circle class="red over pulses" style="--i: 4" cx="280" cy="438" r="89" />
+            <circle class="teal over pulses" style="--i: 5" cx="406" cy="438" r="89" />
+            <circle class="red over pulses" style="--i: 6" cx="532" cy="438" r="89" />
+            <circle class="teal over pulses" style="--i: 3" cx="28" cy="564" r="89" />
+            <circle class="red over pulses" style="--i: 4" cx="154" cy="564" r="89" />
+            <circle class="teal over pulses" style="--i: 5" cx="280" cy="564" r="89" />
+            <circle class="red over pulses" style="--i: 6" cx="406" cy="564" r="89" />
+            <circle class="teal over pulses" style="--i: 7" cx="532" cy="564" r="89" />
+            <circle class="red over pulses" style="--i: 4" cx="28" cy="690" r="89" />
+            <circle class="teal over pulses" style="--i: 5" cx="154" cy="690" r="89" />
+            <circle class="red over pulses" style="--i: 6" cx="280" cy="690" r="89" />
+            <circle class="teal over pulses" style="--i: 7" cx="406" cy="690" r="89" />
+            <circle class="red over pulses" style="--i: 8" cx="532" cy="690" r="89" />
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="292" y="44"><tspan x="292" dy="0">Five by five,</tspan><tspan x="292" dy="22">overprinted</tspan></text>
+          </svg>
+          <!-- three upright bars crossed by three level ones -->
+          <svg class="print print--cross col-4 tablet-4" viewBox="0 0 360 509" role="img" aria-label="Poster: three upright bars crossed by three level ones" data-art>
+            <rect class="sheet-fill" width="360" height="509" />
+            <rect class="red over rises" style="--i: 0" x="28" y="96" width="88" height="300" />
+            <rect class="red over rises" style="--i: 1" x="136" y="150" width="88" height="300" />
+            <rect class="red over rises" style="--i: 2" x="244" y="72" width="88" height="300" />
+            <rect class="teal over sways" style="--i: 0" x="-20" y="132" width="300" height="56" />
+            <rect class="teal over sways" style="--i: 1" x="60" y="224" width="300" height="56" />
+            <rect class="teal over sways" style="--i: 2" x="10" y="316" width="300" height="56" />
+            <text class="name" x="28" y="480"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="212" y="480"><tspan x="212" dy="0">Over, under</tspan></text>
+          </svg>
+          <!-- the year 2013, built from quarter circles and squares of one size -->
+          <svg class="print print--year col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: the year 2013, built from quarter circles and squares" data-art>
+            <rect class="sheet-fill" width="760" height="509" />
+            <path class="ink-fill" d="M28 241A80 80 0 0 1 188 241A80 80 0 0 1 108 321A80 80 0 0 0 28 401V481H188V401H108V241Z" />
+            <path class="ink-fill" d="M209.3 241A80 80 0 0 1 369.3 241V401A80 80 0 0 1 209.3 401Z" />
+            <circle class="sheet-fill looks" cx="289.3" cy="321" r="28" />
+            <path class="red" d="M390.7 241A80 80 0 0 1 470.7 161H550.7V481H470.7V241Z" />
+            <path class="ink-fill" d="M572 241A80 80 0 0 1 732 241A80 80 0 0 1 652 321A80 80 0 0 1 732 401A80 80 0 0 1 572 401H652V241Z" />
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="502" y="44"><tspan x="502" dy="0">Quarter circles</tspan><tspan x="502" dy="22">and squares</tspan></text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Pleats -->
+      <section id="pleats" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">A page needs to breathe, and the gutter is where it does.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="pleats"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Ridges -->
+      <section id="ridges" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Under a calm page, something is always moving.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="ridges"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Overprint -->
+      <section id="overprint" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8"><span>Two inks can make a third,</span> <span>if they are willing to touch.</span></p>
+        </div>
+        <div class="row">
+          <div class="art"><svg class="print overprint" viewBox="0 0 1160 479" role="img" aria-label="The numbers 1, 2, 3, 4 and 6 printed over each other in red and teal" data-art>
+            <text class="red over meets" style="--i: 0" x="-29.3" y="471.9" font-size="640" font-weight="600" letter-spacing="0">1</text>
+            <text class="teal over meets" style="--i: 1" x="54.4" y="471.9" font-size="640" font-weight="600" letter-spacing="0">2</text>
+            <text class="red over meets" style="--i: 2" x="280.4" y="471.9" font-size="640" font-weight="600" letter-spacing="0">3</text>
+            <text class="teal over meets" style="--i: 3" x="521" y="471.9" font-size="640" font-weight="600" letter-spacing="0">4</text>
+            <text class="red over meets" style="--i: 4" x="782.8" y="471.9" font-size="640" font-weight="600" letter-spacing="0">6</text>
+          </svg></div>
+        </div>
+      </section>
+
+      <!-- Calendar -->
+      <section id="calendar" class="plate">
+        <div class="row plate__text">
+          <div class="col-6 tablet-8">
+            <p class="message">We all live on a grid of seven columns.</p>
+            <p>Typegrid was featured on Friday the 13th, September 2013.</p>
+          </div>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><div class="calendar" data-art>
+            <b>9</b>
+            <p><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span><span>S</span></p>
+            <div data-repeat="30"></div>
+          </div></div>
+        </div>
+      </section>
+
+      <!-- Word posters -->
+      <section id="word-posters" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">A word is a picture that happens to have a sound.</p>
+        </div>
+        <div class="row prints">
+          <!-- the numbers one to twelve as words, walking out six columns and back -->
+          <svg class="print print--count col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the numbers one to twelve as words, walking out six columns and back" data-art>
+            <rect class="teal" width="560" height="792" />
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text class="huge deep counts" style="--i: 0" x="27" y="136" font-size="48">One</text>
+            <text class="huge deep counts" style="--i: 1" x="97" y="192" font-size="48">Two</text>
+            <text class="huge deep counts" style="--i: 2" x="167" y="248" font-size="48">Three</text>
+            <text class="huge deep counts" style="--i: 3" x="237" y="304" font-size="48">Four</text>
+            <text class="huge deep counts" style="--i: 4" x="307" y="360" font-size="48">Five</text>
+            <text class="huge deep counts" style="--i: 5" x="377" y="416" font-size="48">Six</text>
+            <text class="huge deep counts" style="--i: 6" x="377" y="472" font-size="48">Seven</text>
+            <text class="huge deep counts" style="--i: 7" x="307" y="528" font-size="48">Eight</text>
+            <text class="huge deep counts" style="--i: 8" x="237" y="584" font-size="48">Nine</text>
+            <text class="huge deep counts" style="--i: 9" x="167" y="640" font-size="48">Ten</text>
+            <text class="huge deep counts" style="--i: 10" x="97" y="696" font-size="48">Eleven</text>
+            <text class="huge counts" style="--i: 11" x="27" y="752" font-size="48">Twelve</text>
+          </svg>
+          <!-- the word Type, a very large ampersand, and the word grid -->
+          <svg class="print print--and col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the word Type, a very large ampersand, and the word grid" data-art>
+            <rect class="deep" width="560" height="792" />
+            <path class="teal rises" fill-rule="evenodd" d="M220.2 721.7Q153.9 721.7 105.3 697.6Q56.8 673.4 30.8 632.1Q4.9 590.8 4.9 540.2Q4.9 499.8 20.9 469.3Q37 438.7 66 413.2Q93.7 389.1 128.8 364.0Q124 358.8 120 353.5Q93.7 321 77.2 286.2Q60.7 251.5 60.7 210.2Q60.7 164.5 82 128.3Q103.3 92 142 71.1Q180.7 50.3 232.5 50.3Q283.5 50.3 320.6 70.7Q357.8 91.1 378 125.0Q398.2 158.8 398.2 200.6Q398.2 230.4 387.2 256.8Q376.2 283.2 356.9 305.6Q337.6 328 311.2 347.3L269 378.1L389.9 519.2Q395.6 508.2 400.4 496.3Q417.1 455 417.1 404.9L516 404.9Q516 466.9 502.1 512.6Q488.3 558.3 466.8 589.5Q462.8 594.7 458.9 600.0L555.1 712.5L430.3 712.5L388.5 664.6Q355.6 692.7 312.1 706.8Q265.5 721.7 220.2 721.7ZM189.5 436.1L178.5 444.0Q147.3 467.3 132.6 488.8Q117.8 510.4 117.8 537.6Q117.8 564.9 130.8 585.3Q143.8 605.7 167.1 616.9Q190.4 628.1 221.1 628.1Q258 628.1 292.7 612.3Q310.3 604 326.1 593ZM210.1 308.2L248.4 282.3Q261.1 273.1 273.2 261.6Q285.3 250.2 292.7 235.9Q300.2 221.6 300.2 204.1Q300.2 178.6 282.6 161.2Q265.1 143.9 233.9 143.9Q212.8 143.9 196.7 152.4Q180.7 161 171.9 175.9Q163.1 190.9 163.1 211.1Q163.1 233.5 174.1 255.0Q185.1 276.6 204 300.3Q207.1 304.3 210.1 308.2Z" />
+            <text class="paper" x="28" y="44"><tspan x="28" dy="0">Type</tspan></text>
+            <text class="paper" x="532" y="764" text-anchor="end"><tspan x="532" dy="0">grid</tspan></text>
+          </svg>
+          <!-- the letter a in twelve growing sizes on one baseline -->
+          <svg class="print print--sizes col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: the letter a in twelve growing sizes on one baseline" data-art>
+            <rect class="teal" width="760" height="509" />
+            <text class="deep sizes" style="--i: 0" x="27.5" y="462" font-size="14.0" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 1" x="35.5" y="462" font-size="18.7" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 2" x="46.3" y="462" font-size="24.9" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 3" x="60.6" y="462" font-size="33.3" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 4" x="79.7" y="462" font-size="44.3" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 5" x="105.1" y="462" font-size="59.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 6" x="139.1" y="462" font-size="78.8" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 7" x="184.3" y="462" font-size="105.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 8" x="244.7" y="462" font-size="140.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 9" x="325.2" y="462" font-size="186.8" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 10" x="432.4" y="462" font-size="249.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="deep sizes" style="--i: 11" x="575.5" y="462" font-size="332.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="502" y="44"><tspan x="502" dy="0">Twelve sizes, each</tspan><tspan x="502" dy="22">a third larger</tspan></text>
+          </svg>
+          <!-- a deep teal field with one small teal square -->
+          <svg class="print print--quiet col-4 tablet-4" viewBox="0 0 360 509" role="img" aria-label="Poster: a deep teal field with one small teal square" data-art>
+            <rect class="deep" width="360" height="509" />
+            <rect class="teal walks" x="28" y="431" width="16" height="16" />
+            <text class="paper" x="28" y="481"><tspan x="28" dy="0">Most of this poster is margin.</tspan></text>
+          </svg>
+          <!-- the word Margin repeated around the edge of a deep teal page -->
+          <svg class="print print--frame col-4 tablet-4" viewBox="0 0 360 509" role="img" aria-label="Poster: the word Margin repeated around the edge of a deep teal page" data-art>
+            <rect class="teal" width="360" height="509" />
+            <text transform="translate(28 41) rotate(0)" x="0"><tspan x="0.0">Margin</tspan><tspan x="83.2">Margin</tspan><tspan x="166.4">Margin</tspan><tspan x="249.5">Margin</tspan></text>
+            <text transform="translate(319 68) rotate(90)" x="0"><tspan x="0.0">Margin</tspan><tspan x="79.6">Margin</tspan><tspan x="159.3">Margin</tspan><tspan x="238.9">Margin</tspan><tspan x="318.5">Margin</tspan></text>
+            <text transform="translate(332 468) rotate(180)" x="0"><tspan x="0.0">Margin</tspan><tspan x="83.2">Margin</tspan><tspan x="166.4">Margin</tspan><tspan x="249.5">Margin</tspan></text>
+            <text transform="translate(41 441) rotate(-90)" x="0"><tspan x="0.0">Margin</tspan><tspan x="79.6">Margin</tspan><tspan x="159.3">Margin</tspan><tspan x="238.9">Margin</tspan><tspan x="318.5">Margin</tspan></text>
+            <g class="breathes"><rect class="deep" x="70" y="70" width="220" height="369" /><text class="paper" x="84" y="96"><tspan x="84" dy="0">Page</tspan></text></g>
+          </svg>
+          <!-- a very large capital and small letter A beside a line about them -->
+          <svg class="print print--letters col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: a very large capital and small letter A. Capitals speak first. Small letters do most of the talking" data-art>
+            <rect class="teal" width="760" height="509" />
+            <text class="huge deep sways" x="262" y="470" font-size="455">Aa</text>
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="28" y="426"><tspan x="28" dy="0">Capitals speak first.</tspan><tspan x="28" dy="22">Small letters do</tspan><tspan x="28" dy="22">most of the talking.</tspan></text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Less and more -->
+      <section id="less-and-more" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Less is more, seen from the other side.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="slats"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Rag -->
+      <section id="rag" class="plate">
+        <div class="row">
+          <div class="art">
+            <p class="rag" data-art>
+              <span style="--i: 0">Set flush left and <i></i></span>
+              <span style="--i: 1">left alone, lines end <i></i></span>
+              <span style="--i: 2">where their words end. <i></i></span>
+              <span style="--i: 3">The right edge turns <i></i></span>
+              <span style="--i: 4">into a coastline, and <i></i></span>
+              <span style="--i: 5">a good one looks like <i></i></span>
+              <span style="--i: 6">nobody drew it. <i></i></span>
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- Search -->
+      <section id="search" class="plate">
+        <div class="row plate__text">
+          <p class="message col-8 tablet-8"><span>A grid can hide as much as it shows.</span> <span>There are fourteen words in this one.</span></p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><svg class="search" viewBox="0 0 1160 624" data-art>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="35.3">DLETTERDEWEHMYDKARBBOUFY</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="87.3">MUAHBASELINEAETEBATMYRHT</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="139.3">OONMRFPNLDSECANRHGUENGOC</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="191.3">UYDEEESAENPAMERNLGMEEGIO</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="243.3">NHTUMEAPDFFFULRIMESNNTCL</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="295.3">SADSLUODPEPAEYENBDDILMSU</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="347.3">GMLAEEBEPDGTSPGGPEDLEHFM</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="399.3">EUUSRNYYYESDDBCYRAMYYLIN</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="451.3">OLTPESTMBTEIGNMDEHGAEFTO</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="503.3">LRSTCRLAOTRHEEALSMARGINA</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="555.3">TODSEAIGRGSNEDNIRRADNIHY</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="607.3">LWRLYRTFDEGNMEASURECTYEC</text>
+            <svg x="52.5" y="6" width="281.6" height="40" viewBox="52.5 6 281.6 40"><g class="bar" style="--i: 0; --across: 283.6px"><svg x="52.5" y="6" width="281.6" height="40" viewBox="52.5 6 281.6 40"><rect x="52.5" y="6" width="281.6" height="40" /><g class="word"><text x="72.5 120.9 169.2 217.5 265.8 314.2" y="35.3">LETTER</text></g></svg></g></svg>
+            <svg x="584.2" y="578" width="330" height="40" viewBox="584.2 578 330 40"><g class="bar" style="--i: 1; --across: 332px"><svg x="584.2" y="578" width="330" height="40" viewBox="584.2 578 330 40"><rect x="584.2" y="578" width="330" height="40" /><g class="word"><text x="604.2 652.5 700.8 749.1 797.5 845.8 894.1" y="607.3">MEASURE</text></g></svg></g></svg>
+            <g class="slant" transform="translate(265.9 494) rotate(47.098)"><svg x="-162" y="-19" width="324" height="38" viewBox="-162 -19 324 38"><g class="bar" style="--i: 2; --across: 326px"><svg x="-162" y="-19" width="324" height="38" viewBox="-162 -19 324 38"><rect x="-162" y="-19" width="324" height="38" /><g class="word"><g transform="rotate(-47.098) translate(-265.9 -494)"><text x="169.2 217.5 265.8 314.2 362.5" y="399.3 451.3 503.3 555.3 607.3">SERIF</text></g></g></svg></g></svg></g>
+            <g class="slant" transform="translate(145 208) rotate(47.101)"><svg x="-197.5" y="-19" width="394.9" height="38" viewBox="-197.5 -19 394.9 38"><g class="bar" style="--i: 3; --across: 396.9px"><svg x="-197.5" y="-19" width="394.9" height="38" viewBox="-197.5 -19 394.9 38"><rect x="-197.5" y="-19" width="394.9" height="38" /><g class="word"><g transform="rotate(-47.101) translate(-145 -208)"><text x="24.2 72.5 120.9 169.2 217.5 265.8" y="87.3 139.3 191.3 243.3 295.3 347.3">MODULE</text></g></g></svg></g></svg></g>
+            <g class="slant" transform="translate(531.7 468) rotate(-47.093)"><svg x="-126.5" y="-19" width="253" height="38" viewBox="-126.5 -19 253 38"><g class="bar" style="--i: 4; --across: 255px"><svg x="-126.5" y="-19" width="253" height="38" viewBox="-126.5 -19 253 38"><rect x="-126.5" y="-19" width="253" height="38" /><g class="word"><g transform="rotate(47.093) translate(-531.7 -468)"><text x="459.2 507.5 555.8 604.2" y="555.3 503.3 451.3 399.3">GRID</text></g></g></svg></g></svg></g>
+            <svg x="825.8" y="474" width="281.6" height="40" viewBox="825.8 474 281.6 40"><g class="bar" style="--i: 5; --across: 283.6px"><svg x="825.8" y="474" width="281.6" height="40" viewBox="825.8 474 281.6 40"><rect x="825.8" y="474" width="281.6" height="40" /><g class="word"><text x="845.8 894.1 942.5 990.8 1039.1 1087.5" y="503.3">MARGIN</text></g></svg></g></svg>
+            <svg x="825.8" y="6" width="40" height="300" viewBox="825.8 6 40 300"><g class="bar" style="--i: 6; --down: 302px"><svg x="825.8" y="6" width="40" height="300" viewBox="825.8 6 40 300"><rect x="825.8" y="6" width="40" height="300" /><g class="word"><text x="845.8 845.8 845.8 845.8 845.8 845.8" y="35.3 87.3 139.3 191.3 243.3 295.3">RAGGED</text></g></svg></g></svg>
+            <svg x="52.5" y="474" width="40" height="144" viewBox="52.5 474 40 144"><g class="bar" style="--i: 7; --down: 146px"><svg x="52.5" y="474" width="40" height="144" viewBox="52.5 474 40 144"><rect x="52.5" y="474" width="40" height="144" /><g class="word"><text x="72.5 72.5 72.5" y="503.3 555.3 607.3">ROW</text></g></svg></g></svg>
+            <svg x="197.5" y="58" width="378.3" height="40" viewBox="197.5 58 378.3 40"><g class="bar" style="--i: 8; --across: 380.3px"><svg x="197.5" y="58" width="378.3" height="40" viewBox="197.5 58 378.3 40"><rect x="197.5" y="58" width="378.3" height="40" /><g class="word"><text x="217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8" y="87.3">BASELINE</text></g></svg></g></svg>
+            <g class="slant" transform="translate(483.4 260) rotate(-47.096)"><svg x="-268.5" y="-19" width="536.9" height="38" viewBox="-268.5 -19 536.9 38"><g class="bar" style="--i: 9; --across: 538.9px"><svg x="-268.5" y="-19" width="536.9" height="38" viewBox="-268.5 -19 536.9 38"><rect x="-268.5" y="-19" width="536.9" height="38" /><g class="word"><g transform="rotate(47.096) translate(-483.4 -260)"><text x="314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5" y="451.3 399.3 347.3 295.3 243.3 191.3 139.3 87.3">TYPEFACE</text></g></g></svg></g></svg></g>
+            <svg x="729.1" y="6" width="40" height="352" viewBox="729.1 6 40 352"><g class="bar" style="--i: 10; --down: 354px"><svg x="729.1" y="6" width="40" height="352" viewBox="729.1 6 40 352"><rect x="729.1" y="6" width="40" height="352" /><g class="word"><text x="749.1 749.1 749.1 749.1 749.1 749.1 749.1" y="35.3 87.3 139.3 191.3 243.3 295.3 347.3">KERNING</text></g></svg></g></svg>
+            <g class="slant" transform="translate(894.1 338) rotate(-47.093)"><svg x="-233" y="-19" width="466" height="38" viewBox="-233 -19 466 38"><g class="bar" style="--i: 11; --across: 468px"><svg x="-233" y="-19" width="466" height="38" viewBox="-233 -19 466 38"><rect x="-233" y="-19" width="466" height="38" /><g class="word"><g transform="rotate(47.093) translate(-894.1 -338)"><text x="749.1 797.5 845.8 894.1 942.5 990.8 1039.1" y="503.3 451.3 399.3 347.3 295.3 243.3 191.3">LEADING</text></g></g></svg></g></svg></g>
+            <svg x="1115.8" y="110" width="40" height="300" viewBox="1115.8 110 40 300"><g class="bar" style="--i: 12; --down: 302px"><svg x="1115.8" y="110" width="40" height="300" viewBox="1115.8 110 40 300"><rect x="1115.8" y="110" width="40" height="300" /><g class="word"><text x="1135.8 1135.8 1135.8 1135.8 1135.8 1135.8" y="139.3 191.3 243.3 295.3 347.3 399.3">COLUMN</text></g></svg></g></svg>
+            <g class="slant" transform="translate(145 468) rotate(47.101)"><svg x="-197.5" y="-19" width="394.9" height="38" viewBox="-197.5 -19 394.9 38"><g class="bar" style="--i: 13; --across: 396.9px"><svg x="-197.5" y="-19" width="394.9" height="38" viewBox="-197.5 -19 394.9 38"><rect x="-197.5" y="-19" width="394.9" height="38" /><g class="word"><g transform="rotate(-47.101) translate(-145 -468)"><text x="24.2 72.5 120.9 169.2 217.5 265.8" y="347.3 399.3 451.3 503.3 555.3 607.3">GUTTER</text></g></g></svg></g></svg></g>
+          </svg></div>
+        </div>
+      </section>
+
+      <!-- Paperbacks -->
+      <section id="paperbacks" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Some books can be judged by their covers.</p>
+        </div>
+        <div class="row prints">
+          <!-- Balance -->
+          <svg class="print cover cover--balance col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Balance. A large black disc and a small red one on a beam" data-art>
+            <rect class="sheet-fill" width="260" height="400" />
+            <path class="ink-fill" d="M96.5 266l24 42h-48Z" />
+            <g class="tips">
+              <rect class="ink-fill" x="16" y="258" width="228" height="8" />
+              <circle class="ink-fill" cx="78" cy="196" r="62" />
+              <circle class="red" cx="220" cy="234" r="24" />
+            </g>
+            <text class="name" x="16" y="30">Balance</text>
+            <text x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- Contrast -->
+          <svg class="print cover cover--contrast col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Contrast. A disc that is white on black and black on white" data-art>
+            <rect class="sheet-fill" width="260" height="400" />
+            <circle class="ink-fill sinks" cx="130" cy="208" r="98" />
+            <svg width="130" height="400" viewBox="0 0 130 400"><rect class="ink-fill" width="130" height="400" /><circle class="paper sinks" cx="130" cy="208" r="98" /></svg>
+            <text class="paper name" x="16" y="30">Contrast</text>
+            <text class="paper" x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- Rhythm -->
+          <svg class="print cover cover--rhythm col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Rhythm. Seven bars of one width, one long and two short" data-art>
+            <rect class="paper" width="260" height="400" />
+            <rect class="pale" width="260" height="400" />
+            <rect class="red beats" style="--i: 0" x="16" y="70" width="27.43" height="280" />
+            <rect class="red beats" style="--i: 1" x="49.43" y="210" width="27.43" height="140" />
+            <rect class="red beats" style="--i: 2" x="82.86" y="210" width="27.43" height="140" />
+            <rect class="red beats" style="--i: 3" x="116.29" y="70" width="27.43" height="280" />
+            <rect class="red beats" style="--i: 4" x="149.71" y="210" width="27.43" height="140" />
+            <rect class="red beats" style="--i: 5" x="183.14" y="210" width="27.43" height="140" />
+            <rect class="red beats" style="--i: 6" x="216.57" y="70" width="27.43" height="280" />
+            <text class="name" x="16" y="30">Rhythm</text>
+            <text x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- Hierarchy -->
+          <svg class="print cover cover--hierarchy col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Hierarchy. Three squares, each much smaller than the last" data-art>
+            <rect class="ink-fill" width="260" height="400" />
+            <rect class="red steps" style="--i: 0" x="16" y="58" width="164" height="164" />
+            <rect class="paper steps" style="--i: 1" x="16" y="238" width="68" height="68" />
+            <rect class="paper steps" style="--i: 2" x="16" y="322" width="28" height="28" />
+            <text class="paper name" x="16" y="30">Hierarchy</text>
+            <text class="paper" x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- Alignment -->
+          <svg class="print cover cover--alignment col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Alignment. Six bars on one edge, one of them out of line" data-art>
+            <rect class="sheet-fill" width="260" height="400" />
+            <rect class="ink-fill" x="16" y="66" width="228" height="34" />
+            <rect class="ink-fill" x="16" y="116" width="150" height="34" />
+            <rect class="ink-fill" x="16" y="166" width="196" height="34" />
+            <rect class="red strays" x="16" y="216" width="112" height="34" />
+            <rect class="ink-fill" x="16" y="266" width="174" height="34" />
+            <rect class="ink-fill" x="16" y="316" width="90" height="34" />
+            <text class="name" x="16" y="30">Alignment</text>
+            <text x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- Proportion -->
+          <svg class="print cover cover--proportion col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Proportion. A sheet halved again and again" data-art>
+            <rect class="sheet-fill" width="260" height="400" />
+            <rect class="red halves" style="--i: 0" x="16" y="42" width="228" height="158.22" />
+            <rect class="ink-fill halves" style="--i: 1" x="16" y="206.22" width="111" height="158.22" />
+            <rect class="ink-fill halves" style="--i: 2" x="133" y="206.22" width="111" height="76.11" />
+            <rect class="ink-fill halves" style="--i: 3" x="133" y="288.33" width="52.5" height="76.11" />
+            <rect class="ink-fill halves" style="--i: 4" x="191.5" y="288.33" width="52.5" height="35.06" />
+            <rect class="ink-fill halves" style="--i: 5" x="191.5" y="329.39" width="23.25" height="35.06" />
+            <rect class="ink-fill halves" style="--i: 6" x="220.75" y="329.39" width="23.25" height="14.53" />
+            <rect class="ink-fill halves" style="--i: 7" x="220.75" y="349.91" width="23.25" height="14.53" />
+            <text class="name" x="16" y="30">Proportion</text>
+            <text x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- Repetition -->
+          <svg class="print cover cover--repetition col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: Repetition. Rows of half discs, with one that turns" data-art>
+            <rect class="red" width="260" height="400" />
+            <path class="pale" d="M16 102a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M92 102a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M168 102a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M16 184a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M92 184a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M168 184a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M16 266a38 38 0 0 1 76 0Z" />
+            <path class="ink-fill turns" style="transform-origin: 130px 266px" d="M92 266a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M168 266a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M16 348a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M92 348a38 38 0 0 1 76 0Z" />
+            <path class="pale" d="M168 348a38 38 0 0 1 76 0Z" />
+            <text class="name" x="16" y="30">Repetition</text>
+            <text x="16" y="386">Typegrid</text>
+          </svg>
+          <!-- White space -->
+          <svg class="print cover cover--white col-3 tablet-3 mobile-6" viewBox="0 0 260 400" role="img" aria-label="Book cover: White space. One small black disc at the foot of an empty page" data-art>
+            <rect class="sheet-fill" width="260" height="400" />
+            <circle class="ink-fill floats" cx="230" cy="352" r="14" />
+            <text class="name" x="16" y="30">White space</text>
+            <text x="16" y="386">Typegrid</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Basket -->
+      <section id="basket" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Text and textile share a Latin root, texere: to weave.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="basket"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Stamps -->
+      <section id="stamps" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">A stamp is a poster that has to travel.</p>
+        </div>
+        <div class="row prints">
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 0" viewBox="0 0 160 200" role="img" aria-label="Stamp: Gwanaksan, 632 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="red" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(74 66)" clip-path="url(#summit-1)"><clipPath id="summit-1"><path d="M0 0L82 110v5H-82v-5z" /></clipPath><rect class="pale" x="-82" width="164" height="115" /><path class="wine ridge" d="M0 0L9.84 26.4L-6.56 46.2L14.76 72.6L4.92 115L164 115L164 0z" /></g><text class="paper height" x="8" y="24">632</text></g></svg>
+            <path id="perforation" class="paper" fill-rule="evenodd" d="M1.8 0A3.2 3.2 0 0 0 8.2 0L11.8 0A3.2 3.2 0 0 0 18.2 0L21.8 0A3.2 3.2 0 0 0 28.2 0L31.8 0A3.2 3.2 0 0 0 38.2 0L41.8 0A3.2 3.2 0 0 0 48.2 0L51.8 0A3.2 3.2 0 0 0 58.2 0L61.8 0A3.2 3.2 0 0 0 68.2 0L71.8 0A3.2 3.2 0 0 0 78.2 0L81.8 0A3.2 3.2 0 0 0 88.2 0L91.8 0A3.2 3.2 0 0 0 98.2 0L101.8 0A3.2 3.2 0 0 0 108.2 0L111.8 0A3.2 3.2 0 0 0 118.2 0L121.8 0A3.2 3.2 0 0 0 128.2 0L131.8 0A3.2 3.2 0 0 0 138.2 0L141.8 0A3.2 3.2 0 0 0 148.2 0L151.8 0A3.2 3.2 0 0 0 158.2 0L160 1.8A3.2 3.2 0 0 0 160 8.2L160 11.8A3.2 3.2 0 0 0 160 18.2L160 21.8A3.2 3.2 0 0 0 160 28.2L160 31.8A3.2 3.2 0 0 0 160 38.2L160 41.8A3.2 3.2 0 0 0 160 48.2L160 51.8A3.2 3.2 0 0 0 160 58.2L160 61.8A3.2 3.2 0 0 0 160 68.2L160 71.8A3.2 3.2 0 0 0 160 78.2L160 81.8A3.2 3.2 0 0 0 160 88.2L160 91.8A3.2 3.2 0 0 0 160 98.2L160 101.8A3.2 3.2 0 0 0 160 108.2L160 111.8A3.2 3.2 0 0 0 160 118.2L160 121.8A3.2 3.2 0 0 0 160 128.2L160 131.8A3.2 3.2 0 0 0 160 138.2L160 141.8A3.2 3.2 0 0 0 160 148.2L160 151.8A3.2 3.2 0 0 0 160 158.2L160 161.8A3.2 3.2 0 0 0 160 168.2L160 171.8A3.2 3.2 0 0 0 160 178.2L160 181.8A3.2 3.2 0 0 0 160 188.2L160 191.8A3.2 3.2 0 0 0 160 198.2L158.2 200A3.2 3.2 0 0 0 151.8 200L148.2 200A3.2 3.2 0 0 0 141.8 200L138.2 200A3.2 3.2 0 0 0 131.8 200L128.2 200A3.2 3.2 0 0 0 121.8 200L118.2 200A3.2 3.2 0 0 0 111.8 200L108.2 200A3.2 3.2 0 0 0 101.8 200L98.2 200A3.2 3.2 0 0 0 91.8 200L88.2 200A3.2 3.2 0 0 0 81.8 200L78.2 200A3.2 3.2 0 0 0 71.8 200L68.2 200A3.2 3.2 0 0 0 61.8 200L58.2 200A3.2 3.2 0 0 0 51.8 200L48.2 200A3.2 3.2 0 0 0 41.8 200L38.2 200A3.2 3.2 0 0 0 31.8 200L28.2 200A3.2 3.2 0 0 0 21.8 200L18.2 200A3.2 3.2 0 0 0 11.8 200L8.2 200A3.2 3.2 0 0 0 1.8 200L0 198.2A3.2 3.2 0 0 0 0 191.8L0 188.2A3.2 3.2 0 0 0 0 181.8L0 178.2A3.2 3.2 0 0 0 0 171.8L0 168.2A3.2 3.2 0 0 0 0 161.8L0 158.2A3.2 3.2 0 0 0 0 151.8L0 148.2A3.2 3.2 0 0 0 0 141.8L0 138.2A3.2 3.2 0 0 0 0 131.8L0 128.2A3.2 3.2 0 0 0 0 121.8L0 118.2A3.2 3.2 0 0 0 0 111.8L0 108.2A3.2 3.2 0 0 0 0 101.8L0 98.2A3.2 3.2 0 0 0 0 91.8L0 88.2A3.2 3.2 0 0 0 0 81.8L0 78.2A3.2 3.2 0 0 0 0 71.8L0 68.2A3.2 3.2 0 0 0 0 61.8L0 58.2A3.2 3.2 0 0 0 0 51.8L0 48.2A3.2 3.2 0 0 0 0 41.8L0 38.2A3.2 3.2 0 0 0 0 31.8L0 28.2A3.2 3.2 0 0 0 0 21.8L0 18.2A3.2 3.2 0 0 0 0 11.8L0 8.2A3.2 3.2 0 0 0 0 1.8zM12 12V188H148V12z" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 1" viewBox="0 0 160 200" role="img" aria-label="Stamp: Bukhansan, 836 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="ice" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(112 92)" clip-path="url(#summit-2)"><clipPath id="summit-2"><path d="M0 0L48 84v5H-48v-5z" /></clipPath><rect class="mint" x="-48" width="96" height="89" /><path class="deep ridge" d="M0 0L5.76 20.16L-3.84 35.28L8.64 55.44L2.88 89L96 89L96 0z" /></g><g transform="translate(52 56)" clip-path="url(#summit-3)"><clipPath id="summit-3"><path d="M0 0L60 120v5H-60v-5z" /></clipPath><rect class="paper" x="-60" width="120" height="125" /><path class="deep ridge" d="M0 0L7.2 28.8L-4.8 50.4L10.8 79.2L3.6 125L120 125L120 0z" /></g><path class="deep" d="M-5 181V150H0L34 158L68 146L102 160L136 152H141V181z" /><text class="deep height" x="8" y="24">836</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 2" viewBox="0 0 160 200" role="img" aria-label="Stamp: Seoraksan, 1708 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="deep" width="146" height="186" /><g transform="translate(5 5)"><circle class="sea sun" cx="98" cy="54" r="20" /><g transform="translate(58 82)" clip-path="url(#summit-4)"><clipPath id="summit-4"><path d="M0 0L82 94v5H-82v-5z" /></clipPath><rect class="ice" x="-82" width="164" height="99" /><path class="teal ridge" d="M0 0L9.84 22.56L-6.56 39.48L14.76 62.04L4.92 99L164 99L164 0z" /></g><text class="paper height" x="8" y="24">1708</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 3" viewBox="0 0 160 200" role="img" aria-label="Stamp: Rigi, 1798 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="pale" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(68 44)" clip-path="url(#summit-5)"><clipPath id="summit-5"><path d="M0 0L44 132v5H-44v-5z" /></clipPath><rect class="paper" x="-44" width="88" height="137" /><path class="red ridge" d="M0 0L5.28 31.68L-3.52 55.44L7.92 87.12L2.64 137L88 137L88 0z" /></g><g transform="translate(18 104)" clip-path="url(#summit-6)"><clipPath id="summit-6"><path d="M0 0L42 72v5H-42v-5z" /></clipPath><rect class="rose" x="-42" width="84" height="77" /><path class="red ridge" d="M0 0L5.04 17.28L-3.36 30.24L7.56 47.52L2.52 77L84 77L84 0z" /></g><g transform="translate(118 96)" clip-path="url(#summit-7)"><clipPath id="summit-7"><path d="M0 0L42 80v5H-42v-5z" /></clipPath><rect class="rose" x="-42" width="84" height="85" /><path class="red ridge" d="M0 0L5.04 19.2L-3.36 33.6L7.56 52.8L2.52 85L84 85L84 0z" /></g><rect class="wine" x="-5" y="152" width="146" height="29" /><rect class="rose ripple" x="16" y="159" width="34" height="2.5" /><rect class="rose ripple" x="84" y="164" width="30" height="2.5" /><text class="wine height" x="8" y="24">1798</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 4" viewBox="0 0 160 200" role="img" aria-label="Stamp: Jirisan, 1915 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="teal" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(38 80)" clip-path="url(#summit-8)"><clipPath id="summit-8"><path d="M0 0L44 96v5H-44v-5z" /></clipPath><rect class="paper" x="-44" width="88" height="101" /><path class="deep ridge" d="M0 0L5.28 23.04L-3.52 40.32L7.92 63.36L2.64 101L88 101L88 0z" /></g><g transform="translate(104 52)" clip-path="url(#summit-9)"><clipPath id="summit-9"><path d="M0 0L60 124v5H-60v-5z" /></clipPath><rect class="paper" x="-60" width="120" height="129" /><path class="deep ridge" d="M0 0L7.2 29.76L-4.8 52.08L10.8 81.84L3.6 129L120 129L120 0z" /></g><path class="deep" d="M-5 181V158H0L34 146L68 156L102 142L136 154H141V181z" /><text class="ink-fill height" x="8" y="24">1915</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 5" viewBox="0 0 160 200" role="img" aria-label="Stamp: Hallasan, 1947 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="ink-fill" width="146" height="186" /><g transform="translate(5 5)"><circle class="slate sun" cx="58" cy="84" r="46" /><g transform="translate(82 62)" clip-path="url(#summit-10)"><clipPath id="summit-10"><path d="M0 0L78 114v5H-78v-5z" /></clipPath><rect class="red" x="-78" width="156" height="119" /><path class="wine ridge" d="M0 0L9.36 27.36L-6.24 47.88L14.04 75.24L4.68 119L156 119L156 0z" /></g><text class="paper height" x="8" y="24">1947</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 6" viewBox="0 0 160 200" role="img" aria-label="Stamp: Säntis, 2502 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="mist" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(68 52)" clip-path="url(#summit-11)"><clipPath id="summit-11"><path d="M0 0L82 124v5H-82v-5z" /></clipPath><rect class="teal" x="-82" y="29" width="164" height="100" /><path class="deep ridge" d="M9.59 29L9.84 29.76L-6.56 52.08L14.76 81.84L4.92 129L164 129L164 29z" /><path class="paper" d="M-40 -2V42L-21.9 33.1L-9 29L0 40L10 28L21.9 33.1L40 42V-2z" /></g><text class="deep height" x="8" y="24">2502</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 7" viewBox="0 0 160 200" role="img" aria-label="Stamp: Titlis, 3238 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="red" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(30 74)" clip-path="url(#summit-12)"><clipPath id="summit-12"><path d="M0 0L62 102v5H-62v-5z" /></clipPath><rect class="pale" x="-62" width="124" height="107" /><path class="wine ridge" d="M0 0L7.44 24.48L-4.96 42.84L11.16 67.32L3.72 107L124 107L124 0z" /></g><g transform="translate(108 58)" clip-path="url(#summit-13)"><clipPath id="summit-13"><path d="M0 0L62 118v5H-62v-5z" /></clipPath><rect class="pale" x="-62" width="124" height="123" /><path class="wine ridge" d="M0 0L7.44 28.32L-4.96 49.56L11.16 77.88L3.72 123L124 123L124 0z" /></g><g transform="translate(66 102)" clip-path="url(#summit-14)"><clipPath id="summit-14"><path d="M0 0L48 74v5H-48v-5z" /></clipPath><rect class="pale" x="-48" width="96" height="79" /><path class="wine ridge" d="M0 0L5.76 17.76L-3.84 31.08L8.64 48.84L2.88 79L96 79L96 0z" /></g><text class="paper height" x="8" y="24">3238</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 8" viewBox="0 0 160 200" role="img" aria-label="Stamp: Eiger, 3967 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="deep" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(70 52)" clip-path="url(#summit-15)"><clipPath id="summit-15"><path d="M0 0L92 124v5H-92v-5z" /></clipPath><rect class="ice" x="-92" width="184" height="129" /><path class="teal ridge" d="M0 0L11.04 29.76L-7.36 52.08L16.56 81.84L5.52 129L184 129L184 0z" /></g><path class="dusk" d="M-5 181V146H0L34 156L68 148L102 160L136 150H141V181z" /><text class="paper height" x="8" y="24">3967</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 9" viewBox="0 0 160 200" role="img" aria-label="Stamp: Jungfrau, 4158 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="ice" width="146" height="186" /><g transform="translate(5 5)"><circle class="sea sun" cx="68" cy="72" r="34" /><g transform="translate(32 108)" clip-path="url(#summit-16)"><clipPath id="summit-16"><path d="M0 0L44 68v5H-44v-5z" /></clipPath><rect class="paper" x="-44" width="88" height="73" /><path class="deep ridge" d="M0 0L5.28 16.32L-3.52 28.56L7.92 44.88L2.64 73L88 73L88 0z" /></g><g transform="translate(110 92)" clip-path="url(#summit-17)"><clipPath id="summit-17"><path d="M0 0L58 84v5H-58v-5z" /></clipPath><rect class="paper" x="-58" width="116" height="89" /><path class="deep ridge" d="M0 0L6.96 20.16L-4.64 35.28L10.44 55.44L3.48 89L116 89L116 0z" /></g><path class="deep" d="M-5 181V152H0L34 160L68 148L102 158L136 150H141V181z" /><text class="deep height" x="8" y="24">4158</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 10" viewBox="0 0 160 200" role="img" aria-label="Stamp: Matterhorn, 4478 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="ink-fill" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(66 42)" clip-path="url(#summit-18)"><clipPath id="summit-18"><path d="M0 0L9 20L18 52L32 78L82 116V141H-66V114L-30 80L-18 50L-10 20z" /></clipPath><rect class="paper" x="-74" width="148" height="139" /><path class="stone ridge" d="M0 0L8.88 32.16L-5.92 56.28L13.32 88.44L4.44 139L148 139L148 0z" /></g><path class="coal" d="M-5 181V150H0L34 158L68 150L102 157L136 148H141V181z" /><text class="paper height" x="8" y="24">4478</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+          <svg class="print stamp col-2 tablet-3 mobile-4" style="--i: 11" viewBox="0 0 160 200" role="img" aria-label="Stamp: Dufourspitze, 4634 meters" data-art>
+            <svg x="7" y="7" width="146" height="186" viewBox="0 0 146 186"><rect class="pale" width="146" height="186" /><g transform="translate(5 5)"><g transform="translate(16 134)" clip-path="url(#summit-19)"><clipPath id="summit-19"><path d="M0 0L27 42v5H-27v-5z" /></clipPath><rect class="paper" x="-27" width="54" height="47" /><path class="red ridge" d="M0 0L3.24 10.08L-2.16 17.64L4.86 27.72L1.62 47L54 47L54 0z" /></g><g transform="translate(43 90)" clip-path="url(#summit-20)"><clipPath id="summit-20"><path d="M0 0L27 86v5H-27v-5z" /></clipPath><rect class="paper" x="-27" width="54" height="91" /><path class="red ridge" d="M0 0L3.24 20.64L-2.16 36.12L4.86 56.76L1.62 91L54 91L54 0z" /></g><g transform="translate(70 54)" clip-path="url(#summit-21)"><clipPath id="summit-21"><path d="M0 0L27 122v5H-27v-5z" /></clipPath><rect class="paper" x="-27" width="54" height="127" /><path class="red ridge" d="M0 0L3.24 29.28L-2.16 51.24L4.86 80.52L1.62 127L54 127L54 0z" /></g><g transform="translate(97 79)" clip-path="url(#summit-22)"><clipPath id="summit-22"><path d="M0 0L27 97v5H-27v-5z" /></clipPath><rect class="paper" x="-27" width="54" height="102" /><path class="red ridge" d="M0 0L3.24 23.28L-2.16 40.74L4.86 64.02L1.62 102L54 102L54 0z" /></g><g transform="translate(124 122)" clip-path="url(#summit-23)"><clipPath id="summit-23"><path d="M0 0L27 54v5H-27v-5z" /></clipPath><rect class="paper" x="-27" width="54" height="59" /><path class="red ridge" d="M0 0L3.24 12.96L-2.16 22.68L4.86 35.64L1.62 59L54 59L54 0z" /></g><path class="red" d="M-5 181V152H0L34 158L68 150L102 157L136 151H141V181z" /><text class="wine height" x="8" y="24">4634</text></g></svg>
+            <use class="paper" href="#perforation" />
+          </svg>
+        </div>
+      </section>
+
+      <!-- Figure -->
+      <section id="figure" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Figure and ground are only taking turns.</p>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="figure-ground"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Sleeves -->
+      <section id="sleeves" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Twelve inches square was once the best gallery in town.</p>
+        </div>
+        <div class="row prints">
+          <!-- Loud -->
+          <svg class="print sleeve sleeve--loud col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Loud" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <clipPath id="loud"><rect x="16" y="16" width="228" height="196" /></clipPath>
+            <g clip-path="url(#loud)"><g class="spreads">
+              <circle cx="130" cy="114" r="9.12" stroke-width="1.69" />
+              <circle cx="130" cy="114" r="13.22" stroke-width="2.45" />
+              <circle cx="130" cy="114" r="19.18" stroke-width="3.55" />
+              <circle cx="130" cy="114" r="27.81" stroke-width="5.15" />
+              <circle cx="130" cy="114" r="40.32" stroke-width="7.47" />
+              <circle cx="130" cy="114" r="58.46" stroke-width="10.83" />
+              <circle cx="130" cy="114" r="84.77" stroke-width="15.7" />
+              <circle cx="130" cy="114" r="122.91" stroke-width="22.77" />
+              <circle cx="130" cy="114" r="178.23" stroke-width="33.02" />
+            </g></g>
+            <!-- the rings come out from under this one -->
+            <circle class="sheet-fill" cx="130" cy="114" r="11" />
+            <circle class="red beats" cx="130" cy="114" r="6" />
+            <text x="16" y="244">Loud</text>
+          </svg>
+          <!-- Quiet -->
+          <svg class="print sleeve sleeve--quiet col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Quiet" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <circle class="ink-fill wanders" cx="21" cy="21" r="5" />
+            <text x="16" y="244">Quiet</text>
+          </svg>
+          <!-- Slow -->
+          <svg class="print sleeve sleeve--slow col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Slow" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <circle class="ink-fill crosses" cx="130" cy="112" r="78" />
+            <text x="16" y="244">Slow</text>
+          </svg>
+          <!-- Fast -->
+          <svg class="print sleeve sleeve--fast col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Fast" data-art>
+            <rect class="ink-fill" width="260" height="260" />
+            <text class="huge runs paper" x="10" y="54" font-size="58" style="--i: 0">Fast</text>
+            <text class="huge runs paper" x="30" y="99" font-size="58" style="--i: 1">Fast</text>
+            <text class="huge runs red" x="50" y="144" font-size="58" style="--i: 2">Fast</text>
+            <text class="huge runs paper" x="70" y="189" font-size="58" style="--i: 3">Fast</text>
+            <text class="huge runs paper" x="90" y="234" font-size="58" style="--i: 4">Fast</text>
+          </svg>
+          <!-- 33 -->
+          <svg class="print sleeve sleeve--33 col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: 33" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <text class="huge red over sways" x="12" y="202" font-size="196">33</text>
+            <text class="huge teal over sways" x="12" y="202" font-size="196" style="--i: 1">33</text>
+          </svg>
+          <!-- 45 -->
+          <svg class="print sleeve sleeve--45 col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: 45" data-art>
+            <rect class="gray-fill" width="260" height="260" />
+            <g transform="rotate(-45 130 130)"><g class="rolls"><text class="huge" x="14" y="198" font-size="190">45</text></g></g>
+          </svg>
+          <!-- Side A -->
+          <svg class="print sleeve sleeve--a col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Side A" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <rect class="ink-fill" width="130" height="260" />
+            <clipPath id="side-a"><rect width="130" height="260" /></clipPath>
+            <text class="huge" x="130" y="226" font-size="262" text-anchor="middle">A</text>
+            <g clip-path="url(#side-a)"><text class="huge paper" x="130" y="226" font-size="262" text-anchor="middle">A</text></g>
+          </svg>
+          <!-- Side B -->
+          <svg class="print sleeve sleeve--b col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Side B" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <rect class="gray-fill" y="130" width="260" height="130" />
+            <clipPath id="side-b-above"><rect width="260" height="130" /></clipPath>
+            <clipPath id="side-b"><rect y="130" width="260" height="130" /></clipPath>
+            <g clip-path="url(#side-b-above)"><text class="huge" x="130" y="226" font-size="262" text-anchor="middle">B</text></g>
+            <g clip-path="url(#side-b)"><text class="huge paper" x="130" y="226" font-size="262" text-anchor="middle">B</text></g>
+          </svg>
+          <!-- Duet -->
+          <svg class="print sleeve sleeve--duet col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Duet" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <circle class="red over meets" cx="98" cy="112" r="66" />
+            <circle class="teal over meets" style="--i: 1" cx="162" cy="112" r="66" />
+            <text x="16" y="244">Duet</text>
+          </svg>
+          <!-- Solo -->
+          <svg class="print sleeve sleeve--solo col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Solo" data-art>
+            <rect class="ink-fill" width="260" height="260" />
+            <rect class="paper waits" x="16" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="35.6" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="55.2" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="74.8" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="94.4" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="114" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="133.6" y="16" width="12.4" height="196" />
+            <rect class="red plays" x="153.2" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="172.8" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="192.4" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="212" y="16" width="12.4" height="196" />
+            <rect class="paper waits" x="231.6" y="16" width="12.4" height="196" />
+            <text class="paper" x="16" y="244">Solo</text>
+          </svg>
+          <!-- Off beat -->
+          <svg class="print sleeve sleeve--beat col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Off beat" data-art>
+            <rect class="sheet-fill" width="260" height="260" />
+            <rect class="ink-fill" x="16" y="16" width="32" height="32" /> <rect class="ink-fill" x="65" y="16" width="32" height="32" /> <rect class="ink-fill" x="114" y="16" width="32" height="32" /> <rect class="ink-fill" x="163" y="16" width="32" height="32" /> <rect class="ink-fill" x="212" y="16" width="32" height="32" />
+            <rect class="ink-fill" x="16" y="65" width="32" height="32" /> <rect class="ink-fill" x="65" y="65" width="32" height="32" /> <rect class="ink-fill" x="114" y="65" width="32" height="32" /> <rect class="red off" x="163" y="65" width="32" height="32" /> <rect class="ink-fill" x="212" y="65" width="32" height="32" />
+            <rect class="ink-fill" x="16" y="114" width="32" height="32" /> <rect class="ink-fill" x="65" y="114" width="32" height="32" /> <rect class="ink-fill" x="114" y="114" width="32" height="32" /> <rect class="ink-fill" x="163" y="114" width="32" height="32" /> <rect class="ink-fill" x="212" y="114" width="32" height="32" />
+            <rect class="ink-fill" x="16" y="163" width="32" height="32" /> <rect class="ink-fill" x="65" y="163" width="32" height="32" /> <rect class="ink-fill" x="114" y="163" width="32" height="32" /> <rect class="ink-fill" x="163" y="163" width="32" height="32" /> <rect class="ink-fill" x="212" y="163" width="32" height="32" />
+            <text x="16" y="244">Off beat</text>
+          </svg>
+          <!-- Fade out -->
+          <svg class="print sleeve sleeve--fade col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Fade out" data-art>
+            <rect class="ink-fill" width="260" height="260" />
+            <rect class="paper fades" style="--i: 0" x="16" y="16" width="228" height="17.8" />
+            <rect class="paper fades" style="--i: 1" x="16" y="38" width="228" height="15.6" />
+            <rect class="paper fades" style="--i: 2" x="16" y="60" width="228" height="13.4" />
+            <rect class="paper fades" style="--i: 3" x="16" y="82" width="228" height="11.3" />
+            <rect class="paper fades" style="--i: 4" x="16" y="104" width="228" height="9.2" />
+            <rect class="paper fades" style="--i: 5" x="16" y="126" width="228" height="7.2" />
+            <rect class="paper fades" style="--i: 6" x="16" y="148" width="228" height="5.3" />
+            <rect class="paper fades" style="--i: 7" x="16" y="170" width="228" height="3.6" />
+            <rect class="paper fades" style="--i: 8" x="16" y="192" width="228" height="2.0" />
+            <text class="paper" x="16" y="244">Fade out</text>
+          </svg>
+        </div>
+      </section>
+
+      <!-- Underground -->
+      <section id="underground" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8"><span>A city is easier to cross</span> <span>once it agrees on forty-five degrees.</span></p>
+        </div>
+        <div class="row">
+          <div class="art"><svg class="print underground" viewBox="0 112 1160 488" preserveAspectRatio="xMinYMid slice" role="img" aria-label="A subway map whose stations are named after the parts of a page" data-art>
+            <path class="line line--red" d="M-20 130L284 130Q330 130 362.5 162.5L527.5 327.5Q560 360 606 360L1180 360" />
+            <path class="line line--teal" d="M130 640L130 506Q130 460 162.5 427.5L312.5 277.5Q345 245 391 245L699 245Q745 245 777.5 277.5L927.5 427.5Q960 460 960 506L960 640" />
+            <path class="line line--ink" d="M1180 130L606 130Q560 130 527.5 162.5L292.5 397.5Q260 430 260 476L260 640" />
+            <path class="train" style="--i: 0" pathLength="1000" d="M-20 130L284 130Q330 130 362.5 162.5L527.5 327.5Q560 360 606 360L1180 360" />
+            <path class="train" style="--i: 1" pathLength="1000" d="M130 640L130 506Q130 460 162.5 427.5L312.5 277.5Q345 245 391 245L699 245Q745 245 777.5 277.5L927.5 427.5Q960 460 960 506L960 640" />
+            <path class="train" style="--i: 2" pathLength="1000" d="M1180 130L606 130Q560 130 527.5 162.5L292.5 397.5Q260 430 260 476L260 640" />
+            <circle class="paper" cx="40" cy="130" r="6" /><text x="40" y="172" text-anchor="middle">Margin</text>
+            <circle class="paper" cx="230" cy="130" r="6" /><text x="230" y="172" text-anchor="middle">Gutter</text>
+            <circle class="paper" cx="660" cy="360" r="6" /><text x="660" y="402" text-anchor="middle">Module</text>
+            <circle class="paper" cx="1060" cy="360" r="6" /><text x="1060" y="402" text-anchor="middle">Page</text>
+            <circle class="paper" cx="130" cy="540" r="6" /><text x="154" y="546" text-anchor="start">Leading</text>
+            <circle class="paper" cx="230" cy="360" r="6" /><text x="206" y="366" text-anchor="end">Kerning</text>
+            <circle class="paper" cx="645" cy="245" r="6" /><text x="645" y="287" text-anchor="middle">Baseline</text>
+            <circle class="paper" cx="960" cy="540" r="6" /><text x="984" y="546" text-anchor="start">Serif</text>
+            <circle class="paper" cx="1060" cy="130" r="6" /><text x="1060" y="172" text-anchor="middle">Folio</text>
+            <circle class="paper" cx="860" cy="130" r="6" /><text x="860" y="172" text-anchor="middle">Header</text>
+            <circle class="paper" cx="660" cy="130" r="6" /><text x="660" y="172" text-anchor="middle">Rag</text>
+            <circle class="paper" cx="345" cy="345" r="6" /><text x="369" y="351" text-anchor="start">Caption</text>
+            <circle class="paper" cx="260" cy="540" r="6" /><text x="284" y="546" text-anchor="start">Footer</text>
+            <circle class="change" cx="445" cy="245" r="17" /><text class="name" x="445" y="306" text-anchor="middle">Column</text>
+            <circle class="change" cx="860" cy="360" r="17" /><text class="name" x="880" y="332" text-anchor="start">Field</text>
+          </svg></div>
+        </div>
+      </section>
+
+      <!-- Noon -->
+      <section id="noon" class="plate plate--bleed">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8"><span>The word says noon.</span> <span>The shadow disagrees.</span></p>
+        </div>
+        <canvas class="noon bleed" aria-hidden="true" data-outline="0,0 0,-364.8 73.9,-364.8 200,-163.8 202.7,-159.6 205.4,-155.1 208.1,-150.5 210.9,-145.7 213.8,-140.7 216.7,-135.5 219.7,-130.2 222.7,-124.6 225.7,-118.8 228.8,-112.9 231.9,-106.7 235.1,-100.4 236.7,-97 238.3,-93.6 240,-90 241.6,-86.5 243.2,-82.8 244.9,-79.1 244.6,-82.4 244.4,-85.8 244.2,-89.2 244,-92.6 243.8,-96 243.6,-99.4 243.2,-106.5 242.7,-113.5 242.4,-120.4 242.1,-127.2 241.8,-133.9 241.5,-140.4 241.4,-146.7 241.2,-152.7 241.1,-158.4 241,-163.7 241,-168.7 240.9,-173.4 240.9,-364.8 307.3,-364.8 307.3,0 233.1,0 119.2,-180.9 115.7,-186.7 112.2,-192.5 108.8,-198.2 105.4,-203.9 102.1,-209.6 98.9,-215.2 95.7,-221 92.4,-227 89,-233.2 85.5,-239.7 82,-246.4 78.4,-253.4 75.9,-258.2 73.4,-263.1 70.7,-268.3 67.9,-273.7 65,-279.2 61.9,-285 62.3,-279.7 62.6,-274.5 62.9,-269.4 63.1,-264.3 63.4,-259.3 63.7,-254.4 64.1,-246.5 64.4,-239 64.8,-231.7 65.1,-224.7 65.4,-218 65.7,-211.6 66,-205.5 66.2,-199.8 66.4,-194.5 66.5,-189.7 66.6,-185.2 66.6,-181.2 66.6,0;474,5.6 461,5.1 448.6,3.7 436.7,1.2 425.5,-2.3 414.8,-6.7 404.7,-12.1 395.3,-18.4 386.6,-25.5 378.7,-33.4 371.5,-42 365,-51.4 359.3,-61.6 354.4,-72.4 350.4,-83.9 347.3,-95.9 345,-108.5 343.7,-121.7 343.2,-135.4 343.7,-149.3 345,-162.6 347.3,-175.3 350.4,-187.5 354.4,-199 359.3,-210 365,-220.2 371.5,-229.7 378.7,-238.3 386.6,-246.2 395.3,-253.3 404.7,-259.5 414.8,-264.9 425.5,-269.3 436.7,-272.8 448.6,-275.2 461,-276.7 474,-277.2 487.1,-276.7 499.6,-275.2 511.5,-272.8 522.8,-269.3 533.4,-264.9 543.5,-259.5 553,-253.3 561.6,-246.2 569.6,-238.3 576.8,-229.7 583.2,-220.2 589,-210 593.9,-199 597.9,-187.5 601,-175.3 603.2,-162.6 604.5,-149.3 605,-135.4 604.5,-121.7 603.2,-108.5 601,-95.9 597.9,-83.9 593.9,-72.4 589,-61.6 583.2,-51.4 576.8,-42 569.6,-33.4 561.6,-25.5 553,-18.4 543.5,-12.1 533.4,-6.7 522.8,-2.3 511.5,1.2 499.6,3.7 487.1,5.1;474,-46 481.2,-46.4 488,-47.4 494.4,-49 500.4,-51.4 505.9,-54.4 511.1,-58 515.8,-62.3 520.1,-67 524,-72.1 527.5,-77.7 530.5,-83.8 533.1,-90.4 535.3,-97.3 537.1,-104.4 538.5,-111.8 539.6,-119.5 540.2,-127.5 540.4,-135.6 540.2,-143.9 539.6,-151.9 538.5,-159.6 537.1,-167.1 535.3,-174.3 533.1,-181.2 530.5,-187.7 527.5,-193.8 524,-199.4 520.1,-204.6 515.8,-209.3 511.1,-213.5 505.9,-217.2 500.4,-220.2 494.4,-222.5 488,-224.2 481.2,-225.2 474,-225.5 466.8,-225.2 460,-224.2 453.6,-222.5 447.7,-220.2 442.2,-217.2 437.1,-213.5 432.5,-209.3 428.3,-204.6 424.4,-199.5 421,-193.9 418,-187.8 415.4,-181.3 413.1,-174.4 411.3,-167.3 409.9,-159.8 408.9,-152 408.3,-144 408.1,-135.6 408.3,-127.5 408.9,-119.5 409.9,-111.8 411.3,-104.4 413.1,-97.3 415.4,-90.4 418,-83.8 421,-77.7 424.4,-72.1 428.3,-67 432.5,-62.3 437.1,-58 442.2,-54.4 447.7,-51.4 453.6,-49 460,-47.4 466.8,-46.4;756.8,5.6 743.8,5.1 731.3,3.7 719.5,1.2 708.2,-2.3 697.6,-6.7 687.5,-12.1 678,-18.4 669.4,-25.5 661.4,-33.4 654.2,-42 647.8,-51.4 642.1,-61.6 637.2,-72.4 633.1,-83.9 630,-95.9 627.8,-108.5 626.5,-121.7 626,-135.4 626.5,-149.3 627.8,-162.6 630,-175.3 633.1,-187.5 637.2,-199 642.1,-210 647.8,-220.2 654.2,-229.7 661.4,-238.3 669.4,-246.2 678,-253.3 687.5,-259.5 697.6,-264.9 708.2,-269.3 719.5,-272.8 731.3,-275.2 743.8,-276.7 756.8,-277.2 769.9,-276.7 782.3,-275.2 794.2,-272.8 805.5,-269.3 816.2,-264.9 826.3,-259.5 835.7,-253.3 844.4,-246.2 852.3,-238.3 859.5,-229.7 866,-220.2 871.7,-210 876.6,-199 880.6,-187.5 883.8,-175.3 886,-162.6 887.3,-149.3 887.8,-135.4 887.3,-121.7 886,-108.5 883.8,-95.9 880.6,-83.9 876.6,-72.4 871.7,-61.6 866,-51.4 859.5,-42 852.3,-33.4 844.4,-25.5 835.7,-18.4 826.3,-12.1 816.2,-6.7 805.5,-2.3 794.2,1.2 782.3,3.7 769.9,5.1;756.8,-46 764,-46.4 770.8,-47.4 777.2,-49 783.2,-51.4 788.7,-54.4 793.9,-58 798.6,-62.3 802.9,-67 806.8,-72.1 810.2,-77.7 813.3,-83.8 815.9,-90.4 818.1,-97.3 819.9,-104.4 821.3,-111.8 822.3,-119.5 822.9,-127.5 823.1,-135.6 822.9,-143.9 822.3,-151.9 821.3,-159.6 819.9,-167.1 818.1,-174.3 815.9,-181.2 813.3,-187.7 810.2,-193.8 806.8,-199.4 802.9,-204.6 798.6,-209.3 793.9,-213.5 788.7,-217.2 783.2,-220.2 777.2,-222.5 770.8,-224.2 764,-225.2 756.8,-225.5 749.6,-225.2 742.8,-224.2 736.4,-222.5 730.5,-220.2 725,-217.2 719.9,-213.5 715.3,-209.3 711,-204.6 707.2,-199.5 703.8,-193.9 700.7,-187.8 698.1,-181.3 695.9,-174.4 694.1,-167.3 692.7,-159.8 691.7,-152 691.1,-144 690.9,-135.6 691.1,-127.5 691.7,-119.5 692.7,-111.8 694.1,-104.4 695.9,-97.3 698.1,-90.4 700.7,-83.8 703.8,-77.7 707.2,-72.1 711,-67 715.3,-62.3 719.9,-58 725,-54.4 730.5,-51.4 736.4,-49 742.8,-47.4 749.6,-46.4;984.4,-160.4 984.4,0 920.8,0 920.8,-273.7 981,-273.7 981.7,-219.1 985.5,-227.5 989.7,-235.1 994.4,-242.2 999.4,-248.5 1004.8,-254.2 1010.6,-259.3 1018.4,-264.8 1026.7,-269.2 1035.7,-272.7 1045.4,-275.2 1055.6,-276.7 1066.5,-277.2 1075.7,-276.8 1084.4,-275.8 1092.8,-274.2 1100.9,-271.8 1108.5,-268.8 1115.7,-265.2 1122.4,-260.9 1128.7,-256 1134.4,-250.4 1139.6,-244.3 1144.2,-237.5 1148.4,-230.2 1151.9,-222.2 1154.8,-213.7 1157.1,-204.6 1158.7,-195 1159.7,-184.8 1160,-174.1 1160,0 1096.3,0 1096.3,-164.3 1095.9,-173.1 1094.8,-181.3 1092.8,-188.8 1090,-195.6 1086.5,-201.8 1082.1,-207.4 1077.1,-212.2 1071.5,-216.1 1065.2,-219.1 1058.4,-221.3 1051,-222.6 1043,-223.1 1037.4,-222.9 1032.1,-222.2 1027,-221.2 1022.1,-219.8 1017.4,-218 1012.8,-215.7 1008.6,-213.1 1004.7,-210.1 1001,-206.7 997.7,-202.9 994.7,-198.8 992,-194.3 989.7,-189.4 987.8,-184.3 986.3,-178.8 985.3,-173 984.7,-166.8"></canvas>
+      </section>
+
+      <!-- Hours -->
+      <section id="hours" class="plate">
+        <div class="row plate__text">
+          <div class="col-6 tablet-8">
+            <p class="message">Twelve was keeping time long before it kept columns.</p>
+            <p data-clock></p>
+          </div>
+        </div>
+        <div class="row" aria-hidden="true">
+          <div class="art"><canvas class="hours"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Weights -->
+      <section id="weights" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">What you leave out has a weight of its own.</p>
+        </div>
+        <div class="row">
+          <div class="art"><canvas class="weights" role="img" aria-label="The Typegrid logo twelve times, with an empty square that grows from almost nothing to almost everything"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Fit -->
+      <section id="fit" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">A good fit always leaves a little room.</p>
+        </div>
+        <div class="row">
+          <div class="art"><canvas class="fit" role="img" aria-label="The two halves of the Typegrid logo as solid blocks, coming apart and closing again"></canvas></div>
+        </div>
+      </section>
+
+      <!-- Towers -->
+      <section id="towers" class="plate">
+        <div class="row plate__text">
+          <p class="message col-6 tablet-8">Turn every floor a little and a square learns to dance.</p>
+        </div>
+        <div class="row">
+          <div class="art"><canvas class="towers" role="img" aria-label="The Typegrid logo stacked into towers, each floor turned a little further than the one below it"></canvas></div>
         </div>
       </section>
     </main>
@@ -446,17 +1450,14 @@
     <footer class="container plate">
       <div class="row colophon">
         <div class="colophon__text col-4 tablet-4">
-          <p>
-            For the designers, by a developer.
-          </p>
+          <p class="message">For the designers, by a developer.</p>
           <p>
             This page is set on Typegrid itself, rewritten in plain CSS.
             <a href="./typegrid.css" download="typegrid.css">Download it</a>.<br />
-            The other logos belong to their owners.<br />
             Typebig, Seoul, Korea
           </p>
         </div>
-        <svg class="mark col-8 tablet-8" viewBox="0 0 11 11" shape-rendering="crispEdges" role="img" aria-label="The Typegrid mark">
+        <svg data-art class="mark col-8 tablet-8" viewBox="0 0 11 11" shape-rendering="crispEdges" role="img" aria-label="The Typegrid mark">
           <path fill="#10decd" d="M0 0h11v4H4v3H0z" />
           <path fill="#ee4432" d="M11 4v7H0V7h7V4z" />
         </svg>
