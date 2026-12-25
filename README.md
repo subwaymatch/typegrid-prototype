@@ -20,11 +20,10 @@ Between and after those come the decorative plates, all drawn from the same colu
 light, arches, posters, pages, discs, quarter circles, fold, layouts, halftone, needles, blocks,
 burst, loose, morph, stretch, turn, hollow, weight, strings, halves, phases, orbit, pleats, studs,
 facets, ribbons and ridges. Then a set made of lettering: calendar, anatomy, board, rag, search,
-crops, basket, figure, room, twelve record sleeves, drum, rosettes, noon, lens, concertina,
-engraving and hours. The eighteen posters and the sleeves are inline SVG, drawn at the size they
-have on the full page. Each plate is one commented `<section>` in `index.html` and can be deleted on
-its own. Its `id` is its name, so `/#calendar` goes straight to it. *Fold* follows Bridget Riley's
-*Movement in Squares* (1961).
+crops, basket, figure, room, twelve record sleeves, noon and hours. The eighteen posters and the
+sleeves are inline SVG, drawn at the size they have on the full page. Each plate is one commented
+`<section>` in `index.html` and can be deleted on its own. Its `id` is its name, so `/#calendar`
+goes straight to it. *Fold* follows Bridget Riley's *Movement in Squares* (1961).
 
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
 colour, red and teal only for the grid and the mark, and every element starting on a column line.

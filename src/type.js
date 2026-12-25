@@ -1,6 +1,6 @@
 // The plates made of letters. Like those in art.js, each does nothing if its element is not on the page.
 
-import { canvas, follow, sequence, INK, PALE_RED, PAPER, RED, TEAL } from './art.js'
+import { canvas, sequence, GRAY, INK, PAPER, RED, TEAL } from './art.js'
 
 const NAME = "'Inter Variable', Inter, 'Helvetica Neue', Helvetica, Arial, sans-serif"
 const face = (size, weight = 600) => `${weight} ${size}px ${NAME}`
@@ -223,61 +223,6 @@ lettering('.figure-ground', (context, width, height, time) => {
   context.restore()
 })
 
-// Drum: sixteen strips around a cylinder, seen from the front.
-lettering('.drum', (context, width, height, time) => {
-  const messages = ['Twelve columns', 'eleven gutters', 'two margins', 'one page']
-  const colours = [RED, PAPER, TEAL, PAPER]
-  const strips = 16
-  const angle = (Math.PI * 2) / strips
-  const radius = height / 2
-  const size = angle * radius * 0.8
-  context.font = face(size)
-  for (let n = 0; n < strips; n++) {
-    const middle = ((((n * angle - time * 0.24) % (Math.PI * 2)) + Math.PI * 3) % (Math.PI * 2)) - Math.PI
-    if (Math.abs(middle) > Math.PI / 2 + angle / 2) continue
-    const from = Math.max(-Math.PI / 2, middle - angle / 2)
-    const to = Math.min(Math.PI / 2, middle + angle / 2)
-    const top = radius + Math.sin(from) * radius
-    const bottom = radius + Math.sin(to) * radius
-    context.fillStyle = colours[n % 4]
-    context.fillRect(0, top, width, bottom - top + 0.5)
-    context.save()
-    context.beginPath()
-    context.rect(0, top, width, bottom - top)
-    context.clip()
-    context.translate(size * 0.2, radius + Math.sin(middle) * radius)
-    context.scale(1, Math.max(0.001, Math.cos(middle)))
-    context.fillStyle = INK
-    spell(context, messages[n % 4], 0, size * 0.3638, -0.045 * size)
-    context.restore()
-  }
-})
-
-// Rosettes: overlapping petals multiply, so the pattern inside each flower draws itself.
-lettering('.rosettes', (context, width, height, time) => {
-  const u = width / 1160
-  const flowers = [...'aRy&5gfSk2eQ']
-  const petals = [[RED, TEAL], [INK, RED], [TEAL, TEAL], [RED, RED], [TEAL, INK], [RED, TEAL]]
-  const size = 130 * u
-  context.font = face(size)
-  context.textAlign = 'center'
-  context.globalCompositeOperation = 'multiply'
-  flowers.forEach((letter, n) => {
-    const x = (130 + (n % 4) * 300) * u
-    const y = (130 + Math.floor(n / 4) * 300) * u
-    const foot = (22 + 14 * Math.sin(time * 0.6 + n * 1.1)) * u
-    for (let petal = 0; petal < 12; petal++) {
-      context.save()
-      context.translate(x, y)
-      context.rotate((petal / 12) * Math.PI * 2 + (n % 2 ? -1 : 1) * time * 0.12)
-      context.fillStyle = petals[(n * 5) % 6][petal % 2]
-      context.fillText(letter, 0, -foot)
-      context.restore()
-    }
-  })
-  context.textAlign = 'start'
-})
-
 // Noon: every edge of the word is swept along the light, which gives the exact shadow of its outline.
 {
   const outlines = (document.querySelector('.noon')?.dataset.outline ?? '')
@@ -321,140 +266,6 @@ lettering('.rosettes', (context, width, height, time) => {
   })
 }
 
-// Lens: letters under the glass grow, and the ones around them make room.
-{
-  const point = follow('.lens', (width, height, time) => [
-    width * (0.5 + 0.28 * Math.sin(time * 0.37)),
-    height * (0.5 + 0.12 * Math.sin(time * 0.59 + 1)),
-  ])
-  const strength = 2.4
-
-  lettering('.lens', (context, width, height, time) => {
-    const [x, y] = point(time)
-    const columns = width > 700 ? 40 : 24
-    const step = width / columns
-    const rows = Math.round(height / step)
-    const drop = height / rows
-    const radius = Math.min(width * 0.22, height * 0.37)
-    context.textAlign = 'center'
-    // Whole sizes only, so that the typeface is changed as seldom as possible.
-    let set = 0
-    const put = (letter, left, top, size) => {
-      const whole = Math.max(4, Math.round(size))
-      if (whole !== set) context.font = face((set = whole), size > step * 0.75 ? 600 : 400)
-      context.fillText(letter, left, top + whole * 0.3638)
-    }
-    context.fillStyle = INK
-    const under = []
-    for (let row = 0; row < rows; row++) {
-      for (let column = 0; column < columns; column++) {
-        const letter = String.fromCharCode(97 + ((column + row * 7) % 26))
-        const left = (column + 0.5) * step
-        const top = (row + 0.5) * drop
-        const distance = Math.hypot(left - x, top - y) / radius
-        if (distance < 1) under.push([letter, left - x, top - y, distance])
-        else put(letter, left, top, step * 0.62)
-      }
-    }
-    context.save()
-    context.beginPath()
-    context.arc(x, y, radius, 0, Math.PI * 2)
-    context.clip()
-    context.fillStyle = RED
-    context.fillRect(x - radius, y - radius, radius * 2, radius * 2)
-    context.fillStyle = PAPER
-    under.sort((a, b) => b[3] - a[3])
-    for (const [letter, left, top, distance] of under) {
-      const spread = (1 + strength) / (1 + strength * distance)
-      put(letter, x + left * spread, y + top * spread, step * 0.62 * spread ** 1.5 * (1 + strength) ** -0.12)
-    }
-    context.restore()
-    context.textAlign = 'start'
-  })
-}
-
-// Concertina: twelve panels of one sheet, each leaned the other way from the last.
-lettering('.concertina', (context, width, height, time) => {
-  const panels = 12
-  const part = width / panels
-  const tall = height * 0.74
-  const size = (width * 0.95) / 3.9
-  context.font = face(size)
-  const wide = spell(context, 'Typegrid', 0, 0, -0.045 * size, null)
-  const folds = Array.from({ length: panels }, (_, n) => 0.56 + 0.4 * Math.sin(time * 0.8 - n * 0.42))
-  const unit = width / folds.reduce((sum, fold) => sum + Math.cos(fold), 0)
-  const deep = (height - tall) / 2
-  const edge = (n) => {
-    const fold = ((folds[n - 1] ?? folds[0]) + (folds[n] ?? folds.at(-1))) / 2
-    return deep + (n % 2 ? 1 : -1) * deep * (Math.sin(fold) / Math.sin(0.96))
-  }
-  let x = 0
-  folds.forEach((fold, n) => {
-    const narrow = Math.cos(fold) * unit
-    context.save()
-    context.transform(narrow / part, (edge(n + 1) - edge(n)) / part, 0, 1, x, edge(n))
-    context.beginPath()
-    context.rect(0, 0, part + 0.6, tall)
-    context.clip()
-    context.fillStyle = RED
-    context.fillRect(0, 0, part + 1, tall)
-    context.fillStyle = PAPER
-    spell(context, 'Typegrid', (width - wide) / 2 - n * part, tall / 2 + size * 0.29, -0.045 * size)
-    if (n % 2) {
-      context.fillStyle = `rgb(17 17 17 / ${0.3 * Math.sin(fold)})`
-      context.fillRect(0, 0, part + 1, tall)
-    }
-    context.restore()
-    x += narrow
-  })
-})
-
-// Engraving: the name goes by behind forty-four lines, which swell wherever it covers them.
-{
-  const lines = 44
-  const grain = 4
-  let cover = null
-  let across = 0
-  let sized = ''
-
-  lettering('.engraving', (context, width, height, time) => {
-    const pitch = height / lines
-    const size = height * 0.86
-    if (sized !== `${width} ${height}`) {
-      sized = `${width} ${height}`
-      const sheet = document.createElement('canvas')
-      const mask = sheet.getContext('2d', { willReadFrequently: true })
-      mask.font = face(size)
-      const wide = spell(mask, 'Typegrid', 0, 0, -0.04 * size, null) + size * 0.5
-      across = sheet.width = Math.ceil(wide / grain)
-      sheet.height = lines
-      mask.scale(1 / grain, 1 / pitch)
-      mask.font = face(size)
-      spell(mask, 'Typegrid', size * 0.25, height * 0.5 + size * 0.29, -0.04 * size)
-      const { data } = mask.getImageData(0, 0, across, lines)
-      cover = new Float32Array(across * lines).map((_, n) => data[n * 4 + 3] / 255)
-    }
-    const shift = (time * 46 + across * grain * 0.02) / grain
-    const from = Math.floor(shift)
-    const slip = (shift - from) * grain
-    const points = Math.ceil(width / grain) + 2
-    const thick = (line, n) => {
-      const at = (step) => cover[line * across + ((((from + n + step) % across) + across) % across)]
-      const covered = (at(-1) + at(0) * 2 + at(1)) / 4
-      return pitch * (0.07 + 0.36 * covered)
-    }
-    context.fillStyle = INK
-    context.beginPath()
-    for (let line = 0; line < lines; line++) {
-      const y = (line + 0.5) * pitch
-      for (let n = 0; n < points; n++) context[n ? 'lineTo' : 'moveTo'](n * grain - slip, y - thick(line, n))
-      for (let n = points - 1; n >= 0; n--) context.lineTo(n * grain - slip, y + thick(line, n))
-      context.closePath()
-    }
-    context.fill()
-  })
-}
-
 // Hours: a column for each hour and a line for each minute, filled as far as the day has got.
 {
   const clock = document.querySelector('[data-clock]')
@@ -478,9 +289,9 @@ lettering('.concertina', (context, width, height, time) => {
         const long = wide * (0.68 + 0.32 * Math.sin(minute * 0.19 + hour * 0.9 - time * 1.1))
         const x = hour * step + (wide - long) / 2
         const y = minute * pitch
-        context.fillStyle = PALE_RED
+        context.fillStyle = GRAY
         if (part < 1) context.fillRect(x, y, long, pitch * 0.6)
-        context.fillStyle = part < 1 ? TEAL : RED
+        context.fillStyle = INK
         if (part) context.fillRect(x, y, long * part, pitch * 0.6)
       }
     }

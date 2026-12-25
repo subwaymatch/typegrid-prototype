@@ -5,6 +5,7 @@ export const RED = '#ee4432'
 export const TEAL = '#10decd'
 export const PALE_RED = '#fbd0cb'
 const PALE_TEAL = '#c3f6f2'
+export const GRAY = '#d9d9d9'
 export const INK = '#111'
 export const PAPER = '#fff'
 
@@ -14,8 +15,6 @@ const still = matchMedia('(prefers-reduced-motion: reduce)')
 export function sequence(seed) {
   return () => (seed = (seed * 16807) % 2147483647) / 2147483647
 }
-
-export const ease = (x) => (x < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2)
 
 function svg(name, attributes = {}) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name)

@@ -222,31 +222,10 @@
   aspect-ratio: 1160 / 618;
 }
 
-.drum {
-  aspect-ratio: 1160 / 760;
-}
-
-.rosettes {
-  aspect-ratio: 1160 / 860;
-}
-
 .noon {
   --gutter: var(--tg-gutter);
   height: calc((100cqw - var(--tg-gutter)) * 0.66);
   background: var(--pale-red);
-}
-
-.lens {
-  aspect-ratio: 1160 / 640;
-}
-
-.concertina {
-  aspect-ratio: 1160 / 520;
-}
-
-.engraving {
-  height: clamp(220px, 40vw, 640px);
-  background: var(--teal);
 }
 
 .hours {
@@ -487,9 +466,9 @@
     animation: look-around 16s ease-in-out -3s infinite alternate;
   }
 
+  /* Each letter swells a moment after the one before it. */
   .sleeve--loud .beats {
-    transform-origin: 130px 130px;
-    animation: thump 1.5s ease-in-out infinite alternate;
+    animation: thump 1.5s ease-in-out calc(var(--i) * 0.2s - 3s) infinite alternate;
   }
 
   .sleeve--quiet .wanders {
@@ -541,9 +520,10 @@
     animation: off-beat 2.4s ease-in-out infinite alternate;
   }
 
-  .sleeve--encore .rings-out {
-    transform-origin: 130px 114px;
-    animation: thump 2.6s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+  .sleeve--fade .fades {
+    transform-box: fill-box;
+    transform-origin: 50% 0;
+    animation: fade-out 3.4s ease-in-out calc(var(--i) * 0.3s - 6.8s) infinite alternate;
   }
 
   [data-art]:not(.is-near) span::before {
@@ -559,6 +539,12 @@
 @keyframes look-around {
   to {
     perspective-origin: 66% 58%;
+  }
+}
+
+@keyframes fade-out {
+  to {
+    transform: scaleY(0.45);
   }
 }
 
