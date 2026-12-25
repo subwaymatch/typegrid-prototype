@@ -191,6 +191,11 @@ button:hover {
   margin-bottom: var(--near);
 }
 
+/* Captions are a line or two, so the lines are made about as long as each other. */
+:is(.plate__text, .combinations) > p {
+  text-wrap: balance;
+}
+
 .photo {
   display: block;
   overflow: clip;

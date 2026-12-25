@@ -672,15 +672,13 @@ lettering('.concertina', (context, width, height, time) => {
 
 // Hours: a column for each hour and a line for each minute, filled as far as the day has got.
 {
-  const caption = document.querySelector('[data-clock]')
-  const said = caption?.textContent
+  const clock = document.querySelector('[data-clock]')
   const tell = () => {
     const now = new Date()
-    if (caption)
-      caption.textContent = `${said} It is ${now.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' })}.`
+    clock.textContent = `It is ${now.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' })}.`
     setTimeout(tell, 60050 - (now % 60000))
   }
-  if (caption) tell()
+  if (clock) tell()
 
   canvas('.hours', (context, width, height, time) => {
     const now = new Date()
