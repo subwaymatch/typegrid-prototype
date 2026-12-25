@@ -15,8 +15,8 @@ desktop those bars are the page's real columns. Everything after it divides the 
   changed. Where they overlap, the two multiply.
 - **Three, two and one:** the 2013 site on three phones, two tablets and a laptop, with the width of each
   in pixels set across them: 320, 1024 and 1280.
-- **A short history of the grid system**, from ruled manuscripts to CSS Grid, with every figure drawn to
-  its real proportions, and the CSS grid libraries of 2007 to 2013 with their logos.
+- **How I came to the grid:** my own story, from the magazines of a bookstore in Seoul to Typegrid, with five
+  photographs of the city in full color. The eight magazine covers are drawn in `src/story.js`.
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place
   and a line about it. Red is kept for a poster, an arrow and the fire station's letters. The ticket
   machine keeps its own colors, and the children's hospital is in full color, because its bands are what
@@ -63,32 +63,18 @@ A message is the short line that opens a section. It gets the class `message`: 3
   and then keep drifting slowly. Every section moves a little on its own, and stops while it is off the
   screen. With reduced motion, everything is still.
 - Inter (variable), self-hosted through Fontsource, in weights 400, 500 and 600.
-- The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
+- The photographs of the 2013 site in `src/assets/` are the original 2013 Behance images, cropped and graded to
   black and white with only the teal and red on the screens left in color. A name and an
   email address visible in one of them were painted out.
 
-## Sources for the history
+## Sources for the story
 
-The library grids use the numbers in each project's own source: Blueprint (`grid.css`), 960.gs
-(`960.css`), BlueTrip (`screen.css`), Susy 1.0 (`_settings.scss`), 1140 CSS Grid (`1140.css`),
-Less Framework 4 (its site), Skeleton 1.2 (`skeleton.css`), Golden Grid System (`GGS.css`),
-Semantic.gs (`grid.less`), Bootstrap 1.0 and 2.0 (`preboot.less`, `variables.less`), Frameless
-(`frameless.less`), Foundation 2.1 (`grid.css`), Gumby (`_settings.scss`) and Neat 1.0 (`_grid.scss`).
-Fluid grids are drawn at their widest, and the Golden Grid System at 1140 pixels.
-
-- [Canons of page construction](https://en.wikipedia.org/wiki/Canons_of_page_construction)
-- [Gutenberg Bible](https://en.wikipedia.org/wiki/Gutenberg_Bible)
-- [Jan Tschichold](https://en.wikipedia.org/wiki/Jan_Tschichold)
-- [Neue Grafik](https://en.wikipedia.org/wiki/Neue_Grafik)
-- [Karl Gerstner's layout grid](https://ms-studio.net/notes/karl-gerstners-layout-grid/)
-- [Fluid Grids](https://alistapart.com/article/fluidgrids/) and
-  [Responsive Web Design](https://alistapart.com/article/responsive-web-design/), Ethan Marcotte
-- [Blueprint](https://en.wikipedia.org/wiki/Blueprint_(CSS_framework)),
-  [Bootstrap](https://getbootstrap.com/docs/4.0/about/history/) and
-  [Foundation](https://get.foundation/foundationturns5)
-- [CSS subgrid](https://web.dev/articles/css-subgrid)
-
-The logos are shown in black and white to identify the projects and belong to their owners.
+- The bookstore: Youngpoong opened its Gangnam branch in Central City, at the Express Bus Terminal, in 2000
+  ([Weekly Kyunghyang](https://weekly.khan.co.kr/article/201805141354011)), with 800,000 books
+  ([Seoul Shinmun](https://www.seoul.co.kr/news/2000/09/09/20000909017001)).
+- [Design Seoul](https://mediahub.seoul.go.kr/archives/166579), the city's design headquarters, 2007
+- [World Design Capital Seoul 2010](https://wdo.org/programmes/wdc/past-cities/wdcseoul2010/)
+- [Seoul Design Olympiad 2009](https://www.theicod.org/en/activities/member-events/seoul-design-olympiad-2009)
 
 ## Develop
 

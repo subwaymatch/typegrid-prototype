@@ -735,11 +735,10 @@ figcaption {
   transform: rotate(calc(var(--turn) + 90deg));
 }
 
-/* A short history of the grid system --------------------------------------------- */
+/* How I came to the grid ----------------------------------------------------------- */
 
-/* Text in the first four columns, figures in the other eight. */
-.history {
-  --sheet: rgb(17 17 17 / 0.05);
+/* Text in the first four columns, pictures in the other eight. */
+.story {
   margin-top: var(--space);
 }
 
@@ -749,7 +748,7 @@ figcaption {
 }
 
 .poster__text + .chapter,
-.history > .row:first-child + .chapter {
+.story > .row:first-child + .chapter {
   margin-top: clamp(56px, 6vw, 88px);
 }
 
@@ -757,125 +756,43 @@ figcaption {
   margin-top: var(--line);
 }
 
-.history p + h3,
-.entries h3 {
-  margin-top: 32px;
-}
-
-.history h3 + p {
+.story h3 + p {
   margin-top: 12px;
 }
 
-/* Sheets of paper, seen flat. */
-.sheet {
-  position: relative;
-  aspect-ratio: 2 / 3;
-  overflow: clip;
-  background: var(--sheet);
+.chapter figcaption {
+  text-wrap: balance;
 }
 
-.sheet--a {
-  aspect-ratio: 1 / 1.414;
+/* The captions of the photographs keep their own distance. */
+.chapter--photos {
+  row-gap: 48px;
 }
 
-.sheet i {
-  position: absolute;
+/* Eight covers, on the columns of the page. */
+.rack {
+  display: block;
+  width: 100%;
+  column-gap: var(--tg-gutter);
+  aspect-ratio: 760 / 460;
 }
 
-.sheet--ninths {
-  background: repeating-linear-gradient(
-    90deg,
-    rgb(17 17 17 / 0.035) 0 calc(100% / 9),
-    rgb(17 17 17 / 0.065) 0 calc(200% / 9)
-  );
-}
-
-/* A still shape, with a band of color behind it that is free to travel. */
-.block,
-.fields,
-.asymmetric i:first-child {
-  overflow: clip;
-}
-
-.block::before,
-.fields::before,
-.asymmetric i:first-child::before {
-  content: '';
-  position: absolute;
-  inset: -35% 0;
-  background: linear-gradient(
-    to bottom,
-    rgb(238 68 50 / 0.06),
-    rgb(238 68 50 / 0.14) 20%,
-    var(--red) 57%,
-    rgb(238 68 50 / 0.34) 80%,
-    rgb(238 68 50 / 0.1)
-  );
-}
-
-/* One ninth inside and above, two ninths outside and below. */
-.block {
-  inset: calc(100% / 9) calc(200% / 9) calc(200% / 9) calc(100% / 9);
-}
-
-.block--lines {
-  mask-image:
-    linear-gradient(90deg, #000 46.5%, transparent 0 53.5%, #000 0),
-    repeating-linear-gradient(to bottom, #000 0 calc(100% / 42 * 0.55), transparent 0 calc(100% / 42));
-  mask-composite: intersect;
-}
-
-.block--lines::before {
-  background: linear-gradient(to bottom, rgb(238 68 50 / 0.4) 20%, var(--red) 52%, rgb(238 68 50 / 0.4) 82%);
-}
-
-.asymmetric i:nth-child(1) {
-  inset: 0 auto 0 33.3%;
-  width: 7%;
-}
-
-.asymmetric i:nth-child(2) {
-  inset: 13% 9% auto 44%;
-  height: 7%;
-  background: var(--ink);
-}
-
-.asymmetric i:nth-child(n + 3) {
-  background: repeating-linear-gradient(to bottom, rgb(17 17 17 / 0.55) 0 3px, transparent 0 8px);
-}
-
-.asymmetric i:nth-child(3) {
-  inset: 52% 9% 12% 44%;
-}
-
-.asymmetric i:nth-child(4) {
-  inset: 52% 71% 34% 7%;
-}
-
-.fields {
-  inset: 5% 7%;
-  mask-image:
-    repeating-linear-gradient(90deg, #000 0 22%, transparent 0 26%),
-    repeating-linear-gradient(to bottom, #000 0 17.6%, transparent 0 20.6%);
-  mask-composite: intersect;
-}
-
-/* 58 units: a row for each grid, n columns of (60 / n - 2) and two units between everything. */
-.gerstner {
+/* 60 units: a row for each split, n columns of (60 / n - 2) and two units between everything. */
+.splits {
   position: relative;
   aspect-ratio: 1;
 }
 
-.gerstner i {
+.splits i {
   --cell: calc((60 / var(--n) - 2) / 58 * 100%);
   --step: calc(60 / var(--n) / 58 * 100%);
   position: absolute;
-  inset: calc((var(--n) - 2) * 12 / 58 * 100%) 0 auto;
+  inset: calc(var(--row) * 12 / 58 * 100%) 0 auto;
   height: calc(10 / 58 * 100%);
   background: repeating-linear-gradient(90deg, #ececec 0 var(--cell), transparent 0 var(--step));
 }
 
-.gerstner i::before {
+.splits i::before {
   content: '';
   position: absolute;
   inset: 0 auto 0 calc(var(--at) * var(--step));
@@ -926,69 +843,6 @@ figcaption {
   --i: 6;
 }
 
-.entries {
-  row-gap: clamp(56px, 6vw, 88px);
-}
-
-.entries article {
-  display: grid;
-  grid-template-rows: 50px auto auto;
-  align-content: start;
-}
-
-.entries img,
-.entries svg {
-  align-self: end;
-  width: auto;
-  height: var(--h);
-}
-
-/* Rows as well as columns. */
-.weave {
-  margin-top: calc(var(--line) * 2.5);
-}
-
-.weave div {
-  position: relative;
-  aspect-ratio: 1160 / 560;
-  container-type: inline-size;
-  isolation: isolate;
-}
-
-.weave i {
-  --k: calc(100cqw / 1160);
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(
-    var(--angle),
-    var(--c) 0 calc(60 * var(--k)),
-    transparent 0 calc(100 * var(--k))
-  );
-  mask-image: linear-gradient(
-    var(--angle-of-fade),
-    transparent,
-    rgb(0 0 0 / 0.12) 14%,
-    rgb(0 0 0 / 0.5) 32%,
-    #000 58%,
-    rgb(0 0 0 / 0.75) 72%,
-    rgb(0 0 0 / 0.2) 88%,
-    transparent
-  );
-  mix-blend-mode: multiply;
-}
-
-.weave i:first-child {
-  --angle: 90deg;
-  --angle-of-fade: 180deg;
-  --c: var(--red);
-}
-
-.weave i:last-child {
-  --angle: 180deg;
-  --angle-of-fade: 90deg;
-  --c: var(--teal);
-}
-
 /* The mark --------------------------------------------------------------------- */
 
 .colophon {
@@ -1030,10 +884,6 @@ figcaption {
 @media (max-width: 767px) {
   .four {
     row-gap: 40px;
-  }
-
-  .entries article {
-    grid-template-rows: auto;
   }
 }
 
@@ -1181,19 +1031,9 @@ figcaption {
     transform-origin: 50% 50%;
   }
 
-  .weave i:first-child {
-    --drift: clamp(10px, 2.2vw, 32px);
-    animation: drift 6s ease-in-out -3s infinite alternate;
-  }
-
-  .weave i:last-child {
-    --drift: clamp(12px, 3vw, 44px);
-    animation: drift-across 8s ease-in-out -4s infinite alternate;
-  }
-
-  /* Each of Gerstner's grids comes forward in turn. */
-  .gerstner i::before {
-    animation: surface 10s ease-in-out calc(var(--n) * -2s) infinite;
+  /* Each split comes forward in turn. */
+  .splits i::before {
+    animation: surface 10s ease-in-out calc(var(--row) * -2s) infinite;
   }
 
   .arches i::before {
@@ -1210,15 +1050,6 @@ figcaption {
     animation:
       drift 11s ease-in-out -6s infinite alternate,
       beat 18s ease-in-out infinite alternate;
-  }
-
-  .entries :is(img, svg) {
-    --drift: 4px;
-    animation: drift 3.5s ease-in-out infinite alternate;
-  }
-
-  .entries article:nth-child(even) :is(img, svg) {
-    animation-delay: -3.5s;
   }
 
   .tiles i {
@@ -1245,26 +1076,6 @@ figcaption {
 
   .commutes {
     animation: commute 7s ease-in-out infinite alternate;
-  }
-
-  .block::before,
-  .fields::before {
-    --drift: 9%;
-    animation: drift 5s ease-in-out -2s infinite alternate;
-  }
-
-  .fields::before {
-    animation-duration: 6s;
-  }
-
-  .asymmetric i:first-child::before {
-    --drift: 14%;
-    animation: drift 7s ease-in-out infinite alternate-reverse;
-  }
-
-  .asymmetric i:nth-child(2) {
-    transform-origin: 0 50%;
-    animation: shorten 7s ease-in-out infinite alternate;
   }
 
   /* The same block lights up at the same moment in all three widths. */
@@ -1325,17 +1136,21 @@ figcaption {
     }
 
     /* Words and small things rise into place. */
-    .history h2,
+    .story h2,
     .plate__text p,
     .chapter__text > *,
     .chapter > p,
     .chapter > div > :is(h3, p),
-    .entries article,
     figcaption,
     .colophon__text p {
       animation: rise linear backwards;
       animation-timeline: view();
       animation-range: entry 0% cover 18%;
+    }
+
+    /* The last lines of the page are close to its end, so they are done as soon as they are in sight. */
+    .colophon__text p {
+      animation-range: entry 0% entry 100%;
     }
 
     /* Only the part that runs on its own stops out of sight. The part tied to scrolling must not. */
@@ -1479,12 +1294,6 @@ figcaption {
 
   to {
     transform: scale(1.09) translate(0.8%, -1.2%);
-  }
-}
-
-@keyframes shorten {
-  to {
-    scale: 0.78 1;
   }
 }
 

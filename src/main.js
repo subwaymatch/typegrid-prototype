@@ -8,6 +8,7 @@ import './styles/swiss.css'
 import './styles/mark.css'
 import './art.js'
 import './type.js'
+import './story.js'
 import './swiss.js'
 import './mark.js'
 
