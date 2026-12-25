@@ -60,24 +60,6 @@
   aspect-ratio: 1160 / 740;
 }
 
-/* Swatches -------------------------------------------------------------------------------- */
-
-.swatches {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-}
-
-.swatches i {
-  --column: mod(var(--n), 12);
-  --row: round(down, var(--n) / 12);
-  aspect-ratio: 1;
-  background: color-mix(
-    in oklab,
-    var(--paper) calc(var(--row) * 16%),
-    color-mix(in oklab, var(--teal) calc(var(--column) / 11 * 100%), var(--red))
-  );
-}
-
 /* Burst ------------------------------------------------------------------------------------ */
 
 .burst {
@@ -119,15 +101,10 @@
   transform-origin: 50% 100%;
 }
 
-/* Loose and mesh -------------------------------------------------------------------------------- */
+/* Loose ----------------------------------------------------------------------------------------- */
 
 .loose {
   height: clamp(420px, 60vw, 860px);
-}
-
-.mesh {
-  height: clamp(360px, 48vw, 760px);
-  background: var(--teal);
 }
 
 /* Canvas plates in a row, and their proportions -------------------------------------------------- */
@@ -391,11 +368,6 @@
   .layouts.is-moving i {
     transition: 1.5s cubic-bezier(0.75, 0, 0.15, 1);
     transition-property: top, left, width, height;
-  }
-
-  .swatches i {
-    animation: glow 3s ease-in-out
-      calc((mod(var(--n), 12) + round(down, var(--n) / 12)) * 0.3s - 12s) infinite alternate;
   }
 
   .burst div {

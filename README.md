@@ -18,7 +18,7 @@ desktop those bars are the page's real columns. Everything after it divides the 
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
 light, arches, posters, pages, discs, quarter circles, fold, layouts,
-halftone, needles, blocks, swatches, burst, loose, mesh, gravel, rings, paths, combinations, morph,
+halftone, needles, blocks, burst, loose, gravel, rings, paths, combinations, morph,
 strings, halves, phases, orbit, pleats, ridges and tunnel. Then a set made of lettering: slices, calendar,
 anatomy, tracking, counters, board, rag, search, crops, shade, marks, across, a book of three spreads,
 basket, modules, echo, figure, room, pixels, twelve record sleeves, drum, rosettes, noon, lens, concertina,

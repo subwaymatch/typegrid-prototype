@@ -234,7 +234,7 @@ canvas('.blocks', (context, width, height, time) => {
       const b = down * foot
       face(RED, [[x - a, y - tall], [x, y + b - tall], [x, y + b], [x - a, y]])
       face(INK, [[x + a, y - tall], [x, y + b - tall], [x, y + b], [x + a, y]])
-      face(PALE_TEAL, [[x, y - b - tall], [x + a, y - tall], [x, y + b - tall], [x - a, y - tall]])
+      face(TEAL, [[x, y - b - tall], [x + a, y - tall], [x, y + b - tall], [x - a, y - tall]])
     }
   }
 })
@@ -311,31 +311,6 @@ canvas('.loose', (context, width, height, time) => {
       context.fill()
     }
   }
-})
-
-// Mesh: a flat grid of lines, pushed outward by a lens that wanders behind it.
-canvas('.mesh', (context, width, height, time) => {
-  const pitch = width > 700 ? width / 48 : width / 20
-  const reach = Math.min(width * 0.3, height * 0.62)
-  const lens = [width * (0.5 + 0.24 * Math.sin(time * 0.35)), height * (0.5 + 0.16 * Math.sin(time * 0.52 + 1))]
-  const place = (x, y) => {
-    const dx = x - lens[0]
-    const dy = y - lens[1]
-    const push = 1.15 * Math.exp((-(dx * dx + dy * dy) / (reach * reach)) * 3.2)
-    context.lineTo(x + dx * push, y + dy * push)
-  }
-  context.strokeStyle = INK
-  context.lineWidth = Math.max(1.5, pitch * 0.11)
-  context.beginPath()
-  for (let x = -pitch * 4 + ((width / 2) % pitch); x < width + pitch * 4; x += pitch) {
-    context.moveTo(x, -80)
-    for (let y = -60; y <= height + 60; y += 8) place(x, y)
-  }
-  for (let y = -pitch * 4 + ((height / 2) % pitch); y < height + pitch * 4; y += pitch) {
-    context.moveTo(-80, y)
-    for (let x = -60; x <= width + 60; x += 8) place(x, y)
-  }
-  context.stroke()
 })
 
 // Pages: small layouts on one grid of four by six. Each block is column, row, width, height and kind:
