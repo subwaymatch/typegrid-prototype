@@ -3,8 +3,7 @@
  */
 
 .weights,
-.towers,
-.rings {
+.towers {
   --gap: 16px;
   column-gap: var(--gap);
 }
@@ -18,29 +17,15 @@
   height: clamp(520px, 58vw, 740px);
 }
 
-.rings {
-  aspect-ratio: 1 / 2.045;
-}
-
-.rooms {
-  height: clamp(420px, 56vw, 860px);
-}
-
 @media (min-width: 768px) {
   .weights,
-  .towers,
-  .rings {
+  .towers {
     --gap: var(--tg-gutter);
   }
 
   .weights {
     aspect-ratio: auto;
     height: calc((100cqw - 3 * var(--gap)) / 4 * 3 + 2 * var(--gap));
-  }
-
-  .rings {
-    aspect-ratio: auto;
-    height: calc((100cqw - var(--gap)) / 2);
   }
 }
 

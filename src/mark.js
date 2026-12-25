@@ -1,7 +1,7 @@
 // Artworks made from the logo: two L shapes on a square of eleven units, four, three and four,
 // with an empty square of three units between them.
 
-import { canvas, INK, RED, TEAL } from './art.js'
+import { canvas, RED, TEAL } from './art.js'
 
 const DEEP_TEAL = '#063f3a'
 const DEEP_RED = '#7c160c'
@@ -23,10 +23,9 @@ const corners = (hole) => {
 // The page's gutter, which the canvas gets as its column gap.
 const gap = (context) => parseFloat(getComputedStyle(context.canvas).columnGap)
 
-function mark(context, x, y, size, hole, colors, quarters = 0) {
+function mark(context, x, y, size, hole, colors) {
   context.save()
   context.translate(x, y)
-  context.rotate((quarters * Math.PI) / 2)
   context.scale(size, size)
   for (const color of colors) {
     context.fillStyle = color
@@ -105,59 +104,3 @@ canvas('.weights', (context, width, height, time) => {
     }
   })
 }
-
-// Rings: the logo drawn in lines, one inside the other. The places where its halves meet move around.
-canvas('.rings', (context, width, height, time) => {
-  const pair = width > 600 ? 2 : 1
-  const gutter = gap(context)
-  const size = (width - gutter * (pair - 1)) / pair
-  const count = 12
-  const line = size / 2 / (count * 1.5 + 1)
-  // A place on a square around 0,0 with sides of 2, from 0 to 4, clockwise from its top left corner.
-  const place = (at) => {
-    const [side, part] = [Math.floor(at) & 3, (at - Math.floor(at)) * 2 - 1]
-    return [[part, -1], [1, part], [-part, 1], [-1, -part]][side]
-  }
-  for (let square = 0; square < 2; square++) {
-    const x = (square % pair) * (size + gutter) + size / 2
-    const y = Math.floor(square / pair) * (size + gutter) + size / 2
-    const colors = square ? [RED, INK] : [TEAL, INK]
-    for (let n = 0; n < count; n++) {
-      const radius = size / 2 - line / 2 - n * line * 1.5
-      const drift = n * 0.16 * Math.sin(time * 0.2 + square * 1.6)
-      const start = 3 + 4 / 11 + drift + 8
-      colors.forEach((color, half) => {
-        const [from, to] = [start + half * 2, start + half * 2 + 2]
-        context.strokeStyle = color
-        context.lineWidth = line
-        context.beginPath()
-        const put = (at) => context.lineTo(...place(at).map((value, axis) => value * radius + (axis ? y : x)))
-        put(from)
-        for (let corner = Math.floor(from) + 1; corner < to; corner++) put(corner)
-        put(to)
-        context.stroke()
-      })
-    }
-  }
-})
-
-// Rooms: the empty square holds another logo, a quarter turn further, and so on without an end.
-canvas('.rooms', (context, width, height, time) => {
-  const dots = context.canvas.width / width
-  // Edges fall on whole pixels, so that no line shows where two rooms of one color meet.
-  const snap = (value) => Math.round(value * dots) / dots
-  const depth = time / 12
-  let size = Math.max(width, height) * (1 / HOLE) ** (depth % 1)
-  for (let room = Math.floor(depth); size > 1; room++) {
-    for (const [half, color] of [TEAL, RED].entries()) {
-      context.fillStyle = color
-      context.beginPath()
-      for (let [x, y] of corners(HOLE)) {
-        for (let turn = 0; turn < (room + half * 2) % 4; turn++) [x, y] = [-y, x]
-        context.lineTo(snap(width / 2 + x * size), snap(height / 2 + y * size))
-      }
-      context.fill()
-    }
-    size *= HOLE
-  }
-})
