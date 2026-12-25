@@ -227,21 +227,3 @@ lettering('.slats', (context, width, height, time) => {
     }
   }
 })
-
-// Promise: a wind of weight passes over three lines.
-lettering('.promise', (context, width, height, time) => {
-  const size = width / 7.14
-  const lines = ['The grid system', 'is an aid, not', 'a guarantee.']
-  context.fillStyle = INK
-  lines.forEach((text, row) => {
-    let at = 0
-    ;[...text].forEach((letter, n) => {
-      const wave = 0.5 + 0.5 * Math.sin((at / width) * 5.2 + row * 0.75 - time * 0.9)
-      context.font = face(size, 100 + Math.round(wave ** 1.4 * 50) * 10)
-      const box = context.measureText(letter)
-      if (!n) at = box.actualBoundingBoxLeft
-      context.fillText(letter, at, size * (0.762 + row * 0.98))
-      at += box.width - 0.045 * size
-    })
-  })
-})
