@@ -1,7 +1,7 @@
 // The Swiss plates, made out of what is in the photographs. Like the others, each one looks
 // for its own element, and can be taken off the page by deleting its section from index.html.
 
-import { canvas, whileNear, INK, PAPER, RED } from './art.js'
+import { canvas, whileNear, INK, RED } from './art.js'
 import ic2000Cab from './assets/trains/ic2000-cab.webp'
 import ic2000Coach from './assets/trains/ic2000-coach.webp'
 import icnEnd from './assets/trains/icn-end.webp'
@@ -97,89 +97,18 @@ function whileSeen(element, step) {
   }
 }
 
-// Timetable: an hour is one column of the page, and a railroad track is a little narrower. The trains between two
-// cities leave at the same minutes of every hour, so their tracks make a lattice. One of them is the 10:02.
-// A run of 58 minutes is drawn as a whole hour, so that every track starts and ends on a column.
+// Timetable: the trains between two cities leave at the same minutes of every hour, so their lines make a
+// lattice from the first hour to the last. One of them is the 10:02. A run of 58 minutes is drawn as an hour.
 {
-  const hours = [...document.querySelectorAll('.timetable__hours span')]
-  // The places on a track are this far apart.
-  const FINE = 4
-  const TIES = 0.8
-  let shape = null
-
-  // The line in the middle of a track, as places that are equally far apart: x, y and the direction.
-  const lay = (across, down, gap) => {
-    const at = (part) => [across * part * part * (3 - 2 * part), down * part]
-    const places = []
-    let far = 0
-    let [x, y] = at(0)
-    for (let n = 1; n <= 800; n++) {
-      const [nextX, nextY] = at(n / 800)
-      const step = Math.hypot(nextX - x, nextY - y)
-      far += step
-      if (far >= gap || !places.length) {
-        places.push([x, y, (nextX - x) / step, (nextY - y) / step])
-        far = 0
-      }
-      ;[x, y] = [nextX, nextY]
-    }
-    places.push([across, down, 0, 1])
-    return places
-  }
-
-  // A track is drawn once, and after that only copied, which is much less work.
-  const picture = (width, height, scale, draw) => {
-    const element = document.createElement('canvas')
-    element.width = Math.ceil(width * scale)
-    element.height = Math.ceil(height * scale)
-    const context = element.getContext('2d')
-    context.scale(scale, scale)
-    draw(context)
-    return { element, width: element.width / scale, height: element.height / scale }
-  }
-
-  const drawTrack = (context, color, { wide, ties, places }) => {
-    const along = (side) => {
-      context.beginPath()
-      for (const [x, y, dx, dy] of places) context.lineTo(x - dy * side, y + dx * side)
-      context.stroke()
-    }
-    context.translate(wide, 0)
-    // Paper around the track, so that it crosses over the one below it.
-    context.strokeStyle = PAPER
-    context.lineWidth = wide * (TIES + 0.24)
-    along(0)
-    context.strokeStyle = color
-    context.lineWidth = wide * 0.13
-    context.beginPath()
-    const pitch = Math.max(2, Math.round((wide * 0.34) / FINE))
-    for (let n = Math.round(pitch / 2); n < places.length; n += pitch) {
-      const [x, y, dx, dy] = places[n]
-      context.moveTo(x - (dy * ties) / 2, y + (dx * ties) / 2)
-      context.lineTo(x + (dy * ties) / 2, y - (dx * ties) / 2)
-    }
-    context.stroke()
-    context.lineWidth = wide * 0.075
-    along(wide * 0.27)
-    along(wide * -0.27)
-  }
-
-  const prepare = (width, height, scale) => {
-    const stops = hours.filter((stop) => stop.offsetParent).map((stop) => [+stop.textContent, stop.offsetLeft])
-    const hour = stops[1][1] - stops[0][1]
-    // The ties are 0.8 of what everything else is measured in.
-    const ties = hours[1].getBoundingClientRect().width
-    const wide = ties / TIES
-    const plan = { width, height, scale, stops, wide, ties, places: lay(hour, height, FINE) }
-    plan.tracks = [INK, RED].map((color) =>
-      picture(hour + wide * 2, height, scale, (context) => drawTrack(context, color, plan)),
-    )
-    return plan
-  }
-
   // Each car is a picture that points to the right, 112 wide, with an edge of paper of 6 around it.
-  const WIDE = 112
-  const EDGE = 6
+  const [WIDE, EDGE] = [112, 6]
+  // Three trains of the Swiss railroads: the Twindexx, which runs as the IC 3 from Basel to Zürich like the 10:02,
+  // a Re 460 with double-deck coaches, and the tilting ICN. The last car comes first, and points backward.
+  const trains = [
+    [twindexxEnd, twindexxMiddle, twindexxEnd],
+    [ic2000Cab, ic2000Coach, re460],
+    [icnEnd, icnMiddle, icnEnd],
+  ]
   const load = async (source) => {
     const image = new Image()
     image.src = source
@@ -188,80 +117,63 @@ function whileSeen(element, step) {
   }
 
   const paint = (trains) => (context, width, height, time) => {
-    const scale = context.getTransform().a
-    if (shape?.width !== width || shape.height !== height || shape.scale !== scale) {
-      shape = prepare(width, height, scale)
-    }
-    const { stops, wide, ties, places, tracks } = shape
+    const row = context.canvas.parentElement.querySelector('.timetable__hours')
+    const stops = [...row.children].filter((stop) => stop.offsetParent).map((stop) => +stop.textContent)
+    const [first, last] = [stops[0], stops.at(-1)]
+    const hour = row.offsetWidth / (last - first)
+    const wide = Math.min(44, hour * 0.48)
+    const thin = width > 700 ? 2 : 1.5
 
-    // Where a train is on the track, and a little before and after it.
-    const place = (far) => {
-      const n = Math.round(far / FINE)
-      if (n < 0) return [0, far]
-      if (n >= places.length) return [places.at(-1)[0], height + far - (places.length - 1) * FINE]
-      return places[n]
-    }
-
-    const run = (x, up, red, train, front) => {
+    // Along the line from Basel at the top to Zürich at the bottom, or the other way.
+    const follow = (from, up, draw) => {
       context.save()
-      context.translate(x + ties / 2, up ? height : 0)
-      if (up) context.scale(1, -1)
-      const track = tracks[+red]
-      context.drawImage(track.element, -wide, 0, track.width, track.height)
-      // The train: three cars from the last to the first. Each one is straight, and turned by its two bogies.
-      const size = (wide * 0.58) / WIDE
-      const gap = wide * 0.05
-      const cars = train.map((image) => ({ image, long: (image.width - EDGE * 2) * size }))
-      const whole = cars.reduce((sum, { long }) => sum + long + gap, 0)
-      let far = front * (height * 1.03 + whole) - whole
-      let end = null
-      cars.forEach(({ image, long }, n) => {
-        const back = place(far + long * 0.18)
-        const ahead = place(far + long * 0.82)
-        const [x, y] = [(back[0] + ahead[0]) / 2, (back[1] + ahead[1]) / 2]
-        const way = Math.atan2(ahead[1] - back[1], ahead[0] - back[0])
-        const [dx, dy] = [(Math.cos(way) * long) / 2, (Math.sin(way) * long) / 2]
-        context.save()
-        context.translate(x, y)
-        context.rotate(way)
-        context.scale(size, size)
-        // The last car is the first one the other way round.
-        if (n === 0) context.scale(-1, 1)
-        context.drawImage(image, -image.width / 2, -image.height / 2)
-        context.restore()
-        // The passage between this car and the one behind it.
-        if (end) {
-          context.strokeStyle = '#3a3d3f'
-          context.lineWidth = wide * 0.36
-          context.beginPath()
-          context.moveTo(...end)
-          context.lineTo(x - dx, y - dy)
-          context.stroke()
-        }
-        end = [x + dx, y + dy]
-        far += long + gap
-      })
+      context.translate(row.offsetLeft + (from - first) * hour, up ? height : 0)
+      context.rotate(Math.atan2(up ? -height : height, hour))
+      draw(Math.hypot(hour, height))
       context.restore()
     }
+    const line = (from, up, color, thick) =>
+      follow(from, up, (long) => {
+        context.fillStyle = color
+        context.fillRect(-thick, -thick / 2, long + thick * 2, thick)
+      })
+    const drive = (from, up, train, part) =>
+      follow(from, up, (long) => {
+        const size = wide / WIDE
+        const gap = wide * 0.08
+        const cars = train.map((image) => (image.width - EDGE * 2) * size)
+        const whole = cars.reduce((sum, car) => sum + car + gap, -gap)
+        let x = part * (long + whole + wide * 2) - whole - wide
+        cars.forEach((car, n) => {
+          const image = train[n]
+          context.save()
+          context.translate(x + car / 2, 0)
+          context.scale(n ? size : -size, size)
+          context.drawImage(image, -image.width / 2, -image.height / 2)
+          context.restore()
+          // The passage to the car behind it.
+          if (n) {
+            context.fillStyle = '#3a3d3f'
+            context.fillRect(x - gap, -wide * 0.3, gap, wide * 0.6)
+          }
+          x += car + gap
+        })
+      })
 
-    // Every track goes over one neighbor and under the other, and the red one over both.
-    const runs = stops.slice(0, -1).flatMap(([from, x]) => [[from, x, false], [from, x, true]])
-    const isRed = ([from, , up]) => from === 10 && !up
-    const isOver = ([from, , up]) => isRed([from, 0, up]) || (from % 2 === 0) !== up
-    for (const one of runs.sort((a, b) => isOver(a) - isOver(b) || isRed(a) - isRed(b))) {
-      const [from, x, up] = one
-      const train = trains[isRed(one) ? 0 : (from + up) % 3]
-      run(x, up, isRed(one), train, ((time * 0.045 + from * 0.618 + up * 0.37) % 1) * 1.35)
+    const departures = Array.from({ length: last - first }, (_, n) => first + n)
+    for (const from of departures) {
+      line(from, true, INK, thin)
+      if (from !== 10) line(from, false, INK, thin)
+    }
+    line(10, false, RED, thin * 2)
+    // The two lines of an hour cross halfway, so a train sets out on one when the train on the other is gone. From
+    // one hour to the next, the start moves by so much that the trains never touch where two lines meet.
+    for (const from of departures) {
+      const turn = (time * 0.035 + from * 0.691) % 1
+      drive(from, turn >= 0.5, trains[(from + 2) % 3], (turn * 2) % 1)
     }
   }
 
-  // Three trains of the Swiss railroads: the Twindexx, which runs as the IC 3 from Basel to Zürich like the 10:02,
-  // a Re 460 with double-deck coaches, and the tilting ICN.
-  const trains = [
-    [twindexxEnd, twindexxMiddle, twindexxEnd],
-    [ic2000Cab, ic2000Coach, re460],
-    [icnEnd, icnMiddle, icnEnd],
-  ]
   Promise.all(trains.map((cars) => Promise.all(cars.map(load)))).then((loaded) =>
     canvas('.timetable canvas', paint(loaded)),
   )
