@@ -752,7 +752,7 @@ figcaption {
   margin-top: clamp(56px, 6vw, 88px);
 }
 
-.chapter__text p + p {
+.chapter p + p {
   margin-top: var(--line);
 }
 
@@ -764,9 +764,13 @@ figcaption {
   text-wrap: balance;
 }
 
-/* More photographs of the chapter above. In a row of their own, so that its text, which stays in sight, stops there. */
+/* The captions of the photographs keep their own distance. */
 .chapter--photos {
   row-gap: 48px;
+}
+
+/* More photographs of the chapter above. In a row of their own, so that its text, which stays in sight, stops there. */
+.chapter--more {
   margin-top: 48px;
 }
 
