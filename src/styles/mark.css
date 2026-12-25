@@ -1,0 +1,51 @@
+/*
+ * Artworks made from the logo, at the end of the page. They are drawn in src/mark.js.
+ */
+
+.weights,
+.towers,
+.rings {
+  --gap: 16px;
+  column-gap: var(--gap);
+}
+
+/* Twelve logos: three, four or six in a row. */
+.weights {
+  aspect-ratio: 3 / 4.1;
+}
+
+.towers {
+  height: clamp(520px, 58vw, 740px);
+}
+
+.rings {
+  aspect-ratio: 1 / 2.045;
+}
+
+.rooms {
+  height: clamp(420px, 56vw, 860px);
+}
+
+@media (min-width: 768px) {
+  .weights,
+  .towers,
+  .rings {
+    --gap: var(--tg-gutter);
+  }
+
+  .weights {
+    aspect-ratio: auto;
+    height: calc((100cqw - 3 * var(--gap)) / 4 * 3 + 2 * var(--gap));
+  }
+
+  .rings {
+    aspect-ratio: auto;
+    height: calc((100cqw - var(--gap)) / 2);
+  }
+}
+
+@media (min-width: 1000px) {
+  .weights {
+    height: calc((100cqw - 5 * var(--gap)) / 6 * 2 + var(--gap));
+  }
+}

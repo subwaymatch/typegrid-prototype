@@ -5,9 +5,11 @@ import './styles/art.css'
 import './styles/type.css'
 import './styles/paper.css'
 import './styles/swiss.css'
+import './styles/mark.css'
 import './art.js'
 import './type.js'
 import './swiss.js'
+import './mark.js'
 
 // The page's own twelve columns, laid over everything on it.
 const overlay = document.createElement('div')

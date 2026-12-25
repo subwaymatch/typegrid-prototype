@@ -26,6 +26,9 @@ desktop those bars are the page's real columns. Everything after it divides the 
   through twelve columns, arrows that turn to a red square, a day of trains, six street posters, the 26
   cantons in the order they joined, and a façade whose windows spell Basel and Zürich.
   They are in `src/swiss.js` and `src/styles/swiss.css`.
+- **Four artworks made from the logo**, at the end of the page: the logo at twelve weights, towers with every
+  floor turned a little further than the last, rings of lines, and logos inside logos without an end. They
+  are in `src/mark.js` and `src/styles/mark.css`.
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colors:
@@ -57,7 +60,7 @@ A message is the short line that opens a section. It gets the class `message`: 3
 - Every bar is a CSS gradient. The bars part as they scroll in (CSS scroll-driven animation)
   and then keep drifting slowly. Every section moves a little on its own, and stops while it is off the
   screen. With reduced motion, everything is still.
-- Inter (variable), self-hosted through Fontsource, in weights 400 and 600.
+- Inter (variable), self-hosted through Fontsource, in weights 400, 500 and 600.
 - The photographs in `src/assets/` are the original 2013 Behance images, cropped and graded to
   black and white with only the teal and red on the screens left in color. A name and an
   email address visible in one of them were painted out.
