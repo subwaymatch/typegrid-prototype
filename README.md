@@ -18,8 +18,10 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **A short history of the grid system**, from ruled manuscripts to CSS Grid, with every figure drawn to
   its real proportions, and the CSS grid libraries of 2007 to 2013 with their logos.
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place
-  and a line about it. Red is kept for a poster, an arrow and the fire station's letters, and the ticket
-  machine keeps its own colors. Those three are AVIF files, because WebP blurs the edges of a color.
+  and a line about it. Red is kept for a poster, an arrow and the fire station's letters. The ticket
+  machine keeps its own colors, and the children's hospital is in full color, because its bands are what
+  the line is about. The hospital and the three with red are AVIF files, because WebP blurs the edges of a
+  color.
 - **After the photographs:** six plates made from what is in them, all in black, white and red: a street
   through twelve columns, arrows that turn to a red square, a day of trains, six street posters, the 26
   cantons in the order they joined, and a façade whose windows spell Basel and Zürich.
