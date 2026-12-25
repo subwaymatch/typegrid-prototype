@@ -1147,11 +1147,11 @@
         <div class="row prints">
           <!-- Loud -->
           <svg class="print sleeve sleeve--loud col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Loud" data-art>
-            <rect class="red" width="260" height="260" />
-            <text class="huge paper beats" style="--i: 0; transform-origin: 22.9px 130px" x="13.8" y="141.1" font-size="30.5">L</text>
-            <text class="huge paper beats" style="--i: 1; transform-origin: 51.8px 130px" x="29.6" y="151.0" font-size="57.9">O</text>
-            <text class="huge paper beats" style="--i: 2; transform-origin: 108.7px 130px" x="68.3" y="170.0" font-size="109.9">U</text>
-            <text class="huge paper beats" style="--i: 3; transform-origin: 213.5px 130px" x="135.7" y="206.0" font-size="208.9">D</text>
+            <rect class="sheet-fill" width="260" height="260" />
+            <text class="huge beats" style="--i: 0; transform-origin: 22.9px 130px" x="13.8" y="141.1" font-size="30.5">L</text>
+            <text class="huge beats" style="--i: 1; transform-origin: 51.8px 130px" x="29.6" y="151.0" font-size="57.9">O</text>
+            <text class="huge beats" style="--i: 2; transform-origin: 108.7px 130px" x="68.3" y="170.0" font-size="109.9">U</text>
+            <text class="huge red beats" style="--i: 3; transform-origin: 213.5px 130px" x="135.7" y="206.0" font-size="208.9">D</text>
           </svg>
           <!-- Quiet -->
           <svg class="print sleeve sleeve--quiet col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Quiet" data-art>
@@ -1161,8 +1161,8 @@
           </svg>
           <!-- Slow -->
           <svg class="print sleeve sleeve--slow col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Slow" data-art>
-            <rect class="teal" width="260" height="260" />
-            <circle class="paper crosses" cx="130" cy="112" r="78" />
+            <rect class="sheet-fill" width="260" height="260" />
+            <circle class="teal crosses" cx="130" cy="112" r="78" />
             <text x="16" y="244">Slow</text>
           </svg>
           <!-- Fast -->
@@ -1182,23 +1182,24 @@
           </svg>
           <!-- 45 -->
           <svg class="print sleeve sleeve--45 col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: 45" data-art>
-            <rect class="pale" width="260" height="260" />
+            <rect class="gray-fill" width="260" height="260" />
             <g transform="rotate(-45 130 130)"><g class="rolls"><text class="huge" x="14" y="198" font-size="190">45</text></g></g>
           </svg>
           <!-- Side A -->
           <svg class="print sleeve sleeve--a col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Side A" data-art>
             <rect class="sheet-fill" width="260" height="260" />
-            <rect class="red" width="130" height="260" />
+            <rect class="ink-fill" width="130" height="260" />
             <clipPath id="side-a"><rect width="130" height="260" /></clipPath>
-            <text class="huge red" x="130" y="226" font-size="262" text-anchor="middle">A</text>
+            <text class="huge" x="130" y="226" font-size="262" text-anchor="middle">A</text>
             <g clip-path="url(#side-a)"><text class="huge paper" x="130" y="226" font-size="262" text-anchor="middle">A</text></g>
           </svg>
           <!-- Side B -->
           <svg class="print sleeve sleeve--b col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Side B" data-art>
             <rect class="sheet-fill" width="260" height="260" />
-            <rect class="teal" y="130" width="260" height="130" />
+            <rect class="gray-fill" y="130" width="260" height="130" />
+            <clipPath id="side-b-above"><rect width="260" height="130" /></clipPath>
             <clipPath id="side-b"><rect y="130" width="260" height="130" /></clipPath>
-            <text class="huge teal" x="130" y="226" font-size="262" text-anchor="middle">B</text>
+            <g clip-path="url(#side-b-above)"><text class="huge" x="130" y="226" font-size="262" text-anchor="middle">B</text></g>
             <g clip-path="url(#side-b)"><text class="huge paper" x="130" y="226" font-size="262" text-anchor="middle">B</text></g>
           </svg>
           <!-- Duet -->
@@ -1227,25 +1228,25 @@
           </svg>
           <!-- Off beat -->
           <svg class="print sleeve sleeve--beat col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Off beat" data-art>
-            <rect class="red" width="260" height="260" />
+            <rect class="sheet-fill" width="260" height="260" />
             <rect class="ink-fill" x="16" y="16" width="32" height="32" /> <rect class="ink-fill" x="65" y="16" width="32" height="32" /> <rect class="ink-fill" x="114" y="16" width="32" height="32" /> <rect class="ink-fill" x="163" y="16" width="32" height="32" /> <rect class="ink-fill" x="212" y="16" width="32" height="32" />
-            <rect class="ink-fill" x="16" y="65" width="32" height="32" /> <rect class="ink-fill" x="65" y="65" width="32" height="32" /> <rect class="ink-fill" x="114" y="65" width="32" height="32" /> <rect class="paper off" x="163" y="65" width="32" height="32" /> <rect class="ink-fill" x="212" y="65" width="32" height="32" />
+            <rect class="ink-fill" x="16" y="65" width="32" height="32" /> <rect class="ink-fill" x="65" y="65" width="32" height="32" /> <rect class="ink-fill" x="114" y="65" width="32" height="32" /> <rect class="red off" x="163" y="65" width="32" height="32" /> <rect class="ink-fill" x="212" y="65" width="32" height="32" />
             <rect class="ink-fill" x="16" y="114" width="32" height="32" /> <rect class="ink-fill" x="65" y="114" width="32" height="32" /> <rect class="ink-fill" x="114" y="114" width="32" height="32" /> <rect class="ink-fill" x="163" y="114" width="32" height="32" /> <rect class="ink-fill" x="212" y="114" width="32" height="32" />
             <rect class="ink-fill" x="16" y="163" width="32" height="32" /> <rect class="ink-fill" x="65" y="163" width="32" height="32" /> <rect class="ink-fill" x="114" y="163" width="32" height="32" /> <rect class="ink-fill" x="163" y="163" width="32" height="32" /> <rect class="ink-fill" x="212" y="163" width="32" height="32" />
             <text x="16" y="244">Off beat</text>
           </svg>
           <!-- Fade out -->
           <svg class="print sleeve sleeve--fade col-3 tablet-3 mobile-6" viewBox="0 0 260 260" role="img" aria-label="Record sleeve: Fade out" data-art>
-            <rect class="teal" width="260" height="260" />
-            <rect class="ink-fill fades" style="--i: 0" x="16" y="16" width="228" height="17.8" />
-            <rect class="ink-fill fades" style="--i: 1" x="16" y="38" width="228" height="15.6" />
-            <rect class="ink-fill fades" style="--i: 2" x="16" y="60" width="228" height="13.4" />
-            <rect class="ink-fill fades" style="--i: 3" x="16" y="82" width="228" height="11.3" />
-            <rect class="ink-fill fades" style="--i: 4" x="16" y="104" width="228" height="9.2" />
-            <rect class="ink-fill fades" style="--i: 5" x="16" y="126" width="228" height="7.2" />
-            <rect class="ink-fill fades" style="--i: 6" x="16" y="148" width="228" height="5.3" />
-            <rect class="ink-fill fades" style="--i: 7" x="16" y="170" width="228" height="3.6" />
-            <rect class="ink-fill fades" style="--i: 8" x="16" y="192" width="228" height="2.0" />
+            <rect class="sheet-fill" width="260" height="260" />
+            <rect class="teal fades" style="--i: 0" x="16" y="16" width="228" height="17.8" />
+            <rect class="teal fades" style="--i: 1" x="16" y="38" width="228" height="15.6" />
+            <rect class="teal fades" style="--i: 2" x="16" y="60" width="228" height="13.4" />
+            <rect class="teal fades" style="--i: 3" x="16" y="82" width="228" height="11.3" />
+            <rect class="teal fades" style="--i: 4" x="16" y="104" width="228" height="9.2" />
+            <rect class="teal fades" style="--i: 5" x="16" y="126" width="228" height="7.2" />
+            <rect class="teal fades" style="--i: 6" x="16" y="148" width="228" height="5.3" />
+            <rect class="teal fades" style="--i: 7" x="16" y="170" width="228" height="3.6" />
+            <rect class="teal fades" style="--i: 8" x="16" y="192" width="228" height="2.0" />
             <text x="16" y="244">Fade out</text>
           </svg>
         </div>

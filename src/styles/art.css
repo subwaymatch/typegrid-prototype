@@ -287,6 +287,10 @@
   fill: #f3f3f3;
 }
 
+:is(.print, .page) .gray-fill {
+  fill: #d9d9d9;
+}
+
 .print .paper-line {
   fill: none;
   stroke: var(--paper);
