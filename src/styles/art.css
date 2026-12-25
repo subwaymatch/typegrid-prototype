@@ -44,7 +44,7 @@
 /* Halftone --------------------------------------------------------------------------- */
 
 .halftone {
-  aspect-ratio: 1160 / 640;
+  aspect-ratio: 1160 / 920;
 }
 
 /* Needles ----------------------------------------------------------------------------- */
@@ -124,94 +124,35 @@
   aspect-ratio: 1160 / 700;
 }
 
-.studs {
-  aspect-ratio: 12 / 7;
-}
-
-.facets {
-  aspect-ratio: 1160 / 700;
-}
-
-.ribbons {
-  aspect-ratio: 1160 / 760;
-}
-
 .ridges {
   aspect-ratio: 1160 / 690;
 }
 
-/* Morph and phases --------------------------------------------------------------------------------- */
+/* Morph and weight --------------------------------------------------------------------------------- */
 
+/* No ground, so no row may be cut: seven whole rows, each as tall as a column and a gutter are wide. */
 .morph,
-.stretch,
-.turn,
-.hollow,
 .weight {
-  height: clamp(360px, 48vw, 760px);
-  background: var(--pale-red);
+  height: 360px;
 }
 
-.stretch {
-  background: var(--pale-teal);
+@media (min-width: 1000px) {
+  .morph,
+  .weight {
+    height: 560px;
+  }
 }
 
-.turn {
-  background: var(--ink);
-}
-
-.hollow {
-  background: var(--red);
-}
-
-.weight {
-  background: #f3f3f3;
-}
-
-.phases {
-  height: clamp(360px, 44vw, 700px);
-  background: var(--ink);
+@media (min-width: 1280px) {
+  .morph,
+  .weight {
+    height: 700px;
+  }
 }
 
 /* Halves ------------------------------------------------------------------------------------------- */
 
 /* Eight rows of half circles, six to a row. Each row repeats after three, so three moves close the loop. */
-.halves {
-  --d: calc(100cqw / 6);
-  height: calc(var(--d) * 4);
-  overflow: clip;
-}
-
-.halves i {
-  --edge: 50%;
-  --half: calc(var(--d) / 2);
-  position: absolute;
-  top: calc(var(--n) * var(--half));
-  left: 0;
-  width: calc(100cqw + var(--d) * 3);
-  height: calc(var(--half) + 1px);
-  background:
-    radial-gradient(circle at var(--half) var(--edge), var(--a) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) 0 0,
-    radial-gradient(circle at var(--half) var(--edge), var(--b) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) var(--d) 0,
-    radial-gradient(circle at var(--half) var(--edge), var(--e) calc(var(--half) - 0.5px), transparent calc(var(--half) + 0.5px)) calc(var(--d) * 2) 0;
-  /* Twice the row's height, so that no edge of the drawing falls on an edge of the row. */
-  background-size: calc(var(--d) * 3) 200%;
-  background-repeat: repeat-x;
-  --a: var(--red);
-  --b: var(--teal);
-  --e: var(--ink);
-}
-
-.halves i:nth-child(even) {
-  --edge: 0%;
-}
-
-.halves i:nth-child(4n + 3),
-.halves i:nth-child(4n) {
-  --a: var(--ink);
-  --b: var(--pale-red);
-  --e: var(--red);
-}
-
 /* Orbit --------------------------------------------------------------------------------------------- */
 
 .orbit {
@@ -220,10 +161,6 @@
 
 .orbit text {
   fill: var(--ink);
-}
-
-.orbit g:nth-of-type(3n + 2) text {
-  fill: var(--red);
   font-weight: 600;
 }
 
@@ -362,7 +299,7 @@
 
   .print--stairs .reaches {
     transform-box: fill-box;
-    transform-origin: 0 50%;
+    transform-origin: 50% 100%;
     animation: reach 3.6s ease-in-out calc(var(--n) * -0.45s) infinite alternate;
   }
 
@@ -400,18 +337,9 @@
     animation: slide 7s ease-in-out calc(var(--i) * -3.1s) infinite alternate;
   }
 
-  .print--dots .dots {
-    transform-box: fill-box;
-    transform-origin: 50% 50%;
-    animation: pulse 3s ease-in-out calc(var(--i) * -0.22s) infinite alternate;
-  }
-
-  .halves i {
-    animation: halves 16s cubic-bezier(0.7, 0, 0.3, 1) calc(var(--n) * 0.12s - 1s) infinite;
-  }
-
-  .halves i:nth-child(even) {
-    animation-direction: reverse;
+  .print--year .looks {
+    --drift: 74px;
+    animation: drift 9s ease-in-out infinite alternate;
   }
 
   .orbit g {
@@ -435,6 +363,12 @@
 }
 
 /* Three moves of one line each. The rests are symmetrical, so tapes running both ways stop together. */
+@keyframes slide {
+  to {
+    transform: translateX(var(--by));
+  }
+}
+
 @keyframes light-red {
   0%,
   26%,
@@ -451,7 +385,7 @@
 /* A quarter of a step longer, whatever the length of the bar. */
 @keyframes reach {
   to {
-    transform: scaleX(calc(1 + 0.25 / var(--n)));
+    transform: scaleY(calc(1 + 0.25 / var(--n)));
   }
 }
 
@@ -485,24 +419,3 @@
   }
 }
 
-@keyframes halves {
-  0%,
-  9% {
-    transform: translateX(0);
-  }
-
-  24.3%,
-  42.3% {
-    transform: translateX(calc(var(--d) * -1));
-  }
-
-  57.7%,
-  75.7% {
-    transform: translateX(calc(var(--d) * -2));
-  }
-
-  91%,
-  100% {
-    transform: translateX(calc(var(--d) * -3));
-  }
-}

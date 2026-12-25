@@ -147,35 +147,53 @@ canvas('.fold', (context, width, height, time) => {
 })
 
 // Halftone: two screens of dots at the angles a press would use, each following its own soft light.
-canvas('.halftone', (context, width, height, time) => {
-  const pitch = Math.max(8, width / 78)
-  const reach = Math.hypot(width, height) / 2 + pitch
-  const spread = width * 0.24
-  context.globalCompositeOperation = 'multiply'
+// Dots are filled a line at a time, far quicker than one large shape, and the second screen on a sheet of its own.
+{
+  const sheet = document.createElement('canvas')
+  const ink = sheet.getContext('2d')
+  canvas('.halftone', (context, width, height, time) => {
+    const pitch = Math.max(8, width / 78)
+    const reach = Math.hypot(width, height) / 2 + pitch
+    const spread = width * 0.24
+    const scale = context.canvas.width / width
+    if (sheet.width !== context.canvas.width || sheet.height !== context.canvas.height) {
+      sheet.width = context.canvas.width
+      sheet.height = context.canvas.height
+    }
+    ink.setTransform(scale, 0, 0, scale, 0, 0)
+    ink.clearRect(0, 0, width, height)
 
-  const screen = (colour, angle, x, y) => {
-    const cos = Math.cos(angle)
-    const sin = Math.sin(angle)
-    context.beginPath()
-    for (let u = -reach; u < reach; u += pitch) {
-      for (let v = -reach; v < reach; v += pitch) {
-        const px = width / 2 + u * cos - v * sin
-        const py = height / 2 + u * sin + v * cos
-        if (px < -pitch || py < -pitch || px > width + pitch || py > height + pitch) continue
-        const distance = Math.hypot(px - x, py - y) / spread
-        const radius = pitch * 0.74 * Math.exp(-distance * distance * 0.75)
-        if (radius < 0.5) continue
-        context.moveTo(px + radius, py)
-        context.arc(px, py, radius, 0, Math.PI * 2)
+    const screen = (ink, colour, angle, x, y) => {
+      const cos = Math.cos(angle)
+      const sin = Math.sin(angle)
+      ink.fillStyle = colour
+      for (let u = -reach; u < reach; u += pitch) {
+        ink.beginPath()
+        for (let v = -reach; v < reach; v += pitch) {
+          const px = width / 2 + u * cos - v * sin
+          const py = height / 2 + u * sin + v * cos
+          if (px < -pitch || py < -pitch || px > width + pitch || py > height + pitch) continue
+          const distance = Math.hypot(px - x, py - y) / spread
+          const radius = pitch * 0.74 * Math.exp(-distance * distance * 0.75)
+          if (radius < 0.5) continue
+          // Under two dots of the screen itself, nobody can tell a square from a circle.
+          if (radius * scale < 1.7) {
+            ink.rect(px - radius * 0.886, py - radius * 0.886, radius * 1.772, radius * 1.772)
+            continue
+          }
+          ink.moveTo(px + radius, py)
+          ink.arc(px, py, radius, 0, Math.PI * 2)
+        }
+        ink.fill()
       }
     }
-    context.fillStyle = colour
-    context.fill()
-  }
 
-  screen(RED, Math.PI / 12, width * (0.35 + 0.1 * Math.sin(time * 0.41)), height * (0.46 + 0.2 * Math.cos(time * 0.33)))
-  screen(TEAL, (Math.PI * 5) / 12, width * (0.65 + 0.1 * Math.sin(time * 0.37 + 2)), height * (0.54 + 0.2 * Math.cos(time * 0.29 + 1)))
-})
+    screen(context, RED, Math.PI / 12, width * (0.35 + 0.1 * Math.sin(time * 0.41)), height * (0.47 + 0.13 * Math.cos(time * 0.33)))
+    screen(ink, TEAL, (Math.PI * 5) / 12, width * (0.65 + 0.1 * Math.sin(time * 0.37 + 2)), height * (0.53 + 0.13 * Math.cos(time * 0.29 + 1)))
+    context.globalCompositeOperation = 'multiply'
+    context.drawImage(sheet, 0, 0, width, height)
+  })
+}
 
 // Needles: every line turns to face the pointer, or a slow wandering point when there is none.
 {
@@ -358,13 +376,13 @@ canvas('.loose', (context, width, height, time) => {
   }
 }
 
-// Five plates share one lattice, a cell for every column of the page and more on both sides,
+// Two plates share one lattice, a cell for every column of the page and more on both sides,
 // and hand each cell's middle to the drawing together with a wave that rises and falls between 0 and 1.
 function lattice(selector, colour, wave, draw) {
   canvas(selector, (context, width, height, time) => {
     const { step, left } = pageColumns(context, width)
     const first = -Math.ceil(left / step)
-    const rows = Math.ceil(height / step) + 1
+    const rows = Math.floor(height / step + 0.01)
     const top = (height - rows * step) / 2
     context.fillStyle = colour
     context.beginPath()
@@ -386,50 +404,6 @@ lattice(
   (context, x, y, step, rise) => {
     const side = step * (0.2 + 0.72 * rise)
     context.roundRect(x - side / 2, y - side / 2, side, side, (side / 2) * (1 - rise ** 2))
-  },
-)
-
-// Stretch: the dots grow sideways only, until they touch and a row becomes a line.
-lattice(
-  '.stretch',
-  TEAL,
-  (column, row, time) => column * 0.42 + Math.sin(row * 0.8) * 1.5 - time * 0.8,
-  (context, x, y, step, rise) => {
-    const wide = step * (0.24 + 1.1 * rise)
-    const tall = step * 0.24
-    context.roundRect(x - wide / 2, y - tall / 2, wide, tall, tall / 2)
-  },
-)
-
-// Turn: squares on their points that come round to stand on their sides as they grow.
-lattice(
-  '.turn',
-  PAPER,
-  (column, row, time) => (column + row) * 0.45 - time * 0.8,
-  (context, x, y, step, rise) => {
-    const reach = (step * (0.16 + 0.78 * rise)) / Math.SQRT2
-    const angle = (rise * Math.PI) / 4
-    for (let corner = 0; corner < 4; corner++) {
-      const at = angle + (corner * Math.PI) / 2
-      context[corner ? 'lineTo' : 'moveTo'](x + Math.cos(at) * reach, y + Math.sin(at) * reach)
-    }
-    context.closePath()
-  },
-)
-
-// Hollow: the discs keep their size and open from the middle.
-lattice(
-  '.hollow',
-  PAPER,
-  (column, row, time) => Math.hypot(column - 8.5, row * 1.2) * 0.55 - time * 0.8,
-  (context, x, y, step, rise) => {
-    const outer = step * 0.44
-    const inner = outer * Math.max(0, rise * 1.04 - 0.1)
-    context.moveTo(x + outer, y)
-    context.arc(x, y, outer, 0, Math.PI * 2)
-    context.moveTo(x + inner, y)
-    context.arc(x, y, inner, 0, Math.PI * 2, true)
-    context.closePath()
   },
 )
 
@@ -455,9 +429,14 @@ lattice(
     const far = turn - side
     return [[far, 0], [1, far], [1 - far, 1], [0, 1 - far]][side]
   }
-  // Each place is tied to a multiple of itself, and that much further on.
-  const tie = (count, times, further, start = 0) =>
-    Array.from({ length: count }, (_, n) => [place(n / count + start), place((n / count) * times + further + start)])
+  // Each place is tied to the one that much further on.
+  const tie = (count, further) => Array.from({ length: count }, (_, n) => [place(n / count), place(n / count + further)])
+  // One corner's strings, and the same in the other three.
+  const quarters = (count, sway, string) =>
+    Array.from({ length: count / 4 + 1 }, (_, n) => (4 * n) / count).flatMap((part) => {
+      const [from, to] = string((1 - part) / 2, part ** (1 + sway * 0.14) / 2)
+      return [[0, 0], [1, 0], [0, 1], [1, 1]].map((flip) => [from, to].map((end) => end.map((at, axis) => (flip[axis] ? 1 - at : at))))
+    })
   const frames = [
     (count, sway) => {
       const bend = 1 + sway * 0.16
@@ -466,8 +445,10 @@ lattice(
         [[1, 1 - far], [1 - far ** bend, 0]],
       ])
     },
-    (count, sway) => tie(count * 2, 2, sway * 0.02, 0.125),
-    (count, sway) => tie(count * 2, 3, sway * 0.02),
+    // All four corners, half a side each, leave a circle.
+    (count, sway) => quarters(count, sway, (near, far) => [[0, near], [far, 0]]),
+    // The same strings, tied to the two middle lines instead of the sides, make a star.
+    (count, sway) => quarters(count, sway, (near, far) => [[0.5, near], [far, 0.5]]),
     (count, sway) => {
       const lines = []
       let square = [[0, 0], [1, 0], [1, 1], [0, 1]]
@@ -478,8 +459,9 @@ lattice(
       }
       return lines
     },
-    (count, sway) => tie(count * 1.5, 1, 0.375 + sway * 0.022),
-    (count, sway) => tie(count * 2, 5, sway * 0.025, 0.125),
+    (count, sway) => tie(count * 1.5, 0.375 + sway * 0.022),
+    // Every string from the upper side crosses the middle, so an hourglass appears.
+    (count, sway) => Array.from({ length: count / 2 + 1 }, (_, n) => (2 * n) / count).map((far) => [[far, 0], [0.5 - (far - 0.5) * (0.8 + sway * 0.2), 1]]),
   ]
   canvas('.strings', (context, width, height, time) => {
     const across = width > height ? 3 : 2
@@ -504,34 +486,6 @@ lattice(
     })
   })
 }
-
-// Phases: a lit disc in every column, a twelfth of a cycle further on than its neighbour.
-canvas('.phases', (context, width, height, time) => {
-  const { step, left } = pageColumns(context, width)
-  const first = -Math.ceil(left / step)
-  const rows = Math.max(1, Math.floor(height / step - 0.5))
-  const top = (height - rows * step) / 2
-  const radius = step * 0.36
-  for (let row = 0; row < rows; row++) {
-    for (let column = first; column < 12 - first; column++) {
-      const phase = ((((column + row * 1.5) / 12 - time * 0.045) % 1) + 1) % 1
-      const edge = Math.cos(phase * Math.PI * 2)
-      context.save()
-      context.translate(left + (column + 0.5) * step, top + (row + 0.5) * step)
-      context.fillStyle = '#262626'
-      context.beginPath()
-      context.arc(0, 0, radius, 0, Math.PI * 2)
-      context.fill()
-      if (phase > 0.5) context.scale(-1, 1)
-      context.fillStyle = (row + 1) % 3 ? PAPER : RED
-      context.beginPath()
-      context.arc(0, 0, radius, -Math.PI / 2, Math.PI / 2)
-      context.ellipse(0, 0, radius * Math.abs(edge), radius, 0, Math.PI / 2, -Math.PI / 2, edge > 0)
-      context.fill()
-      context.restore()
-    }
-  }
-})
 
 // Orbit: the name repeated around twelve circles, as many times as each has room for.
 {
@@ -579,80 +533,6 @@ canvas('.pleats', (context, width, height, time) => {
       context.lineWidth = 0.6
       context.fill()
       context.stroke()
-    }
-  }
-})
-
-// Fills a shape and closes the hairline between it and its neighbours.
-function facet(context, colour, points) {
-  context.beginPath()
-  for (const point of points) context.lineTo(...point)
-  context.closePath()
-  context.fillStyle = context.strokeStyle = colour
-  context.lineWidth = 0.6
-  context.fill()
-  context.stroke()
-}
-
-// Studs: a square for every column, folded into four triangles whose tip follows a wave.
-canvas('.studs', (context, width, height, time) => {
-  const side = width / 12
-  for (let row = 0; row < 7; row++) {
-    for (let column = 0; column < 12; column++) {
-      const [x, y] = [column * side, row * side]
-      const turn = time * 0.7 - column * 0.45 - row * 0.3
-      const tip = [x + side * (0.5 + 0.36 * Math.cos(turn)), y + side * (0.5 + 0.36 * Math.sin(turn))]
-      const corners = [[x, y], [x + side, y], [x + side, y + side], [x, y + side]]
-      ;[PALE_RED, PALE_TEAL, TEAL, RED].forEach((colour, n) => facet(context, colour, [corners[n], corners[(n + 1) % 4], tip]))
-    }
-  }
-})
-
-// Facets: rows of triangles, pointing up in red and down in teal, whose corners wander.
-canvas('.facets', (context, width, height, time) => {
-  const wide = width / 8
-  const tall = height / 6
-  const place = (column, row) => {
-    const phase = column * 1.9 + row * 2.6
-    const still = row === 0 || row === 6 ? 0 : 1
-    return [
-      (column + (row % 2 ? 0 : 0.5) - 0.5) * wide + wide * 0.17 * Math.sin(time * 0.6 + phase),
-      row * tall + still * tall * 0.2 * Math.cos(time * 0.5 + phase * 1.4),
-    ]
-  }
-  for (let row = 0; row < 6; row++) {
-    for (let column = -1; column < 10; column++) {
-      const shift = row % 2 ? 0 : 1
-      const [upper, next] = [place(column, row), place(column + 1, row)]
-      const [lower, after] = [place(column + shift, row + 1), place(column + shift + 1, row + 1)]
-      const even = (column + row) % 2 === 0
-      facet(context, even ? TEAL : PALE_TEAL, [upper, next, shift ? lower : after])
-      facet(context, even ? PALE_RED : RED, shift ? [next, lower, after] : [upper, lower, after])
-    }
-  }
-})
-
-// Ribbons: a strip of paper in every column, turning over on its way down. Red in front, teal behind,
-// and each side in two tones, because the light falls on it differently before and after it faces us.
-canvas('.ribbons', (context, width, height, time) => {
-  const step = width / 12
-  const quarter = Math.PI / 2
-  const rate = (quarter * 4.6) / height
-  const colours = [RED, PALE_TEAL, TEAL, PALE_RED]
-  for (let column = 0; column < 12; column++) {
-    const middle = (column + 0.5) * step
-    const start = column * 0.52 - time * 0.6
-    for (let turn = Math.floor(start / quarter); turn * quarter < start + rate * height; turn++) {
-      const right = []
-      const left = []
-      for (let part = 0; part <= 10; part++) {
-        const angle = (turn + part / 10) * quarter
-        const y = (angle - start) / rate
-        const half = (step / 2) * Math.cos(angle)
-        right.push([middle + half, y])
-        left.unshift([middle - half, y])
-      }
-      facet(context, colours[((turn % 4) + 4) % 4], [...right, ...left])
     }
   }
 })

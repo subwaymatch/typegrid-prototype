@@ -113,7 +113,7 @@
           </p>
         </div>
         <div class="row photos" data-art>
-          <span class="photo col-4 tablet-4 mobile-12">
+          <span class="photo photo--red col-4 tablet-4 mobile-12">
             <img
               src="/src/assets/phone-1.webp"
               width="720"
@@ -122,7 +122,7 @@
               alt="The 2013 Typegrid home page on a white phone held in one hand: the headline Set up your grid within minutes, above a teal Documentation button and a red Download button"
             />
           </span>
-          <span class="photo col-4 tablet-4 mobile-6">
+          <span class="photo photo--ink col-4 tablet-4 mobile-6">
             <img
               src="/src/assets/phone-2.webp"
               width="638"
@@ -131,7 +131,7 @@
               alt="The Change options step on a phone, listing the four less variables"
             />
           </span>
-          <span class="photo col-4 tablet-4 mobile-6">
+          <span class="photo photo--teal col-4 tablet-4 mobile-6">
             <img
               src="/src/assets/phone-3.webp"
               width="638"
@@ -140,7 +140,7 @@
               alt="The Typegrid home page on a black phone"
             />
           </span>
-          <span class="photo col-6 tablet-6 mobile-12">
+          <span class="photo photo--teal col-6 tablet-6 mobile-12">
             <img
               src="/src/assets/tablet-2.webp"
               width="1137"
@@ -149,7 +149,7 @@
               alt="The Ready, Set and Go steps and the start of the documentation on a tablet"
             />
           </span>
-          <span class="photo col-6 tablet-6 mobile-12">
+          <span class="photo photo--red col-6 tablet-6 mobile-12">
             <img
               src="/src/assets/tablet-1.webp"
               width="1137"
@@ -158,7 +158,7 @@
               alt="The foot of the 2013 site on a tablet: a black panel reading For the designers, by a developer, with a teal Sign Up button"
             />
           </span>
-          <span class="photo col-12">
+          <span class="photo photo--ink col-12">
             <img
               src="/src/assets/laptop.webp"
               width="1280"
@@ -264,8 +264,8 @@
           </div>
           <figure class="col-8 tablet-8">
             <div data-art class="gerstner" aria-hidden="true">
-              <i style="--n: 2"></i><i style="--n: 3"></i><i style="--n: 4"></i><i style="--n: 5"></i
-              ><i style="--n: 6"></i>
+              <i style="--n: 2; --at: 0"></i><i style="--n: 3; --at: 2"></i><i style="--n: 4; --at: 1"></i
+              ><i style="--n: 5; --at: 3"></i><i style="--n: 6; --at: 4"></i>
             </div>
             <figcaption>Two, three, four, five and six columns in the same 58 units</figcaption>
           </figure>
@@ -537,19 +537,19 @@
             <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
             <text class="paper" x="180.8" y="44"><tspan x="180.8" dy="0">The first site</tspan></text>
           </svg>
-          <!-- eight letters in one column. Their ink begins on the margin, and each bar is as tall as the small letters. -->
-          <svg class="print print--stairs col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the eight letters of Typegrid in one column, each with a shorter bar" data-art>
-            <defs><linearGradient id="step"><stop stop-color="#10decd" stop-opacity="0.08" /><stop offset="1" stop-color="#10decd" /></linearGradient></defs>
+          <!-- eight letters on one line, 11 units apart. A bar as wide as the letter stands on each. -->
+          <svg class="print print--stairs col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the word Typegrid on one line, with a taller bar above each letter" data-art>
+            <defs><linearGradient id="step" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#10decd" stop-opacity="0.08" /><stop offset="1" stop-color="#10decd" /></linearGradient></defs>
             <rect class="sheet-fill" width="560" height="792" />
-            <rect class="reaches" style="--n: 8" x="120" y="48.2" width="440" height="60.8" fill="url(#step)" /><text class="huge" x="23.5" y="109.0" font-size="111.4">T</text>
-            <rect class="reaches" style="--n: 7" x="120" y="141.8" width="385" height="60.8" fill="url(#step)" /><text class="huge" x="25.9" y="202.6" font-size="111.4">y</text>
-            <rect class="reaches" style="--n: 6" x="120" y="235.4" width="330" height="60.8" fill="url(#step)" /><text class="huge" x="20.5" y="296.2" font-size="111.4">p</text>
-            <rect class="reaches" style="--n: 5" x="120" y="328.9" width="275" height="60.8" fill="url(#step)" /><text class="huge" x="23.2" y="389.7" font-size="111.4">e</text>
-            <rect class="reaches" style="--n: 4" x="120" y="422.5" width="220" height="60.8" fill="url(#step)" /><text class="huge" x="23.2" y="483.3" font-size="111.4">g</text>
-            <rect class="reaches" style="--n: 3" x="120" y="516.1" width="165" height="60.8" fill="url(#step)" /><text class="huge" x="20.5" y="576.9" font-size="111.4">r</text>
-            <rect class="reaches" style="--n: 2" x="120" y="609.6" width="110" height="60.8" fill="url(#step)" /><text class="huge" x="21.7" y="670.4" font-size="111.4">i</text>
-            <rect class="reaches" style="--n: 1" x="120" y="703.2" width="55" height="60.8" fill="url(#step)" /><text class="huge" x="23.2" y="764.0" font-size="111.4">d</text>
-            <text x="340" y="742"><tspan x="340" dy="0">Eight letters,</tspan><tspan x="340" dy="22">one step at a time</tspan></text>
+            <rect class="reaches" style="--n: 1" x="28.0" y="548.8" width="68.0" height="78.4" fill="url(#step)" /><text class="huge" x="23.2" y="738.7" font-size="117.4">T</text>
+            <rect class="reaches" style="--n: 2" x="107.0" y="470.4" width="64.6" height="156.8" fill="url(#step)" /><text class="huge" x="104.8" y="738.7" font-size="117.4">y</text>
+            <rect class="reaches" style="--n: 3" x="182.7" y="392.0" width="60.3" height="235.2" fill="url(#step)" /><text class="huge" x="174.8" y="738.7" font-size="117.4">p</text>
+            <rect class="reaches" style="--n: 4" x="254.0" y="313.6" width="59.5" height="313.6" fill="url(#step)" /><text class="huge" x="248.9" y="738.7" font-size="117.4">e</text>
+            <rect class="reaches" style="--n: 5" x="324.5" y="235.2" width="60.5" height="392.0" fill="url(#step)" /><text class="huge" x="319.4" y="738.7" font-size="117.4">g</text>
+            <rect class="reaches" style="--n: 6" x="395.9" y="156.8" width="36.4" height="470.4" fill="url(#step)" /><text class="huge" x="388.0" y="738.7" font-size="117.4">r</text>
+            <rect class="reaches" style="--n: 7" x="443.3" y="78.4" width="17.4" height="548.8" fill="url(#step)" /><text class="huge" x="436.6" y="738.7" font-size="117.4">i</text>
+            <rect class="reaches" style="--n: 8" x="471.7" y="0.0" width="60.3" height="627.2" fill="url(#step)" /><text class="huge" x="466.6" y="738.7" font-size="117.4">d</text>
+            <text x="28" y="44"><tspan x="28" dy="0">Eight letters,</tspan><tspan x="28" dy="22">one step at a time</tspan></text>
           </svg>
           <!-- two letters a, one turned upside down -->
           <svg class="print print--letter col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: two letters a, one turned upside down" data-art>
@@ -568,20 +568,6 @@
           <p class="col-4 tablet-6">The same bones, and twelve ways to stand.</p>
         </div>
         <div class="row pages" data-art aria-hidden="true"></div>
-      </section>
-
-      <!-- Paper and screen -->
-      <section id="paper-and-screen" class="plate">
-        <div class="row duo">
-          <figure class="col-6 tablet-6">
-            <div class="discs" data-art aria-hidden="true"><i></i><i></i></div>
-            <figcaption>On paper, red over teal goes almost black.</figcaption>
-          </figure>
-          <figure class="col-6 tablet-6">
-            <div class="discs discs--light" data-art aria-hidden="true"><i></i><i></i></div>
-            <figcaption>On a screen, it goes almost white.</figcaption>
-          </figure>
-        </div>
       </section>
 
       <!-- Quarter circles -->
@@ -666,30 +652,6 @@
         <canvas class="morph bleed" aria-hidden="true"></canvas>
       </section>
 
-      <!-- Stretch -->
-      <section id="stretch" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">A dot goes for a walk and comes home a line.<br />After Paul Klee.</p>
-        </div>
-        <canvas class="stretch bleed" aria-hidden="true"></canvas>
-      </section>
-
-      <!-- Turn -->
-      <section id="turn" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Tilt a square and the whole room leans.</p>
-        </div>
-        <canvas class="turn bleed" aria-hidden="true"></canvas>
-      </section>
-
-      <!-- Hollow -->
-      <section id="hollow" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">The middle of a ring is drawn without any ink.</p>
-        </div>
-        <canvas class="hollow bleed" aria-hidden="true"></canvas>
-      </section>
-
       <!-- Weight -->
       <section id="weight" class="plate plate--bleed">
         <div class="row plate__text">
@@ -717,7 +679,7 @@
           </div>
           <!-- eleven waves, from thin to thick -->
           <svg class="print print--waves col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: eleven waves, from thin to thick" data-art>
-            <rect class="red" width="760" height="509" />
+            <rect class="ink-fill" width="760" height="509" />
             <path class="paper-line flows" style="--i: 0" stroke-width="2.0" d="M-253.3 112q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
             <path class="paper-line flows" style="--i: 1" stroke-width="4.4" d="M-253.3 149q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
             <path class="paper-line flows" style="--i: 2" stroke-width="6.8" d="M-253.3 186q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
@@ -729,8 +691,8 @@
             <path class="paper-line flows" style="--i: 8" stroke-width="21.2" d="M-253.3 408q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
             <path class="paper-line flows" style="--i: 9" stroke-width="23.6" d="M-253.3 445q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
             <path class="paper-line flows" style="--i: 10" stroke-width="26.0" d="M-253.3 482q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0q63.33 -26 126.67 0t126.67 0" />
-            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
-            <text x="502" y="44"><tspan x="502" dy="0">From a whisper up</tspan></text>
+            <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text class="paper" x="502" y="44"><tspan x="502" dy="0">From a whisper up</tspan></text>
           </svg>
           <!-- twelve columns, cut to the shape of a circle -->
           <svg class="print print--disc col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: twelve columns, cut to the shape of a circle" data-art>
@@ -793,81 +755,18 @@
             <text class="name" x="28" y="480"><tspan x="28" dy="0">Typegrid</tspan></text>
             <text x="212" y="480"><tspan x="212" dy="0">Over, under</tspan></text>
           </svg>
-          <!-- the year 2013 in dots -->
-          <svg class="print print--dots col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: the year 2013 in dots" data-art>
-            <rect class="teal" width="760" height="509" />
-            <circle class="ink-fill" cx="43.3" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="99.3" r="2.5" />
-            <circle class="ink-fill" cx="227.0" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="257.6" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="349.4" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="99.3" r="2.5" />
-            <circle class="ink-fill" cx="410.6" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="471.8" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="502.4" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="99.3" r="2.5" />
-            <circle class="ink-fill" cx="594.3" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="716.7" cy="99.3" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="129.9" r="2.5" />
-            <circle class="ink-fill" cx="73.9" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="227.0" cy="129.9" r="2.5" />
-            <circle class="ink-fill" cx="257.6" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="349.4" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="129.9" r="2.5" />
-            <circle class="ink-fill" cx="441.2" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="471.8" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="502.4" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="129.9" r="2.5" />
-            <circle class="ink-fill" cx="624.9" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="716.7" cy="129.9" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="160.5" r="2.5" />
-            <circle class="ink-fill" cx="104.5" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="227.0" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="257.6" cy="160.5" r="2.5" />
-            <circle class="ink-fill" cx="288.2" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="349.4" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="160.5" r="2.5" />
-            <circle class="ink-fill" cx="471.8" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="502.4" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="160.5" r="2.5" />
-            <circle class="ink-fill" cx="655.5" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="716.7" cy="160.5" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="191.1" r="2.5" /> <circle class="ink-fill dots" style="--i: 4" cx="73.9" cy="191.1" r="9.5" /> <circle class="ink-fill dots" style="--i: 5" cx="104.5" cy="191.1" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 6" cx="135.1" cy="191.1" r="9.5" /> <circle class="ink-fill" cx="165.7" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="227.0" cy="191.1" r="2.5" /> <circle class="ink-fill dots" style="--i: 10" cx="257.6" cy="191.1" r="9.5" /> <circle class="ink-fill dots" style="--i: 11" cx="288.2" cy="191.1" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 12" cx="318.8" cy="191.1" r="9.5" /> <circle class="ink-fill" cx="349.4" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="191.1" r="2.5" /> <circle class="ink-fill dots" style="--i: 17" cx="471.8" cy="191.1" r="9.5" />
-            <circle class="ink-fill" cx="502.4" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="191.1" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="191.1" r="2.5" /> <circle class="ink-fill dots" style="--i: 21" cx="594.3" cy="191.1" r="9.5" /> <circle class="ink-fill dots" style="--i: 22" cx="624.9" cy="191.1" r="9.5" /> <circle class="ink-fill dots" style="--i: 23" cx="655.5" cy="191.1" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 24" cx="686.1" cy="191.1" r="9.5" /> <circle class="ink-fill dots" style="--i: 25" cx="716.7" cy="191.1" r="9.5" /> <circle class="ink-fill dots" style="--i: 4" cx="43.3" cy="221.7" r="9.5" /> <circle class="ink-fill" cx="73.9" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="221.7" r="2.5" />
-            <circle class="ink-fill dots" style="--i: 8" cx="165.7" cy="221.7" r="9.5" /> <circle class="ink-fill" cx="196.3" cy="221.7" r="2.5" /> <circle class="ink-fill dots" style="--i: 10" cx="227.0" cy="221.7" r="9.5" /> <circle class="ink-fill" cx="257.6" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="221.7" r="2.5" />
-            <circle class="ink-fill dots" style="--i: 14" cx="349.4" cy="221.7" r="9.5" /> <circle class="ink-fill" cx="380.0" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="221.7" r="2.5" /> <circle class="ink-fill dots" style="--i: 17" cx="441.2" cy="221.7" r="9.5" /> <circle class="ink-fill dots" style="--i: 18" cx="471.8" cy="221.7" r="9.5" /> <circle class="ink-fill" cx="502.4" cy="221.7" r="2.5" />
-            <circle class="ink-fill" cx="533.0" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="221.7" r="2.5" /> <circle class="ink-fill dots" style="--i: 25" cx="686.1" cy="221.7" r="9.5" />
-            <circle class="ink-fill" cx="716.7" cy="221.7" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="252.3" r="2.5" /> <circle class="ink-fill dots" style="--i: 9" cx="165.7" cy="252.3" r="9.5" />
-            <circle class="ink-fill" cx="196.3" cy="252.3" r="2.5" /> <circle class="ink-fill dots" style="--i: 11" cx="227.0" cy="252.3" r="9.5" /> <circle class="ink-fill" cx="257.6" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="252.3" r="2.5" /> <circle class="ink-fill dots" style="--i: 14" cx="318.8" cy="252.3" r="9.5" /> <circle class="ink-fill dots" style="--i: 15" cx="349.4" cy="252.3" r="9.5" />
-            <circle class="ink-fill" cx="380.0" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="252.3" r="2.5" /> <circle class="ink-fill dots" style="--i: 19" cx="471.8" cy="252.3" r="9.5" /> <circle class="ink-fill" cx="502.4" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="252.3" r="2.5" />
-            <circle class="ink-fill" cx="563.7" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="252.3" r="2.5" /> <circle class="ink-fill dots" style="--i: 25" cx="655.5" cy="252.3" r="9.5" /> <circle class="ink-fill" cx="686.1" cy="252.3" r="2.5" /> <circle class="ink-fill" cx="716.7" cy="252.3" r="2.5" />
-            <circle class="ink-fill" cx="43.3" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="283.0" r="2.5" /> <circle class="ink-fill dots" style="--i: 9" cx="135.1" cy="283.0" r="9.5" /> <circle class="ink-fill" cx="165.7" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="283.0" r="2.5" />
-            <circle class="ink-fill dots" style="--i: 12" cx="227.0" cy="283.0" r="9.5" /> <circle class="ink-fill" cx="257.6" cy="283.0" r="2.5" /> <circle class="ink-fill dots" style="--i: 14" cx="288.2" cy="283.0" r="9.5" /> <circle class="ink-fill" cx="318.8" cy="283.0" r="2.5" /> <circle class="ink-fill dots" style="--i: 16" cx="349.4" cy="283.0" r="9.5" /> <circle class="ink-fill" cx="380.0" cy="283.0" r="2.5" />
-            <circle class="ink-fill" cx="410.6" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="283.0" r="2.5" /> <circle class="ink-fill dots" style="--i: 20" cx="471.8" cy="283.0" r="9.5" /> <circle class="ink-fill" cx="502.4" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="283.0" r="2.5" />
-            <circle class="ink-fill" cx="594.3" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="283.0" r="2.5" /> <circle class="ink-fill dots" style="--i: 27" cx="686.1" cy="283.0" r="9.5" /> <circle class="ink-fill" cx="716.7" cy="283.0" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="313.6" r="2.5" />
-            <circle class="ink-fill" cx="73.9" cy="313.6" r="2.5" /> <circle class="ink-fill dots" style="--i: 9" cx="104.5" cy="313.6" r="9.5" /> <circle class="ink-fill" cx="135.1" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="313.6" r="2.5" /> <circle class="ink-fill dots" style="--i: 13" cx="227.0" cy="313.6" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 14" cx="257.6" cy="313.6" r="9.5" /> <circle class="ink-fill" cx="288.2" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="313.6" r="2.5" /> <circle class="ink-fill dots" style="--i: 17" cx="349.4" cy="313.6" r="9.5" /> <circle class="ink-fill" cx="380.0" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="313.6" r="2.5" />
-            <circle class="ink-fill" cx="441.2" cy="313.6" r="2.5" /> <circle class="ink-fill dots" style="--i: 21" cx="471.8" cy="313.6" r="9.5" /> <circle class="ink-fill" cx="502.4" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="313.6" r="2.5" />
-            <circle class="ink-fill" cx="624.9" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="313.6" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="313.6" r="2.5" /> <circle class="ink-fill dots" style="--i: 29" cx="716.7" cy="313.6" r="9.5" /> <circle class="ink-fill" cx="43.3" cy="344.2" r="2.5" /> <circle class="ink-fill dots" style="--i: 9" cx="73.9" cy="344.2" r="9.5" />
-            <circle class="ink-fill" cx="104.5" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="344.2" r="2.5" /> <circle class="ink-fill dots" style="--i: 14" cx="227.0" cy="344.2" r="9.5" /> <circle class="ink-fill" cx="257.6" cy="344.2" r="2.5" />
-            <circle class="ink-fill" cx="288.2" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="344.2" r="2.5" /> <circle class="ink-fill dots" style="--i: 18" cx="349.4" cy="344.2" r="9.5" /> <circle class="ink-fill" cx="380.0" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="344.2" r="2.5" />
-            <circle class="ink-fill dots" style="--i: 22" cx="471.8" cy="344.2" r="9.5" /> <circle class="ink-fill" cx="502.4" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="344.2" r="2.5" /> <circle class="ink-fill dots" style="--i: 26" cx="594.3" cy="344.2" r="9.5" /> <circle class="ink-fill" cx="624.9" cy="344.2" r="2.5" />
-            <circle class="ink-fill" cx="655.5" cy="344.2" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="344.2" r="2.5" /> <circle class="ink-fill dots" style="--i: 30" cx="716.7" cy="344.2" r="9.5" /> <circle class="ink-fill dots" style="--i: 9" cx="43.3" cy="374.8" r="9.5" /> <circle class="ink-fill dots" style="--i: 10" cx="73.9" cy="374.8" r="9.5" /> <circle class="ink-fill dots" style="--i: 11" cx="104.5" cy="374.8" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 12" cx="135.1" cy="374.8" r="9.5" /> <circle class="ink-fill dots" style="--i: 13" cx="165.7" cy="374.8" r="9.5" /> <circle class="ink-fill" cx="196.3" cy="374.8" r="2.5" /> <circle class="ink-fill" cx="227.0" cy="374.8" r="2.5" /> <circle class="ink-fill dots" style="--i: 16" cx="257.6" cy="374.8" r="9.5" /> <circle class="ink-fill dots" style="--i: 17" cx="288.2" cy="374.8" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 18" cx="318.8" cy="374.8" r="9.5" /> <circle class="ink-fill" cx="349.4" cy="374.8" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="374.8" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="374.8" r="2.5" /> <circle class="ink-fill dots" style="--i: 22" cx="441.2" cy="374.8" r="9.5" /> <circle class="ink-fill dots" style="--i: 23" cx="471.8" cy="374.8" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 24" cx="502.4" cy="374.8" r="9.5" /> <circle class="ink-fill" cx="533.0" cy="374.8" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="374.8" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="374.8" r="2.5" /> <circle class="ink-fill dots" style="--i: 28" cx="624.9" cy="374.8" r="9.5" /> <circle class="ink-fill dots" style="--i: 29" cx="655.5" cy="374.8" r="9.5" />
-            <circle class="ink-fill dots" style="--i: 30" cx="686.1" cy="374.8" r="9.5" /> <circle class="ink-fill" cx="716.7" cy="374.8" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="405.4" r="2.5" />
-            <circle class="ink-fill" cx="165.7" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="227.0" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="257.6" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="405.4" r="2.5" />
-            <circle class="ink-fill" cx="349.4" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="471.8" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="502.4" cy="405.4" r="2.5" />
-            <circle class="ink-fill" cx="533.0" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="405.4" r="2.5" />
-            <circle class="ink-fill" cx="716.7" cy="405.4" r="2.5" /> <circle class="ink-fill" cx="43.3" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="436.0" r="2.5" />
-            <circle class="ink-fill" cx="196.3" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="227.0" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="257.6" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="349.4" cy="436.0" r="2.5" />
-            <circle class="ink-fill" cx="380.0" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="410.6" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="471.8" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="502.4" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="436.0" r="2.5" />
-            <circle class="ink-fill" cx="563.7" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="594.3" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="436.0" r="2.5" /> <circle class="ink-fill" cx="716.7" cy="436.0" r="2.5" />
-            <circle class="ink-fill" cx="43.3" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="73.9" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="104.5" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="135.1" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="165.7" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="196.3" cy="466.6" r="2.5" />
-            <circle class="ink-fill" cx="227.0" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="257.6" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="288.2" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="318.8" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="349.4" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="380.0" cy="466.6" r="2.5" />
-            <circle class="ink-fill" cx="410.6" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="441.2" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="471.8" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="502.4" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="533.0" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="563.7" cy="466.6" r="2.5" />
-            <circle class="ink-fill" cx="594.3" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="624.9" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="655.5" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="686.1" cy="466.6" r="2.5" /> <circle class="ink-fill" cx="716.7" cy="466.6" r="2.5" />
+          <!-- the year 2013, built from quarter circles and squares of one size -->
+          <svg class="print print--year col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: the year 2013, built from quarter circles and squares" data-art>
+            <rect class="sheet-fill" width="760" height="509" />
+            <path class="ink-fill" d="M28 241A80 80 0 0 1 188 241A80 80 0 0 1 108 321A80 80 0 0 0 28 401V481H188V401H108V241Z" />
+            <path class="ink-fill" d="M209.3 241A80 80 0 0 1 369.3 241V401A80 80 0 0 1 209.3 401Z" />
+            <circle class="sheet-fill looks" cx="289.3" cy="321" r="28" />
+            <path class="red" d="M390.7 241A80 80 0 0 1 470.7 161H550.7V481H470.7V241Z" />
+            <path class="ink-fill" d="M572 241A80 80 0 0 1 732 241A80 80 0 0 1 652 321A80 80 0 0 1 732 401A80 80 0 0 1 572 401H652V241Z" />
             <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
-            <text x="502" y="44"><tspan x="502" dy="0">Three hundred dots,</tspan><tspan x="502" dy="22">less one</tspan></text>
+            <text x="502" y="44"><tspan x="502" dy="0">Quarter circles</tspan><tspan x="502" dy="22">and squares</tspan></text>
           </svg>
         </div>
-      </section>
-
-      <!-- Halves -->
-      <section id="halves" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Symmetry rests.<br />Break it and the eye starts to walk.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="halves" data-art data-repeat="8"></div></div>
-        </div>
-      </section>
-
-      <!-- Phases -->
-      <section id="phases" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">What you leave out has a shape as well.</p>
-        </div>
-        <canvas class="phases bleed" aria-hidden="true"></canvas>
       </section>
 
       <!-- Orbit -->
@@ -887,36 +786,6 @@
         </div>
         <div class="row" aria-hidden="true">
           <div class="art"><canvas class="pleats"></canvas></div>
-        </div>
-      </section>
-
-      <!-- Studs -->
-      <section id="studs" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Fold a square four ways and the flat page has a roof.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><canvas class="studs"></canvas></div>
-        </div>
-      </section>
-
-      <!-- Facets -->
-      <section id="facets" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Paper remembers every fold.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><canvas class="facets"></canvas></div>
-        </div>
-      </section>
-
-      <!-- Ribbons -->
-      <section id="ribbons" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Every page has another side.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><canvas class="ribbons"></canvas></div>
         </div>
       </section>
 
@@ -946,20 +815,6 @@
         </div>
       </section>
 
-      <!-- Anatomy -->
-      <section id="anatomy" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Letters stand on a line that is never printed.</p>
-        </div>
-        <div class="anatomy bleed" data-art aria-hidden="true">
-          <p>Cap height</p>
-          <p>x-height</p>
-          <p>Baseline</p>
-          <p>Descender</p>
-          <b><span>T</span><span>y</span><span>p</span><span>e</span></b>
-        </div>
-      </section>
-
       <!-- Word posters -->
       <section id="word-posters" class="plate">
         <div class="row plate__text">
@@ -968,45 +823,47 @@
         <div class="row prints">
           <!-- the numbers one to twelve as words, walking out six columns and back -->
           <svg class="print print--count col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the numbers one to twelve as words, walking out six columns and back" data-art>
-            <rect class="teal" width="560" height="792" />
+            <rect class="paper" width="560" height="792" />
+            <rect class="pale" width="560" height="792" />
             <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
-            <text class="huge counts" style="--i: 0" x="27" y="136" font-size="48">One</text>
-            <text class="huge counts" style="--i: 1" x="97" y="192" font-size="48">Two</text>
-            <text class="huge counts" style="--i: 2" x="167" y="248" font-size="48">Three</text>
-            <text class="huge counts" style="--i: 3" x="237" y="304" font-size="48">Four</text>
-            <text class="huge counts" style="--i: 4" x="307" y="360" font-size="48">Five</text>
-            <text class="huge counts" style="--i: 5" x="377" y="416" font-size="48">Six</text>
-            <text class="huge counts" style="--i: 6" x="377" y="472" font-size="48">Seven</text>
-            <text class="huge counts" style="--i: 7" x="307" y="528" font-size="48">Eight</text>
-            <text class="huge counts" style="--i: 8" x="237" y="584" font-size="48">Nine</text>
-            <text class="huge counts" style="--i: 9" x="167" y="640" font-size="48">Ten</text>
-            <text class="huge counts" style="--i: 10" x="97" y="696" font-size="48">Eleven</text>
-            <text class="huge paper counts" style="--i: 11" x="27" y="752" font-size="48">Twelve</text>
+            <text class="huge red counts" style="--i: 0" x="27" y="136" font-size="48">One</text>
+            <text class="huge red counts" style="--i: 1" x="97" y="192" font-size="48">Two</text>
+            <text class="huge red counts" style="--i: 2" x="167" y="248" font-size="48">Three</text>
+            <text class="huge red counts" style="--i: 3" x="237" y="304" font-size="48">Four</text>
+            <text class="huge red counts" style="--i: 4" x="307" y="360" font-size="48">Five</text>
+            <text class="huge red counts" style="--i: 5" x="377" y="416" font-size="48">Six</text>
+            <text class="huge red counts" style="--i: 6" x="377" y="472" font-size="48">Seven</text>
+            <text class="huge red counts" style="--i: 7" x="307" y="528" font-size="48">Eight</text>
+            <text class="huge red counts" style="--i: 8" x="237" y="584" font-size="48">Nine</text>
+            <text class="huge red counts" style="--i: 9" x="167" y="640" font-size="48">Ten</text>
+            <text class="huge red counts" style="--i: 10" x="97" y="696" font-size="48">Eleven</text>
+            <text class="huge counts" style="--i: 11" x="27" y="752" font-size="48">Twelve</text>
           </svg>
           <!-- the word Type, a very large ampersand, and the word grid -->
           <svg class="print print--and col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the word Type, a very large ampersand, and the word grid" data-art>
-            <rect class="sheet-fill" width="560" height="792" />
-            <path class="red over rises" fill-rule="evenodd" d="M220.2 721.7Q153.9 721.7 105.3 697.6Q56.8 673.4 30.8 632.1Q4.9 590.8 4.9 540.2Q4.9 499.8 20.9 469.3Q37 438.7 66 413.2Q93.7 389.1 128.8 364.0Q124 358.8 120 353.5Q93.7 321 77.2 286.2Q60.7 251.5 60.7 210.2Q60.7 164.5 82 128.3Q103.3 92 142 71.1Q180.7 50.3 232.5 50.3Q283.5 50.3 320.6 70.7Q357.8 91.1 378 125.0Q398.2 158.8 398.2 200.6Q398.2 230.4 387.2 256.8Q376.2 283.2 356.9 305.6Q337.6 328 311.2 347.3L269 378.1L389.9 519.2Q395.6 508.2 400.4 496.3Q417.1 455 417.1 404.9L516 404.9Q516 466.9 502.1 512.6Q488.3 558.3 466.8 589.5Q462.8 594.7 458.9 600.0L555.1 712.5L430.3 712.5L388.5 664.6Q355.6 692.7 312.1 706.8Q265.5 721.7 220.2 721.7ZM189.5 436.1L178.5 444.0Q147.3 467.3 132.6 488.8Q117.8 510.4 117.8 537.6Q117.8 564.9 130.8 585.3Q143.8 605.7 167.1 616.9Q190.4 628.1 221.1 628.1Q258 628.1 292.7 612.3Q310.3 604 326.1 593ZM210.1 308.2L248.4 282.3Q261.1 273.1 273.2 261.6Q285.3 250.2 292.7 235.9Q300.2 221.6 300.2 204.1Q300.2 178.6 282.6 161.2Q265.1 143.9 233.9 143.9Q212.8 143.9 196.7 152.4Q180.7 161 171.9 175.9Q163.1 190.9 163.1 211.1Q163.1 233.5 174.1 255.0Q185.1 276.6 204 300.3Q207.1 304.3 210.1 308.2Z" />
+            <rect class="red" width="560" height="792" />
+            <path class="pale rises" fill-rule="evenodd" d="M220.2 721.7Q153.9 721.7 105.3 697.6Q56.8 673.4 30.8 632.1Q4.9 590.8 4.9 540.2Q4.9 499.8 20.9 469.3Q37 438.7 66 413.2Q93.7 389.1 128.8 364.0Q124 358.8 120 353.5Q93.7 321 77.2 286.2Q60.7 251.5 60.7 210.2Q60.7 164.5 82 128.3Q103.3 92 142 71.1Q180.7 50.3 232.5 50.3Q283.5 50.3 320.6 70.7Q357.8 91.1 378 125.0Q398.2 158.8 398.2 200.6Q398.2 230.4 387.2 256.8Q376.2 283.2 356.9 305.6Q337.6 328 311.2 347.3L269 378.1L389.9 519.2Q395.6 508.2 400.4 496.3Q417.1 455 417.1 404.9L516 404.9Q516 466.9 502.1 512.6Q488.3 558.3 466.8 589.5Q462.8 594.7 458.9 600.0L555.1 712.5L430.3 712.5L388.5 664.6Q355.6 692.7 312.1 706.8Q265.5 721.7 220.2 721.7ZM189.5 436.1L178.5 444.0Q147.3 467.3 132.6 488.8Q117.8 510.4 117.8 537.6Q117.8 564.9 130.8 585.3Q143.8 605.7 167.1 616.9Q190.4 628.1 221.1 628.1Q258 628.1 292.7 612.3Q310.3 604 326.1 593ZM210.1 308.2L248.4 282.3Q261.1 273.1 273.2 261.6Q285.3 250.2 292.7 235.9Q300.2 221.6 300.2 204.1Q300.2 178.6 282.6 161.2Q265.1 143.9 233.9 143.9Q212.8 143.9 196.7 152.4Q180.7 161 171.9 175.9Q163.1 190.9 163.1 211.1Q163.1 233.5 174.1 255.0Q185.1 276.6 204 300.3Q207.1 304.3 210.1 308.2Z" />
             <text x="28" y="44"><tspan x="28" dy="0">Type</tspan></text>
             <text x="532" y="764" text-anchor="end"><tspan x="532" dy="0">grid</tspan></text>
           </svg>
           <!-- the letter a in twelve growing sizes on one baseline -->
           <svg class="print print--sizes col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: the letter a in twelve growing sizes on one baseline" data-art>
-            <rect class="ink-fill" width="760" height="509" />
-            <text class="paper sizes" style="--i: 0" x="27.5" y="462" font-size="14.0" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 1" x="35.5" y="462" font-size="18.7" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 2" x="46.3" y="462" font-size="24.9" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 3" x="60.6" y="462" font-size="33.3" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 4" x="79.7" y="462" font-size="44.3" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 5" x="105.1" y="462" font-size="59.1" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 6" x="139.1" y="462" font-size="78.8" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 7" x="184.3" y="462" font-size="105.1" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 8" x="244.7" y="462" font-size="140.1" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 9" x="325.2" y="462" font-size="186.8" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper sizes" style="--i: 10" x="432.4" y="462" font-size="249.1" font-weight="600" letter-spacing="0">a</text>
-            <text class="red sizes" style="--i: 11" x="575.5" y="462" font-size="332.1" font-weight="600" letter-spacing="0">a</text>
-            <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
-            <text class="paper" x="502" y="44"><tspan x="502" dy="0">Twelve sizes, each</tspan><tspan x="502" dy="22">a third larger</tspan></text>
+            <rect class="paper" width="760" height="509" />
+            <rect class="pale" width="760" height="509" />
+            <text class="red sizes" style="--i: 0" x="27.5" y="462" font-size="14.0" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 1" x="35.5" y="462" font-size="18.7" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 2" x="46.3" y="462" font-size="24.9" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 3" x="60.6" y="462" font-size="33.3" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 4" x="79.7" y="462" font-size="44.3" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 5" x="105.1" y="462" font-size="59.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 6" x="139.1" y="462" font-size="78.8" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 7" x="184.3" y="462" font-size="105.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 8" x="244.7" y="462" font-size="140.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 9" x="325.2" y="462" font-size="186.8" font-weight="600" letter-spacing="0">a</text>
+            <text class="red sizes" style="--i: 10" x="432.4" y="462" font-size="249.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="sizes" style="--i: 11" x="575.5" y="462" font-size="332.1" font-weight="600" letter-spacing="0">a</text>
+            <text class="name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
+            <text x="502" y="44"><tspan x="502" dy="0">Twelve sizes, each</tspan><tspan x="502" dy="22">a third larger</tspan></text>
           </svg>
           <!-- a red field with one small white square -->
           <svg class="print print--quiet col-4 tablet-4" viewBox="0 0 360 509" role="img" aria-label="Poster: a red field with one small white square" data-art>
@@ -1034,16 +891,6 @@
         </div>
       </section>
 
-      <!-- Board -->
-      <section id="board" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Set in columns, even waiting looks organized.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><canvas class="board"></canvas></div>
-        </div>
-      </section>
-
       <!-- Rag -->
       <section id="rag" class="plate">
         <div class="row">
@@ -1068,43 +915,33 @@
         </div>
         <div class="row" aria-hidden="true">
           <div class="art"><svg class="search" viewBox="0 0 1160 624" data-art>
-            <g transform="translate(169.2 442.0) rotate(0.00)"><rect class="red" style="--i: 0" x="-20.0" y="-20.0" width="378.3" height="40" /></g>
-            <g transform="translate(652.5 26.0) rotate(47.09)"><rect class="teal" style="--i: 1" x="-20.0" y="-20.0" width="537.0" height="40" /></g>
-            <g transform="translate(24.2 338.0) rotate(90.00)"><rect class="red" style="--i: 2" x="-20.0" y="-20.0" width="300.0" height="40" /></g>
-            <g transform="translate(410.8 390.0) rotate(-47.09)"><rect class="teal" style="--i: 3" x="-20.0" y="-20.0" width="395.0" height="40" /></g>
-            <g transform="translate(314.2 130.0) rotate(0.00)"><rect class="red" style="--i: 4" x="-20.0" y="-20.0" width="281.7" height="40" /></g>
-            <g transform="translate(120.8 26.0) rotate(47.09)"><rect class="teal" style="--i: 5" x="-20.0" y="-20.0" width="395.0" height="40" /></g>
-            <g transform="translate(1087.5 78.0) rotate(90.00)"><rect class="red" style="--i: 6" x="-20.0" y="-20.0" width="352.0" height="40" /></g>
-            <g transform="translate(459.2 546.0) rotate(-47.09)"><rect class="teal" style="--i: 7" x="-20.0" y="-20.0" width="466.0" height="40" /></g>
-            <g transform="translate(72.5 338.0) rotate(0.00)"><rect class="red" style="--i: 8" x="-20.0" y="-20.0" width="281.7" height="40" /></g>
-            <g transform="translate(1039.2 338.0) rotate(90.00)"><rect class="teal" style="--i: 9" x="-20.0" y="-20.0" width="300.0" height="40" /></g>
-            <g transform="translate(120.8 598.0) rotate(0.00)"><rect class="red" style="--i: 10" x="-20.0" y="-20.0" width="330.0" height="40" /></g>
-            <g transform="translate(797.5 234.0) rotate(47.09)"><rect class="teal" style="--i: 11" x="-20.0" y="-20.0" width="324.0" height="40" /></g>
-            <g transform="translate(749.2 598.0) rotate(-47.09)"><rect class="red" style="--i: 12" x="-20.0" y="-20.0" width="253.0" height="40" /></g>
-            <g transform="translate(24.2 182.0) rotate(90.00)"><rect class="teal" style="--i: 13" x="-20.0" y="-20.0" width="144.0" height="40" /></g>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="36.6">VPMAYTSEFYLFLTEIUYFGTGNM</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="88.6">IYTONAHLFBAUEEYYMSWHHUKO</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="140.6">ODRWDUMARGINCRYPCAGDPGEC</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="192.6">RGAAHUEKFORTENRPEKVMHMRP</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="244.6">OCELETLEHYUTOPFGSFABDTNC</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="296.6">WPDDDEEEYFTFPANHIEALHDIG</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="348.6">CLETTEROTUEEMIDSLARCDRNT</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="400.6">OYFBTRFLGBPNDPMPBGLIEAGY</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="452.6">LSNBASELINEAHTRAOUDHFGFR</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="504.6">UWPRPYFLITEEGRGULIFDIGOH</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="556.6">MBRLEPHNHLRDTYYOREAMREUW</text>
-            <text x="24.2 72.5 120.8 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.2 797.5 845.8 894.2 942.5 990.8 1039.2 1087.5 1135.8" y="608.6">NCMEASUREATMYIYGMFSFPDCD</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="36.6">DLETTERDEWEHMYDKARBBOUFY</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="88.6">MUAHBASELINEAETEBATMYRHT</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="140.6">OONMRFPNLDSECANRHGUENGOC</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="192.6">UYDEEESAENPAMERNLGMEEGIO</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="244.6">NHTUMEAPDFFFULRIMESNNTCL</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="296.6">SADSLUODPEPAEYENBDDILMSU</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="348.6">GMLAEEBEPDGTSPGGPEDLEHFM</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="400.6">EUUSRNYYYESDDBCYRAMYYLIN</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="452.6">OLTPESTMBTEIGNMDEHGAEFTO</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="504.6">LRSTCRLAOTRHEEALSMARGINA</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="556.6">TODSEAIGRGSNEDNIRRADNIHY</text>
+            <text x="24.2 72.5 120.9 169.2 217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8 604.2 652.5 700.8 749.1 797.5 845.8 894.1 942.5 990.8 1039.1 1087.5 1135.8" y="608.6">LWRLYRTFDEGNMEASURECTYEC</text>
+            <svg x="52.5" y="6" width="281.6" height="40" viewBox="52.5 6 281.6 40"><g class="bar" style="--i: 0; --across: 283.6px"><svg x="52.5" y="6" width="281.6" height="40" viewBox="52.5 6 281.6 40"><rect x="52.5" y="6" width="281.6" height="40" /><g class="word"><text x="72.5 120.9 169.2 217.5 265.8 314.2" y="36.6">LETTER</text></g></svg></g></svg>
+            <svg x="584.2" y="578" width="330" height="40" viewBox="584.2 578 330 40"><g class="bar" style="--i: 1; --across: 332px"><svg x="584.2" y="578" width="330" height="40" viewBox="584.2 578 330 40"><rect x="584.2" y="578" width="330" height="40" /><g class="word"><text x="604.2 652.5 700.8 749.1 797.5 845.8 894.1" y="608.6">MEASURE</text></g></svg></g></svg>
+            <path style="--i: 2" pathLength="1" d="M155.6 375.4L140.9 389L361.5 626.3L390.8 599L170.2 361.7Z" />
+            <path style="--i: 3" pathLength="1" d="M10.6 63.4L-4.1 77L264.8 366.3L294.1 339L25.2 49.7Z" />
+            <path style="--i: 4" pathLength="1" d="M445.6 560.6L460.2 574.3L632.4 389L603.1 361.7L430.9 547Z" />
+            <svg x="825.8" y="474" width="281.6" height="40" viewBox="825.8 474 281.6 40"><g class="bar" style="--i: 5; --across: 283.6px"><svg x="825.8" y="474" width="281.6" height="40" viewBox="825.8 474 281.6 40"><rect x="825.8" y="474" width="281.6" height="40" /><g class="word"><text x="845.8 894.1 942.5 990.8 1039.1 1087.5" y="504.6">MARGIN</text></g></svg></g></svg>
+            <svg x="825.8" y="6" width="40" height="300" viewBox="825.8 6 40 300"><g class="bar" style="--i: 6; --down: 302px"><svg x="825.8" y="6" width="40" height="300" viewBox="825.8 6 40 300"><rect x="825.8" y="6" width="40" height="300" /><g class="word"><text x="845.8 845.8 845.8 845.8 845.8 845.8" y="36.6 88.6 140.6 192.6 244.6 296.6">RAGGED</text></g></svg></g></svg>
+            <svg x="52.5" y="474" width="40" height="144" viewBox="52.5 474 40 144"><g class="bar" style="--i: 7; --down: 146px"><svg x="52.5" y="474" width="40" height="144" viewBox="52.5 474 40 144"><rect x="52.5" y="474" width="40" height="144" /><g class="word"><text x="72.5 72.5 72.5" y="504.6 556.6 608.6">ROW</text></g></svg></g></svg>
+            <svg x="197.5" y="58" width="378.3" height="40" viewBox="197.5 58 378.3 40"><g class="bar" style="--i: 8; --across: 380.3px"><svg x="197.5" y="58" width="378.3" height="40" viewBox="197.5 58 378.3 40"><rect x="197.5" y="58" width="378.3" height="40" /><g class="word"><text x="217.5 265.8 314.2 362.5 410.8 459.2 507.5 555.8" y="88.6">BASELINE</text></g></svg></g></svg>
+            <path style="--i: 9" pathLength="1" d="M300.6 456.6L315.2 470.3L680.8 77L651.5 49.7L285.9 443Z" />
+            <svg x="729.1" y="6" width="40" height="352" viewBox="729.1 6 40 352"><g class="bar" style="--i: 10; --down: 354px"><svg x="729.1" y="6" width="40" height="352" viewBox="729.1 6 40 352"><rect x="729.1" y="6" width="40" height="352" /><g class="word"><text x="749.1 749.1 749.1 749.1 749.1 749.1 749.1" y="36.6 88.6 140.6 192.6 244.6 296.6 348.6">KERNING</text></g></svg></g></svg>
+            <path style="--i: 11" pathLength="1" d="M735.5 508.6L750.2 522.3L1067.4 181L1038.1 153.7L720.9 495Z" />
+            <svg x="1115.8" y="110" width="40" height="300" viewBox="1115.8 110 40 300"><g class="bar" style="--i: 12; --down: 302px"><svg x="1115.8" y="110" width="40" height="300" viewBox="1115.8 110 40 300"><rect x="1115.8" y="110" width="40" height="300" /><g class="word"><text x="1135.8 1135.8 1135.8 1135.8 1135.8 1135.8" y="140.6 192.6 244.6 296.6 348.6 400.6">COLUMN</text></g></svg></g></svg>
+            <path style="--i: 13" pathLength="1" d="M10.6 323.4L-4.1 337L264.8 626.3L294.1 599L25.2 309.7Z" />
           </svg></div>
-        </div>
-      </section>
-
-      <!-- Crops -->
-      <section id="crops" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Cut a letter off at the edge and the eye draws the rest.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="crops" data-art></div></div>
         </div>
       </section>
 
@@ -1114,10 +951,7 @@
           <p class="col-4 tablet-6">Text and textile share a Latin root, texere: to weave.</p>
         </div>
         <div class="row" aria-hidden="true">
-          <div class="art">
-            <canvas class="basket"></canvas>
-            <canvas class="basket basket--ink"></canvas>
-          </div>
+          <div class="art"><canvas class="basket"></canvas></div>
         </div>
       </section>
 
@@ -1129,14 +963,6 @@
         <div class="row" aria-hidden="true">
           <div class="art"><canvas class="figure-ground"></canvas></div>
         </div>
-      </section>
-
-      <!-- Room -->
-      <section id="room" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Margins are the walls.<br />Reading is what happens in the room.</p>
-        </div>
-        <div class="room bleed" data-art aria-hidden="true"><i data-letter="Body"></i><i data-letter="Header"></i><i data-letter="Footer"></i><i data-letter="Margin"></i><i data-letter="Margin"></i></div>
       </section>
 
       <!-- Sleeves -->
@@ -1263,7 +1089,10 @@
       <!-- Hours -->
       <section id="hours" class="plate">
         <div class="row plate__text">
-          <p class="col-4 tablet-6">Twelve was keeping time long before it kept columns.<br /><span data-clock></span></p>
+          <div class="col-4 tablet-6">
+            <p>Twelve was keeping time long before it kept columns.</p>
+            <p data-clock></p>
+          </div>
         </div>
         <div class="row" aria-hidden="true">
           <div class="art"><canvas class="hours"></canvas></div>

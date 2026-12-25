@@ -9,14 +9,6 @@
   --capitals: 0.7275em;
 }
 
-.search .red {
-  fill: var(--red);
-}
-
-.search .teal {
-  fill: var(--teal);
-}
-
 /* Calendar -------------------------------------------------------------------------- */
 
 .calendar {
@@ -129,93 +121,10 @@
   }
 }
 
-/* Anatomy ---------------------------------------------------------------------------- */
-
-/* The heights are Inter's own, in ems: capitals 0.7275, small letters 0.546, descenders 0.208. */
-.anatomy {
-  --u: calc((100cqw - var(--tg-gutter)) / 1160);
-  --f: calc(361 * var(--u));
-  --page: calc(50vw - 50cqw + var(--tg-gutter) / 2);
-  position: relative;
-  height: calc(var(--f) * 1.116 + max(var(--f) * 0.18, 34px));
-  isolation: isolate;
-}
-
-.anatomy p {
-  position: absolute;
-  left: 0;
-  width: 100%;
-  margin: 0;
-  padding: min(8px, var(--f) * 0.02) 0 0 var(--page);
-  line-height: min(var(--line), var(--f) * 0.17);
-}
-
-.anatomy p:nth-child(1) {
-  top: calc(var(--f) * 0.18);
-  height: calc(var(--f) * 0.1825);
-  background: #fef0ee;
-}
-
-.anatomy p:nth-child(2) {
-  top: calc(var(--f) * 0.3615);
-  height: calc(var(--f) * 0.547);
-  background: var(--pale-red);
-}
-
-.anatomy p:nth-child(3) {
-  top: calc(var(--f) * 0.9075);
-  height: calc(var(--f) * 0.2085);
-  background: #fde2de;
-}
-
-.anatomy p:nth-child(4) {
-  top: calc(var(--f) * 1.1155);
-}
-
-.anatomy b {
-  position: absolute;
-  top: calc(var(--f) * 0.18);
-  left: calc(var(--page) + 300 * var(--u) - 0.0405em);
-  font-size: var(--f);
-  font-weight: 600;
-  line-height: var(--capitals);
-  letter-spacing: 0;
-  white-space: nowrap;
-  isolation: isolate;
-}
-
-.anatomy span {
-  position: relative;
-  display: inline-block;
-}
-
-.anatomy span::before {
-  content: '';
-  position: absolute;
-  z-index: -1;
-  top: -0.18em;
-  bottom: -0.4em;
-  left: 0;
-  width: 100%;
-  background: rgb(255 255 255 / 0.55);
-}
-
-.anatomy span:nth-child(even)::before {
-  opacity: 0.2;
-}
-
 /* Canvas plates, and their proportions ----------------------------------------------------- */
-
-.board {
-  aspect-ratio: 1160 / 676;
-}
 
 .basket {
   aspect-ratio: 1160 / 660;
-}
-
-.basket + .basket {
-  margin-top: var(--tg-gutter);
 }
 
 .figure-ground {
@@ -230,76 +139,6 @@
 
 .hours {
   aspect-ratio: 1160 / 660;
-}
-
-/* Room ---------------------------------------------------------------------------------------- */
-
-/* Five sheets around one viewpoint: the far wall, then above, below, left and right of it. */
-.room {
-  --deep: 74vw;
-  position: relative;
-  height: clamp(280px, 56vw, 900px);
-  perspective: 58vw;
-  perspective-origin: 36% 40%;
-}
-
-.room i {
-  position: absolute;
-  display: grid;
-  place-items: center;
-  overflow: clip;
-  font-style: normal;
-  font-weight: 600;
-  line-height: var(--capitals);
-  letter-spacing: -0.045em;
-}
-
-.room i::before {
-  content: attr(data-letter);
-}
-
-.room i:nth-child(1) {
-  inset: 0;
-  font-size: 19vw;
-  background: var(--paper);
-  transform: translateZ(calc(var(--deep) * -1));
-}
-
-.room i:nth-child(2) {
-  inset: 0 0 auto;
-  height: var(--deep);
-  font-size: 15vw;
-  background: var(--red);
-  transform: rotateX(-90deg);
-  transform-origin: 50% 0;
-}
-
-.room i:nth-child(3) {
-  inset: auto 0 0;
-  height: var(--deep);
-  font-size: 15vw;
-  background: var(--red);
-  transform: rotateX(90deg);
-  transform-origin: 50% 100%;
-}
-
-.room i:nth-child(4) {
-  inset: 0 auto 0 0;
-  width: var(--deep);
-  font-size: 12vw;
-  background: var(--pale-red);
-  transform: rotateY(90deg);
-  transform-origin: 0 50%;
-}
-
-.room i:nth-child(5) {
-  inset: 0 0 0 auto;
-  width: var(--deep);
-  font-size: 12vw;
-  color: var(--paper);
-  background: var(--ink);
-  transform: rotateY(-90deg);
-  transform-origin: 100% 50%;
 }
 
 /* Sleeves -------------------------------------------------------------------------------------- */
@@ -353,37 +192,17 @@
 }
 
 .search rect {
-  transform-box: fill-box;
-  transform-origin: 0 50%;
+  fill: var(--ink);
 }
 
-/* Crops ----------------------------------------------------------------------------------------- */
-
-.crops {
-  display: grid;
-  grid-template-columns: repeat(6, 1fr);
+.search .word text {
+  fill: var(--paper);
 }
 
-.crops i {
-  position: relative;
-  aspect-ratio: 1;
-  overflow: clip;
-  container-type: size;
-  background: var(--back);
-  color: var(--front);
-  font-style: normal;
-}
-
-.crops i::before {
-  content: attr(data-letter);
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  font-size: var(--size);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: 0;
-  transform: translate(calc(-50% + var(--x)), calc(-50% + var(--y)));
+.search path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 2.5;
 }
 
 /* Movement ------------------------------------------------------------------------------------------ */
@@ -395,22 +214,6 @@
 
   .calendar i:nth-child(13)::before {
     animation: thirteenth 4.5s ease-in-out infinite alternate;
-  }
-
-  .anatomy span::before {
-    animation: glass 4s ease-in-out calc(var(--i) * -1.6s) infinite alternate;
-  }
-
-  .anatomy span:nth-child(2) {
-    --i: 1;
-  }
-
-  .anatomy span:nth-child(3) {
-    --i: 2;
-  }
-
-  .anatomy span:nth-child(4) {
-    --i: 3;
   }
 
   .rag i {
@@ -425,12 +228,18 @@
     animation-delay: -3.7s;
   }
 
-  .search rect {
+  /* A bar slides through a frame of its own size. The white word it uncovers slides back as fast, so stays put. */
+  .search .bar {
     animation: find 15.4s ease-in-out calc(var(--i) * -1.1s) infinite;
   }
 
-  .crops i::before {
-    animation: roam 7s ease-in-out calc(var(--n) * -1.3s) infinite alternate;
+  .search .word {
+    animation: stay 15.4s ease-in-out calc(var(--i) * -1.1s) infinite;
+  }
+
+  .search path {
+    stroke-dasharray: 1;
+    animation: outline 15.4s ease-in-out calc(var(--i) * -1.1s) infinite;
   }
 
   .print--count .counts {
@@ -460,10 +269,6 @@
   .print--letters .sways {
     --drift: 16px;
     animation: drift-across 7s ease-in-out infinite alternate;
-  }
-
-  .room.is-near {
-    animation: look-around 16s ease-in-out -3s infinite alternate;
   }
 
   /* Each letter swells a moment after the one before it. */
@@ -536,12 +341,6 @@
   }
 }
 
-@keyframes look-around {
-  to {
-    perspective-origin: 66% 58%;
-  }
-}
-
 @keyframes fade-out {
   to {
     transform: scaleY(0.45);
@@ -604,16 +403,6 @@
   }
 }
 
-@keyframes glass {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
-}
-
 @keyframes ebb {
   from {
     transform: scaleX(0.84);
@@ -626,35 +415,49 @@
 
 @keyframes find {
   0% {
-    transform: scaleX(0);
-    transform-origin: 0 50%;
+    transform: translate(calc(var(--across, 0px) * -1), calc(var(--down, 0px) * -1));
   }
 
   7%,
   62% {
-    transform: scaleX(1);
-    transform-origin: 0 50%;
-  }
-
-  62.1% {
-    transform: scaleX(1);
-    transform-origin: 100% 50%;
+    transform: none;
   }
 
   69%,
   100% {
-    transform: scaleX(0);
-    transform-origin: 100% 50%;
+    transform: translate(var(--across, 0px), var(--down, 0px));
   }
 }
 
-@keyframes roam {
-  from {
-    transform: translate(calc(-50% + var(--x) - var(--far)), calc(-50% + var(--y) + var(--far)));
+@keyframes stay {
+  0% {
+    transform: translate(var(--across, 0px), var(--down, 0px));
   }
 
-  to {
-    transform: translate(calc(-50% + var(--x) + var(--far)), calc(-50% + var(--y) - var(--far)));
+  7%,
+  62% {
+    transform: none;
+  }
+
+  69%,
+  100% {
+    transform: translate(calc(var(--across, 0px) * -1), calc(var(--down, 0px) * -1));
+  }
+}
+
+@keyframes outline {
+  0% {
+    stroke-dashoffset: 1;
+  }
+
+  7%,
+  62% {
+    stroke-dashoffset: 0;
+  }
+
+  69%,
+  100% {
+    stroke-dashoffset: -1;
   }
 }
 

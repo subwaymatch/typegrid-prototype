@@ -192,20 +192,51 @@ button:hover {
 }
 
 /* Captions are a line or two, so the lines are made about as long as each other. */
-.plate__text > p {
+.plate__text p {
   text-wrap: balance;
+}
+
+.plate__text p + p {
+  margin-top: 16px;
 }
 
 /* Four of the narrower columns are too tight for them, and there is nothing beside them. */
 @media (min-width: 1000px) and (max-width: 1279px) {
-  .row.plate__text > p {
+  .row.plate__text > * {
     min-width: 360px;
   }
 }
 
 .photo {
+  position: relative;
   display: block;
   overflow: clip;
+  isolation: isolate;
+}
+
+/* Each photograph is printed in one ink. */
+.photo img {
+  filter: grayscale(1) contrast(1.08);
+}
+
+.photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--print);
+  mix-blend-mode: multiply;
+}
+
+.photo--red {
+  --print: var(--red);
+}
+
+.photo--teal {
+  --print: var(--teal);
+}
+
+.photo--ink {
+  --print: #d9d9d9;
 }
 
 /* Rows sit as far apart as columns do. */
@@ -478,56 +509,6 @@ figcaption {
   }
 }
 
-/* Paper and screen ----------------------------------------------------------------- */
-
-.duo {
-  row-gap: calc(var(--line) * 2);
-}
-
-/* Two discs cut from the grid. Ink subtracts light, so there the overlap darkens; light adds. */
-.discs {
-  --k: calc(100cqw / 560);
-  position: relative;
-  aspect-ratio: 1;
-  overflow: clip;
-  isolation: isolate;
-  container-type: inline-size;
-}
-
-.discs--light {
-  background: var(--ink);
-}
-
-.discs i {
-  position: absolute;
-  width: 69cqw;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--c) 0 calc(23 * var(--k)),
-    transparent 0 calc(33.1 * var(--k))
-  );
-  mix-blend-mode: multiply;
-}
-
-.discs--light i {
-  mix-blend-mode: screen;
-}
-
-.discs i:first-child {
-  --c: var(--red);
-  top: 4%;
-  left: 4%;
-}
-
-.discs i:last-child {
-  --c: var(--teal);
-  right: 4%;
-  bottom: 4%;
-  rotate: 90deg;
-}
-
 /* Quarter circles ------------------------------------------------------------------- */
 
 .tiles {
@@ -671,22 +652,27 @@ figcaption {
   mask-composite: intersect;
 }
 
-/* 58 units: n columns of (60 / n - 2), two units apart, and the same again for rows. */
+/* 58 units: a row for each grid, n columns of (60 / n - 2) and two units between everything. */
 .gerstner {
   position: relative;
   aspect-ratio: 1;
-  isolation: isolate;
 }
 
 .gerstner i {
   --cell: calc((60 / var(--n) - 2) / 58 * 100%);
   --step: calc(60 / var(--n) / 58 * 100%);
   position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, var(--teal) 0 var(--cell), transparent 0 var(--step));
-  mask-image: repeating-linear-gradient(to bottom, #000 0 var(--cell), transparent 0 var(--step));
-  mix-blend-mode: multiply;
-  opacity: 0.36;
+  inset: calc((var(--n) - 2) * 12 / 58 * 100%) 0 auto;
+  height: calc(10 / 58 * 100%);
+  background: repeating-linear-gradient(90deg, #ececec 0 var(--cell), transparent 0 var(--step));
+}
+
+.gerstner i::before {
+  content: '';
+  position: absolute;
+  inset: 0 auto 0 calc(var(--at) * var(--step));
+  width: var(--cell);
+  background: var(--red);
 }
 
 .reflow {
@@ -738,7 +724,11 @@ figcaption {
 }
 
 .lib {
-  align-items: center;
+  align-items: baseline;
+}
+
+.lib + .lib {
+  margin-top: 16px;
 }
 
 .lib dd:last-child {
@@ -747,12 +737,12 @@ figcaption {
 
 .lib i {
   --k: calc(100cqw / 1140);
-  display: block;
+  display: inline-block;
   width: calc((var(--n) * (var(--w) + var(--g)) - var(--g)) * var(--k));
-  height: 28px;
+  height: 0.546em;
   background: repeating-linear-gradient(
     90deg,
-    var(--c, var(--teal)) 0 calc(var(--w) * var(--k)),
+    var(--c, var(--ink)) 0 calc(var(--w) * var(--k)),
     transparent 0 calc((var(--w) + var(--g)) * var(--k))
   );
 }
@@ -867,15 +857,6 @@ figcaption {
     row-gap: 40px;
   }
 
-  .lib + .lib {
-    margin-top: 10px;
-  }
-
-  .lib i {
-    height: 20px;
-    margin-top: 2px;
-  }
-
   .entries article {
     grid-template-rows: auto;
   }
@@ -900,10 +881,6 @@ figcaption {
     position: sticky;
     top: 40px;
     align-self: start;
-  }
-
-  .lib i {
-    height: 46px;
   }
 
   /* The text hangs from the top of the mark and stands on its foot. */
@@ -1004,7 +981,7 @@ figcaption {
   }
 
   /* Each of Gerstner's grids comes forward in turn. */
-  .gerstner i {
+  .gerstner i::before {
     animation: surface 10s ease-in-out calc(var(--n) * -2s) infinite;
   }
 
@@ -1022,14 +999,6 @@ figcaption {
     animation:
       drift 11s ease-in-out -6s infinite alternate,
       beat 18s ease-in-out infinite alternate;
-  }
-
-  .discs i:first-child {
-    animation: turn 60s linear infinite;
-  }
-
-  .discs i:last-child {
-    animation: turn 80s linear infinite reverse;
   }
 
   .entries :is(img, svg) {
