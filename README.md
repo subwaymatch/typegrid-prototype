@@ -37,9 +37,12 @@ inline SVG, drawn at the size they have on the full page. Each plate is one comm
 `index.html` and can be deleted on its own. Its `id` is its name, so `/#calendar` goes straight to
 it.
 
-A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
-color, red and teal only for the grid and the mark, and every element starting on a column line. The
-word search is the one place with another typeface: Archivo, at its widest.
+A few rules hold it together: three type sizes (the poster, the messages and the text), one
+typeface, one text color, red and teal only for the grid and the mark, and every element starting on
+a column line. The word search is the one place with another typeface: Archivo, at its widest.
+
+A message is the short line that opens a section. It gets the class `message`: 32px on a desktop,
+28px on a tablet and 24px on a phone, in weight 500. Facts and longer paragraphs stay at 17px.
 "Show the grid" in the masthead, or the `G` key, lays the twelve columns over the page.
 
 ## How it is built

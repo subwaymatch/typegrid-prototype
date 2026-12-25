@@ -4,7 +4,7 @@
  * The page is one idea: the hero is twelve columns, and every plate after it divides
  * them again, into six, four, three, two and one.
  *
- * - Two type sizes, the poster and the text. Only the poster and the name are semibold.
+ * - Three type sizes: the poster, the messages that open the sections, and the text.
  * - One text color. Red and teal belong to the grid and the mark.
  * - Every text starts at column 1, 5 or 9. No borders, boxes or buttons.
  */
@@ -20,11 +20,24 @@
 
   --text: 17px;
   --line: 25px;
+  --message: 24px;
   --display: clamp(44px, 10.2vw, 86px);
 
   /* Between one plate and the next, and between a plate and its text. */
   --space: clamp(112px, 16vw, 220px);
   --near: 25px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --message: 28px;
+  }
+}
+
+@media (min-width: 1000px) {
+  :root {
+    --message: 32px;
+  }
 }
 
 @media (min-width: 1280px) {
@@ -255,7 +268,30 @@ button:hover {
   margin-top: 16px;
 }
 
-/* Four of the narrower columns are too tight for them, and there is nothing beside them. */
+/* A message: one thought at the head of a section, larger than the text. */
+.message {
+  font-size: var(--message);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Each part starts its own line and is balanced by itself. */
+.message span {
+  display: block;
+}
+
+/* Beside a picture, the capitals start level with its top edge. */
+:is(.cantons, .prints, .steps) .message {
+  text-box: trim-start cap alphabetic;
+}
+
+.row.plate__text:has(.message) {
+  margin-bottom: 40px;
+}
+
+/* Four of the narrower columns are too tight for the text, and there is nothing beside them. */
 @media (min-width: 1000px) and (max-width: 1279px) {
   .row.plate__text > * {
     min-width: 360px;
@@ -1004,17 +1040,6 @@ figcaption {
 /* Tablet and up ---------------------------------------------------------------------- */
 
 @media (min-width: 768px) {
-  /* In the corner the bars leave empty as they step down. */
-  .steps__text {
-    position: absolute;
-    inset: 0 0 auto;
-    z-index: 1;
-  }
-
-  .steps__text p {
-    grid-column-start: 9;
-  }
-
   /* The text waits beside a tall figure. */
   .chapter__text {
     position: sticky;
@@ -1047,6 +1072,17 @@ figcaption {
 }
 
 @media (min-width: 1280px) {
+  /* In the corner the bars leave empty as they step down. */
+  .steps__text {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+  }
+
+  .steps__text p {
+    grid-column-start: 9;
+  }
+
   .poster__bars i {
     --bar: calc(var(--column-width-widescreen) * 1px);
   }
