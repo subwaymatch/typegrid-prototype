@@ -271,9 +271,14 @@
     animation-direction: reverse;
   }
 
-  .print--twelve .slides {
-    --by: -132px;
+  .print--twelve :is(.slides, .stays) {
+    --by: -136px;
     animation: slide 9s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+  }
+
+  /* As far the other way, so that the white copy never leaves the black one. */
+  .print--twelve .stays {
+    --by: 136px;
   }
 
   .print--numbers .lights {
