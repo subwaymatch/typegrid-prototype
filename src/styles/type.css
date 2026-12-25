@@ -194,9 +194,13 @@
   overflow: visible;
 }
 
+/* Archivo at its widest. The capitals are 0.686 em tall, and stand in the middle of their rows. */
 .search text {
   fill: var(--ink);
-  font-size: 29px;
+  font-family: 'Archivo Variable', 'Inter Variable', sans-serif;
+  font-size: 27px;
+  font-stretch: 125%;
+  font-weight: 600;
   letter-spacing: 0;
   text-anchor: middle;
 }

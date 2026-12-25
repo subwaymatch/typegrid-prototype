@@ -153,27 +153,55 @@ button:hover {
 /*
  * The bars are drawn over the type, so the letters turn oxblood where they cross.
  * Opacity eases from nothing to one half at about 60% of the height and back again.
+ * Each bar is a part of its own, longer than the poster, and slides up and down behind a mask
+ * that always lets the colour end in the same two places.
  */
 .poster__bars {
+  display: flex;
+  justify-content: space-between;
   position: absolute;
   inset: 0 calc(var(--tg-gutter) / 2);
   z-index: 1;
-  /* Fluid ranges: five bars and four gaps of equal width, as on the 2013 poster. */
-  background: linear-gradient(90deg, var(--red) 50%, transparent 0) 0 0 / calc(200% / 9) 100%;
+  overflow: hidden;
+  mask-image: linear-gradient(to bottom, transparent, #000 20%, #000 80%, transparent);
+  pointer-events: none;
+}
+
+/* Fluid ranges: five bars and four gaps of equal width, as on the 2013 poster. */
+.poster__bars i {
+  --bar: calc(100% / 9);
+  flex: none;
+  position: relative;
+  width: var(--bar);
+}
+
+.poster__bars i:nth-child(n + 6) {
+  display: none;
+}
+
+.poster__bars i::before {
+  content: '';
+  position: absolute;
+  inset: -20% 0;
+  background: var(--red);
+  /* From -20% to 120% of the poster. At rest, this and the mask above make the poster of 2013. */
   mask-image: linear-gradient(
     to bottom,
     transparent 0%,
-    rgb(0 0 0 / 0.04) 10%,
-    rgb(0 0 0 / 0.17) 23%,
-    rgb(0 0 0 / 0.4) 41%,
-    rgb(0 0 0 / 0.49) 53%,
-    rgb(0 0 0 / 0.5) 59%,
-    rgb(0 0 0 / 0.4) 66%,
-    rgb(0 0 0 / 0.18) 79%,
-    rgb(0 0 0 / 0.04) 91%,
+    rgb(0 0 0 / 0.08) 14.3%,
+    rgb(0 0 0 / 0.08) 21.4%,
+    rgb(0 0 0 / 0.14) 28.6%,
+    rgb(0 0 0 / 0.17) 30.7%,
+    rgb(0 0 0 / 0.4) 43.6%,
+    rgb(0 0 0 / 0.49) 52.1%,
+    rgb(0 0 0 / 0.5) 56.4%,
+    rgb(0 0 0 / 0.4) 61.4%,
+    rgb(0 0 0 / 0.18) 70.7%,
+    rgb(0 0 0 / 0.168) 71.4%,
+    rgb(0 0 0 / 0.089) 79.3%,
+    rgb(0 0 0 / 0.089) 85.7%,
     transparent 100%
   );
-  pointer-events: none;
 }
 
 .intro {
@@ -1015,16 +1043,18 @@ figcaption {
 /* Desktop: the poster's bars become the page's real columns ------------------------ */
 
 @media (min-width: 1000px) {
-  .poster__bars {
-    --bar: var(--column-width);
-    background: linear-gradient(90deg, var(--red) calc(var(--bar) * 1px), transparent 0) 0 0 /
-      calc((var(--bar) + var(--gutter-width)) * 1px) 100%;
+  .poster__bars i {
+    --bar: calc(var(--column-width) * 1px);
+  }
+
+  .poster__bars i:nth-child(n + 6) {
+    display: block;
   }
 }
 
 @media (min-width: 1280px) {
-  .poster__bars {
-    --bar: var(--column-width-widescreen);
+  .poster__bars i {
+    --bar: calc(var(--column-width-widescreen) * 1px);
   }
 }
 
@@ -1038,9 +1068,21 @@ figcaption {
  */
 
 @media (prefers-reduced-motion: no-preference) {
-  .poster__bars {
-    --drift: clamp(14px, 2.4vw, 34px);
-    animation: drift 5s ease-in-out -2.5s infinite alternate;
+  /* The poster's bars come down one after another. By then a wave of colour is running through them. */
+  .poster__bars i {
+    --lag: 0.95s;
+    transform-origin: 50% 0;
+    animation: come-down 1.5s cubic-bezier(0.2, 0.7, 0.1, 1) calc(0.1s + var(--n) * var(--lag) * 0.16) backwards;
+  }
+
+  .poster__bars i::before {
+    animation: run-through 4.6s cubic-bezier(0.37, 0, 0.63, 1) calc(var(--n) * var(--lag) - 14s) infinite alternate;
+  }
+
+  @media (min-width: 1000px) {
+    .poster__bars i {
+      --lag: 0.46s;
+    }
   }
 
   /* The same drift, each bar a little behind the last, makes a slow wave. */
@@ -1275,6 +1317,24 @@ figcaption {
     .mark path:last-child {
       --from: 0.4px;
     }
+  }
+}
+
+@keyframes come-down {
+  from {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+}
+
+/* The bar is 1.4 times as tall as the poster, so this is a sixth of the poster either way. */
+@keyframes run-through {
+  from {
+    transform: translateY(-13%);
+  }
+
+  to {
+    transform: translateY(11%);
   }
 }
 

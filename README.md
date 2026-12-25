@@ -34,7 +34,8 @@ inline SVG, drawn at the size they have on the full page. Each plate is one comm
 it.
 
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
-colour, red and teal only for the grid and the mark, and every element starting on a column line.
+colour, red and teal only for the grid and the mark, and every element starting on a column line. The
+word search is the one place with another typeface: Archivo, at its widest.
 "Show the grid" in the masthead, or the `G` key, lays the twelve columns over the page.
 
 ## How it is built

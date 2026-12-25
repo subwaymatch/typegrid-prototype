@@ -1,4 +1,5 @@
 import '@fontsource-variable/inter'
+import '@fontsource-variable/archivo/wdth.css'
 import './styles/site.css'
 import './styles/art.css'
 import './styles/type.css'
