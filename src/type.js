@@ -9,19 +9,29 @@ const face = (size, weight = 600) => `${weight} ${size}px ${NAME}`
 const ready = document.fonts.load(face(20)).catch(() => {})
 const lettering = (...plate) => ready.then(() => canvas(...plate))
 
+// Where the ink of a semibold letter begins and ends, in ems. These are the typeface's own numbers,
+// because browsers round what they measure, and at these sizes that is several pixels.
+const INKED = {
+  F: [0.0731, 0.5389],
+  G: [0.0504, 0.6959],
+  L: [0.0731, 0.525],
+  M: [0.0731, 0.8492],
+  e: [0.0434, 0.55],
+  d: [0.0434, 0.557],
+  s: [0.0429, 0.5084],
+}
+
 // Sets a word letter by letter, because not every browser can track text on a canvas.
 // Gives back its width from the first letter's left edge to the last one's right edge.
-function spell(context, word, x, y, gap = 0, draw = 'fillText') {
-  let at = 0
+function spell(context, word, x, y, size, draw = true) {
+  let at = -INKED[word[0]][0] * size
   let end = 0
-  let start = 0
-  ;[...word].forEach((letter, n) => {
-    const box = context.measureText(letter)
-    if (!n) at = start = box.actualBoundingBoxLeft
-    if (draw) context[draw](letter, x + at, y)
-    end = at + box.actualBoundingBoxRight
-    at += box.width + gap
-  })
+  context.font = face(size)
+  for (const letter of word) {
+    if (draw) context.fillText(letter, x + at, y)
+    if (INKED[letter]) end = at + INKED[letter][1] * size
+    at += context.measureText(letter).width - 0.045 * size
+  }
   return end
 }
 
@@ -67,8 +77,8 @@ lettering('.figure-ground', (context, width, height, time) => {
   context.font = face(size)
   const words = (colour) => {
     context.fillStyle = colour
-    spell(context, 'Figure', 0, size * 0.78, -0.045 * size)
-    spell(context, 'Ground', 0, size * 1.72, -0.045 * size)
+    spell(context, 'Figure', 0, size * 0.78, size)
+    spell(context, 'Ground', 0, size * 1.72, size)
   }
   const radius = width * 0.2
   const discs = [
@@ -168,6 +178,170 @@ lettering('.figure-ground', (context, width, height, time) => {
         context.fillStyle = INK
         if (part) context.fillRect(x, y, long * part, pitch * 0.6)
       }
+    }
+  })
+}
+
+// Less and more: twelve slats, each with one word on the front and the other on the back.
+lettering('.slats', (context, width, height, time) => {
+  const dots = context.canvas.width / width
+  const count = 12
+  const edge = (n) => Math.round((n / count) * width * dots) / dots
+  const inset = width * 0.036
+  const word = (text, left, right) => {
+    const size = ((right - left) / spell(context, text, 0, 0, 200, false)) * 200
+    return () => spell(context, text, left, height / 2 + size * 0.364, size)
+  }
+  const less = word('Less', 0, width)
+  const more = word('More', inset, width - inset)
+  const paint = (black) => {
+    if (black) {
+      context.fillStyle = INK
+      context.fillRect(-1, 0, width + 2, height)
+    }
+    context.fillStyle = black ? PAPER : INK
+    ;(black ? more : less)()
+  }
+  // Ten seconds for a turn there and a turn back, with a rest after each.
+  const turn = (time / 5) % 2
+  const back = turn >= 1
+  for (let n = 0; n < count; n++) {
+    const part = Math.min(1, Math.max(0, (turn % 1) * 2.6 - n * 0.075))
+    const turned = part * part * (3 - 2 * part)
+    const [from, to] = [edge(n), edge(n + 1)]
+    const middle = to - (to - from) * turned
+    for (const [black, start, end] of [
+      [back, from, middle],
+      [!back, middle, to],
+    ]) {
+      if (end - start < 0.01) continue
+      context.save()
+      context.beginPath()
+      context.rect(start, 0, end - start, height)
+      context.clip()
+      context.translate(start, 0)
+      context.scale((end - start) / (to - from), 1)
+      context.translate(-from, 0)
+      paint(black)
+      context.restore()
+    }
+  }
+})
+
+// Runaround: an essay set again for every frame, in whatever room the disc leaves it.
+{
+  const element = document.querySelector('.runaround')
+  const essay = [...(element?.querySelectorAll('p') ?? [])].map((text) => text.textContent.trim().split(/\s+/))
+  const wide = new Map()
+
+  lettering('.runaround', (context, width, height, time) => {
+    const [size, line, air] = [17, 25, 14]
+    context.font = face(size, 400)
+    const measure = (word) => {
+      if (!wide.has(word)) wide.set(word, context.measureText(word).width)
+      return wide.get(word)
+    }
+    const space = measure(' ')
+    const gutter = parseFloat(getComputedStyle(element).getPropertyValue('--gutter')) || 40
+    const count = innerWidth >= 1000 ? 3 : innerWidth >= 768 ? 2 : 1
+    const column = (width - gutter * (count - 1)) / count
+    const lines = Math.floor(height / line)
+    const radius = Math.min(height * 0.29, width * 0.21)
+    const x = width * (0.5 - 0.34 * Math.cos(time * 0.21))
+    const y = height * (0.5 + 0.2 * Math.sin(time * 0.33))
+
+    context.fillStyle = RED
+    context.beginPath()
+    context.arc(x, y, radius, 0, Math.PI * 2)
+    context.fill()
+    context.fillStyle = INK
+
+    // The free places in reading order: down each column, and past the disc on both sides.
+    const places = []
+    for (let c = 0; c < count; c++)
+      for (let n = 0; n < lines; n++) {
+        const [left, right] = [c * (column + gutter), c * (column + gutter) + column]
+        const nearest = Math.min(Math.max(y, n * line), n * line + 17)
+        const chord = Math.sqrt(Math.max(0, (radius + air) ** 2 - (nearest - y) ** 2))
+        const free = chord ? [[left, Math.min(right, x - chord)], [Math.max(left, x + chord), right]] : [[left, right]]
+        for (const [from, to] of free) if (to - from > (count > 1 ? 58 : 100)) places.push([from, to, n * line + 12.5])
+      }
+
+    // On a phone the essay keeps its first, fourth and last paragraphs.
+    const words = essay.filter((_, n) => count > 1 || [0, 3, 5].includes(n))
+    let place = 0
+    words.forEach((paragraph, p) => {
+      let first = 0
+      let indent = p ? line : 0
+      while (first < paragraph.length && place < places.length) {
+        const [from, to, base] = places[place++]
+        let last = first
+        let length = indent
+        while (last < paragraph.length && from + length + measure(paragraph[last]) <= to) length += measure(paragraph[last++]) + space
+        if (last === first) continue
+        // Lines are set to the full measure, unless that would tear them apart.
+        const spare = to - from - (length - space)
+        const extra = last < paragraph.length && last - first > 1 ? spare / (last - first - 1) : 0
+        let at = from + indent
+        for (; first < last; first++) {
+          context.fillText(paragraph[first], at, base)
+          at += measure(paragraph[first]) + space + (extra < 13 ? extra : 0)
+        }
+        indent = 0
+      }
+    })
+  })
+}
+
+// Promise: a wind of weight passes over three lines.
+lettering('.promise', (context, width, height, time) => {
+  const size = width / 7.14
+  const lines = ['The grid system', 'is an aid, not', 'a guarantee.']
+  context.fillStyle = INK
+  lines.forEach((text, row) => {
+    let at = 0
+    ;[...text].forEach((letter, n) => {
+      const wave = 0.5 + 0.5 * Math.sin((at / width) * 5.2 + row * 0.75 - time * 0.9)
+      context.font = face(size, 100 + Math.round(wave ** 1.4 * 50) * 10)
+      const box = context.measureText(letter)
+      if (!n) at = box.actualBoundingBoxLeft
+      context.fillText(letter, at, size * (0.762 + row * 0.98))
+      at += box.width - 0.045 * size
+    })
+  })
+})
+
+// Score: the first four bars of Bach's Prelude in C, a row for each key and a column for each sixteenth.
+{
+  const bars = [
+    [60, 64, 67, 72, 76],
+    [60, 62, 69, 74, 77],
+    [59, 62, 67, 74, 77],
+    [60, 64, 67, 72, 76],
+  ]
+  // In each half of a bar two notes are held, and the other three are played twice above them.
+  const notes = bars.flatMap((keys, bar) =>
+    [0, 8].flatMap((half) =>
+      [[0, 8], [1, 7], [2, 1], [3, 1], [4, 1], [2, 1], [3, 1], [4, 1]].map(([key, length], n) => [bar * 16 + half + n, length, keys[key]]),
+    ),
+  )
+
+  canvas('.score', (context, width, height, time) => {
+    const steps = width > 600 ? 64 : 32
+    const [cell, row] = [width / steps, height / 19]
+    const gap = Math.max(1, cell * 0.16)
+    const now = (time * 4.6) % (steps + 10)
+    for (const [start, length, key] of notes) {
+      if (start >= steps) continue
+      const shape = [start * cell + (start ? gap : 0), (77 - key) * row + row * 0.1, length * cell - (start ? gap : 0), row * 0.8]
+      const played = now >= start + length
+      context.fillStyle = GRAY
+      context.fillRect(...shape)
+      if (now < start) continue
+      context.fillStyle = played ? INK : RED
+      context.globalAlpha = Math.min(1, Math.max(0, (steps + 10 - now) / 4))
+      context.fillRect(...shape)
+      context.globalAlpha = 1
     }
   })
 }

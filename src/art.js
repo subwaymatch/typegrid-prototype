@@ -487,6 +487,24 @@ lattice(
   })
 }
 
+// Half step: two discs cross a field of stripes, and black and white change places inside them.
+canvas('.half-step', (context, width, height, time) => {
+  const dots = context.canvas.width / width
+  const count = Math.round(width / (width > 600 ? 10 : 5.4) / 2) * 2 + 1
+  const edge = (n) => Math.round((n / count) * width * dots) / dots
+  context.fillStyle = INK
+  for (let n = 0; n < count; n += 2) context.fillRect(edge(n), 0, edge(n + 1) - edge(n), height)
+  // Ink on ink leaves nothing, and ink on nothing leaves ink.
+  context.globalCompositeOperation = 'xor'
+  const radius = height * 0.36
+  const reach = width / 2 - radius - height * 0.08
+  for (const side of [-1, 1]) {
+    context.beginPath()
+    context.arc(width / 2 + side * reach * Math.cos(time * 0.24), height / 2 + side * height * 0.06 * Math.sin(time * 0.31), radius, 0, Math.PI * 2)
+    context.fill()
+  }
+})
+
 // Orbit: the name repeated around twelve circles, as many times as each has room for.
 {
   const element = document.querySelector('.orbit')

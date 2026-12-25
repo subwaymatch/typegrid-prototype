@@ -2,6 +2,7 @@ import '@fontsource-variable/inter'
 import './styles/site.css'
 import './styles/art.css'
 import './styles/type.css'
+import './styles/paper.css'
 import './art.js'
 import './type.js'
 

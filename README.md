@@ -18,11 +18,13 @@ desktop those bars are the page's real columns. Everything after it divides the 
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
 light, arches, posters, pages, quarter circles, fold, layouts, halftone, needles, blocks, burst,
-loose, morph, weight, strings, orbit, pleats and ridges. Then a set made of lettering: calendar,
-rag, search, basket, figure, twelve record sleeves, noon and hours. The eighteen posters and the
-sleeves are inline SVG, drawn at the size they have on the full page. Each plate is one commented
-`<section>` in `index.html` and can be deleted on its own. Its `id` is its name, so `/#calendar`
-goes straight to it. *Fold* follows Bridget Riley's *Movement in Squares* (1961).
+loose, morph, weight, strings, half step, orbit, pleats, ridges and overprint. Then a set made of
+lettering: calendar, rag, less and more, runaround, search, eight paperbacks, basket, twelve stamps,
+figure, promise, twelve record sleeves, underground, noon, score and hours. The eighteen posters,
+the paperbacks, the stamps, the sleeves and the underground map are inline SVG, drawn at the size
+they have on the full page. Each plate is one commented `<section>` in `index.html` and can be
+deleted on its own. Its `id` is its name, so `/#calendar` goes straight to it. *Fold* follows
+Bridget Riley's *Movement in Squares* (1961).
 
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
 colour, red and teal only for the grid and the mark, and every element starting on a column line.
@@ -33,7 +35,8 @@ colour, red and teal only for the grid and the mark, and every element starting 
 - [Vite](https://vite.dev) with plain HTML and CSS. A few lines of JavaScript draw the grid overlay, and
   `src/art.js` draws the plates that CSS cannot (such as fold, halftone, pleats and ridges) on canvas. A
   canvas that falls below 25 frames a second lowers its own resolution until it keeps up. The plates made
-  of lettering are in `src/type.js` and `src/styles/type.css`.
+  of lettering are in `src/type.js` and `src/styles/type.css`, and
+  the printed matter (paperbacks, stamps, map) is styled in `src/styles/paper.css`.
 - `public/typegrid.css` is the grid itself: CSS Grid driven by four custom properties. The page
   links this exact file and offers it as a download.
 - Every bar is a CSS gradient. The bars part as they scroll in (CSS scroll-driven animation)

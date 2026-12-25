@@ -155,6 +155,10 @@
 /* Eight rows of half circles, six to a row. Each row repeats after three, so three moves close the loop. */
 /* Orbit --------------------------------------------------------------------------------------------- */
 
+.half-step {
+  aspect-ratio: 1160 / 580;
+}
+
 .orbit {
   height: auto;
 }

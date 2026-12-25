@@ -1,0 +1,153 @@
+/*
+ * Printed matter: numbers in two inks, paperbacks, stamps and an underground map.
+ * They are inline SVG like the posters, and take their colours from art.css.
+ */
+
+/* Underground ----------------------------------------------------------------------------------- */
+
+.underground path {
+  fill: none;
+  stroke-width: 20;
+}
+
+.underground .line--red {
+  stroke: var(--red);
+}
+
+.underground .line--teal {
+  stroke: var(--teal);
+}
+
+.underground .line--ink {
+  stroke: var(--ink);
+}
+
+.underground .train {
+  stroke: var(--paper);
+  stroke-width: 6;
+  stroke-dasharray: 26 974;
+  stroke-dashoffset: -300;
+}
+
+.underground .change {
+  fill: var(--paper);
+  stroke: var(--ink);
+  stroke-width: 7;
+}
+
+/* On a phone the map runs off the right side, so that its names can still be read. */
+@media (max-width: 767px) {
+  .underground {
+    aspect-ratio: 500 / 488;
+  }
+}
+
+/* Movement ---------------------------------------------------------------------------------------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  .overprint .meets {
+    --drift: 16px;
+    animation: drift-across 6s ease-in-out calc(var(--i) * -6s) infinite alternate;
+  }
+
+  /* The beam tips on the point of its support. */
+  .cover--balance .tips {
+    transform-origin: 96.5px 266px;
+    animation: tip 4s ease-in-out infinite alternate;
+  }
+
+  .cover--contrast .sinks {
+    --drift: 34px;
+    animation: drift 6s ease-in-out infinite alternate;
+  }
+
+  .cover--rhythm .beats {
+    --drift: 7px;
+    animation: drift 1.4s ease-in-out calc(var(--i) * -0.4s) infinite alternate;
+  }
+
+  .cover--hierarchy .steps {
+    transform-box: fill-box;
+    transform-origin: 0 0;
+    animation: shrink 4s ease-in-out calc(var(--i) * -1.3s) infinite alternate;
+  }
+
+  .cover--alignment .strays {
+    --by: 40px;
+    animation: slide 3.5s cubic-bezier(0.6, 0, 0.4, 1) infinite alternate;
+  }
+
+  .cover--proportion .halves {
+    animation: glow 3s ease-in-out calc(var(--i) * -0.6s) infinite alternate;
+  }
+
+  .cover--repetition .turns {
+    transform-box: view-box;
+    animation: turn-over 6s cubic-bezier(0.6, 0, 0.3, 1) infinite;
+  }
+
+  .cover--white .floats {
+    --drift: 6px;
+    animation: drift 5s ease-in-out infinite alternate;
+  }
+
+  .stamp .grows {
+    transform-box: fill-box;
+    transform-origin: 50% 100%;
+    animation: grow 3.4s ease-in-out calc(var(--i) * -0.42s) infinite alternate;
+  }
+
+  .underground .train {
+    animation: ride 26s linear calc(var(--i) * -9s) infinite;
+  }
+
+  .underground .train:nth-of-type(even) {
+    animation-direction: reverse;
+  }
+
+  [data-art]:not(.is-near) :is(circle, rect, path, g, text) {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes tip {
+  from {
+    transform: rotate(-3deg);
+  }
+
+  to {
+    transform: rotate(3deg);
+  }
+}
+
+@keyframes shrink {
+  to {
+    transform: scale(0.86);
+  }
+}
+
+@keyframes turn-over {
+  50% {
+    transform: rotate(180deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes grow {
+  from {
+    transform: scaleY(0.8);
+  }
+}
+
+@keyframes ride {
+  from {
+    stroke-dashoffset: 26;
+  }
+
+  to {
+    stroke-dashoffset: -974;
+  }
+}
