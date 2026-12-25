@@ -764,9 +764,10 @@ figcaption {
   text-wrap: balance;
 }
 
-/* The captions of the photographs keep their own distance. */
+/* More photographs of the chapter above. In a row of their own, so that its text, which stays in sight, stops there. */
 .chapter--photos {
   row-gap: 48px;
+  margin-top: 48px;
 }
 
 /* Eight covers, on the columns of the page. */
