@@ -14,3 +14,24 @@ Always give the user the preview URL as soon as it is available, after every pus
   its name, as in `/#calendar`.
 - If the build fails, say so and give the reason instead of an old preview.
 - `main` is the live site: https://typegrid.subwaymatch.workers.dev
+
+## Generating images
+
+Use OpenAI's GPT Image 2.6 for every generated image, with these settings:
+
+```json
+{
+  "model": "gpt-image-2.6-flare",
+  "quality": "low",
+  "background": "transparent",
+  "output_format": "webp"
+}
+```
+
+- `gpt-image-2.6-flare` is the faster model, for most images. Use `gpt-image-2.6-sunburst` for fine
+  detail or a precise edit.
+- A transparent background needs `webp` or `png`. Ask for it in the prompt as well, and check that the
+  file really has an alpha channel before you use it.
+- The endpoints are `/v1/images/generations` and `/v1/images/edits`. For several images that nobody is
+  waiting for, send the same requests through the Batch API, `/v1/batches`.
+- The key is in `OPENAI_API_KEY`. Never print it or commit it.
