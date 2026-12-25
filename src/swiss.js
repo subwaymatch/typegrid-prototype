@@ -2,10 +2,13 @@
 // for its own element, and can be taken off the page by deleting its section from index.html.
 
 import { canvas, whileNear, INK, PAPER, RED } from './art.js'
-import inkLead from './assets/trains/ink-lead.webp'
-import inkMiddle from './assets/trains/ink-middle.webp'
-import redLead from './assets/trains/red-lead.webp'
-import redMiddle from './assets/trains/red-middle.webp'
+import ic2000Cab from './assets/trains/ic2000-cab.webp'
+import ic2000Coach from './assets/trains/ic2000-coach.webp'
+import icnEnd from './assets/trains/icn-end.webp'
+import icnMiddle from './assets/trains/icn-middle.webp'
+import re460 from './assets/trains/re460.webp'
+import twindexxEnd from './assets/trains/twindexx-end.webp'
+import twindexxMiddle from './assets/trains/twindexx-middle.webp'
 
 // Calls back every so many seconds while an element is near the screen. The callback says how long to wait.
 function whileSeen(element, step) {
@@ -199,17 +202,16 @@ function whileSeen(element, step) {
       return places[n]
     }
 
-    const run = (x, up, red, front) => {
+    const run = (x, up, red, train, front) => {
       context.save()
       context.translate(x + ties / 2, up ? height : 0)
       if (up) context.scale(1, -1)
       const track = tracks[+red]
       context.drawImage(track.element, -wide, 0, track.width, track.height)
-      // The train: a car at each end and one in the middle. Each one is straight, and turned by its two bogies.
-      const [lead, middle] = trains[+red]
+      // The train: three cars from the last to the first. Each one is straight, and turned by its two bogies.
       const size = (wide * 0.58) / WIDE
       const gap = wide * 0.05
-      const cars = [lead, middle, lead].map((image) => ({ image, long: (image.width - EDGE * 2) * size }))
+      const cars = train.map((image) => ({ image, long: (image.width - EDGE * 2) * size }))
       const whole = cars.reduce((sum, { long }) => sum + long + gap, 0)
       let far = front * (height * 1.03 + whole) - whole
       let end = null
@@ -248,12 +250,20 @@ function whileSeen(element, step) {
     const isOver = ([from, , up]) => isRed([from, 0, up]) || (from % 2 === 0) !== up
     for (const one of runs.sort((a, b) => isOver(a) - isOver(b) || isRed(a) - isRed(b))) {
       const [from, x, up] = one
-      run(x, up, isRed(one), ((time * 0.045 + from * 0.618 + up * 0.37) % 1) * 1.35)
+      const train = trains[isRed(one) ? 0 : (from + up) % 3]
+      run(x, up, isRed(one), train, ((time * 0.045 + from * 0.618 + up * 0.37) % 1) * 1.35)
     }
   }
 
-  Promise.all([inkLead, inkMiddle, redLead, redMiddle].map(load)).then(([ink, inkCar, red, redCar]) =>
-    canvas('.timetable canvas', paint([[ink, inkCar], [red, redCar]])),
+  // Three trains of the Swiss railroads: the Twindexx, which runs as the IC 3 from Basel to Zürich like the 10:02,
+  // a Re 460 with double-deck coaches, and the tilting ICN.
+  const trains = [
+    [twindexxEnd, twindexxMiddle, twindexxEnd],
+    [ic2000Cab, ic2000Coach, re460],
+    [icnEnd, icnMiddle, icnEnd],
+  ]
+  Promise.all(trains.map((cars) => Promise.all(cars.map(load)))).then((loaded) =>
+    canvas('.timetable canvas', paint(loaded)),
   )
 }
 

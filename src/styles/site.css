@@ -1500,12 +1500,6 @@ figcaption {
   }
 }
 
-@keyframes glow {
-  from {
-    opacity: 0.55;
-  }
-}
-
 @keyframes rise {
   from {
     opacity: 0.25;

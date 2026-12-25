@@ -25,8 +25,9 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **After the photographs:** six plates made from what is in them, all in black, white and red: a street
   through twelve columns, arrows that turn to a red square, railroad tracks with a train every hour, six
   street posters, the 26 cantons in the order they joined, and a façade whose windows spell Basel and
-  Zürich. They are in `src/swiss.js` and `src/styles/swiss.css`. The trains are generated images:
-  four cars seen from above, in `src/assets/trains`, which the canvas sets on the tracks.
+  Zürich. They are in `src/swiss.js` and `src/styles/swiss.css`. The trains are three of the
+  Swiss railroads, seen from above: the Twindexx of the IC 3, a Re 460 with double-deck coaches, and the
+  tilting ICN. Their seven cars are generated images, in `src/assets/trains`.
 - **Four artworks made from the logo**, at the end of the page: the logo at twelve weights, its two halves
   coming apart and closing again, towers with every floor turned a little further than the last, and a town
   in which every block is a logo around a courtyard. They are in `src/mark.js` and `src/styles/mark.css`.
