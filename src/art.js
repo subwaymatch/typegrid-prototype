@@ -11,11 +11,6 @@ export const PAPER = '#fff'
 
 const still = matchMedia('(prefers-reduced-motion: reduce)')
 
-// The same fixed sequence of numbers from 0 to 1 on every visit.
-export function sequence(seed) {
-  return () => (seed = (seed * 16807) % 2147483647) / 2147483647
-}
-
 function svg(name, attributes = {}) {
   const node = document.createElementNS('http://www.w3.org/2000/svg', name)
   for (const [key, value] of Object.entries(attributes)) node.setAttribute(key, value)
@@ -146,55 +141,6 @@ canvas('.fold', (context, width, height, time) => {
   })
 })
 
-// Halftone: two screens of dots at the angles a press would use, each following its own soft light.
-// Dots are filled a line at a time, far quicker than one large shape, and the second screen on a sheet of its own.
-{
-  const sheet = document.createElement('canvas')
-  const ink = sheet.getContext('2d')
-  canvas('.halftone', (context, width, height, time) => {
-    const pitch = Math.max(8, width / 78)
-    const reach = Math.hypot(width, height) / 2 + pitch
-    const spread = width * 0.24
-    const scale = context.canvas.width / width
-    if (sheet.width !== context.canvas.width || sheet.height !== context.canvas.height) {
-      sheet.width = context.canvas.width
-      sheet.height = context.canvas.height
-    }
-    ink.setTransform(scale, 0, 0, scale, 0, 0)
-    ink.clearRect(0, 0, width, height)
-
-    const screen = (ink, colour, angle, x, y) => {
-      const cos = Math.cos(angle)
-      const sin = Math.sin(angle)
-      ink.fillStyle = colour
-      for (let u = -reach; u < reach; u += pitch) {
-        ink.beginPath()
-        for (let v = -reach; v < reach; v += pitch) {
-          const px = width / 2 + u * cos - v * sin
-          const py = height / 2 + u * sin + v * cos
-          if (px < -pitch || py < -pitch || px > width + pitch || py > height + pitch) continue
-          const distance = Math.hypot(px - x, py - y) / spread
-          const radius = pitch * 0.74 * Math.exp(-distance * distance * 0.75)
-          if (radius < 0.5) continue
-          // Under two dots of the screen itself, nobody can tell a square from a circle.
-          if (radius * scale < 1.7) {
-            ink.rect(px - radius * 0.886, py - radius * 0.886, radius * 1.772, radius * 1.772)
-            continue
-          }
-          ink.moveTo(px + radius, py)
-          ink.arc(px, py, radius, 0, Math.PI * 2)
-        }
-        ink.fill()
-      }
-    }
-
-    screen(context, RED, Math.PI / 12, width * (0.35 + 0.1 * Math.sin(time * 0.41)), height * (0.47 + 0.13 * Math.cos(time * 0.33)))
-    screen(ink, TEAL, (Math.PI * 5) / 12, width * (0.65 + 0.1 * Math.sin(time * 0.37 + 2)), height * (0.53 + 0.13 * Math.cos(time * 0.29 + 1)))
-    context.globalCompositeOperation = 'multiply'
-    context.drawImage(sheet, 0, 0, width, height)
-  })
-}
-
 // Needles: every line turns to face the pointer, or a slow wandering point when there is none.
 {
   const point = follow('.needles', (width, height, time) => [
@@ -255,55 +201,6 @@ canvas('.blocks', (context, width, height, time) => {
     }
   }
 })
-
-// Layouts: nine blocks fill the twelve columns, and find a new arrangement every few seconds.
-{
-  const element = document.querySelector('.layouts')
-  const columns = 12
-  const rows = 6
-  const random = sequence(29)
-
-  // Cut the largest block in two until there are enough of them.
-  const divide = (count) => {
-    const boxes = [{ x: 0, y: 0, w: columns, h: rows }]
-    while (boxes.length < count) {
-      boxes.sort((a, b) => b.w * b.h - a.w * a.h)
-      const box = boxes.splice(random() < 0.75 ? 0 : 1, 1)[0] ?? boxes.shift()
-      const vertical = box.h < 2 || (box.w > 1 && box.w >= box.h * (0.7 + random() * 0.8))
-      const side = vertical ? box.w : box.h
-      const cut = Math.max(1, Math.min(side - 1, Math.round(side * (0.28 + random() * 0.44))))
-      boxes.push(
-        vertical ? { ...box, w: cut } : { ...box, h: cut },
-        vertical ? { ...box, x: box.x + cut, w: box.w - cut } : { ...box, y: box.y + cut, h: box.h - cut },
-      )
-    }
-    return boxes
-  }
-
-  const parts = [...(element?.children ?? [])]
-  let current = []
-  const arrange = () => {
-    const boxes = divide(parts.length)
-    // Each block goes to the nearest free place.
-    current = parts.map((part, n) => {
-      const from = current[n]
-      if (from) boxes.sort((a, b) => Math.hypot(a.x - from.x, a.y - from.y) - Math.hypot(b.x - from.x, b.y - from.y))
-      const box = boxes.shift()
-      for (const key of 'xywh') part.style.setProperty(`--${key}`, box[key])
-      return box
-    })
-  }
-
-  if (element) {
-    arrange()
-    let timer = 0
-    whileNear(element, (run) => {
-      clearInterval(timer)
-      element.classList.toggle('is-moving', run)
-      if (run) timer = setInterval(arrange, 3200)
-    })
-  }
-}
 
 // Loose: the page's twelve columns printed in both colours, drifting apart on the way down.
 canvas('.loose', (context, width, height, time) => {
@@ -376,50 +273,6 @@ canvas('.loose', (context, width, height, time) => {
   }
 }
 
-// Two plates share one lattice, a cell for every column of the page and more on both sides,
-// and hand each cell's middle to the drawing together with a wave that rises and falls between 0 and 1.
-function lattice(selector, colour, wave, draw) {
-  canvas(selector, (context, width, height, time) => {
-    const { step, left } = pageColumns(context, width)
-    const first = -Math.ceil(left / step)
-    const rows = Math.floor(height / step + 0.01)
-    const top = (height - rows * step) / 2
-    context.fillStyle = colour
-    context.beginPath()
-    for (let row = 0; row < rows; row++) {
-      for (let column = first; column < 12 - first; column++) {
-        const rise = 0.5 + 0.5 * Math.sin(wave(column, row - rows / 2, time))
-        draw(context, left + (column + 0.5) * step, top + (row + 0.5) * step, step, rise, column + row)
-      }
-    }
-    context.fill()
-  })
-}
-
-// Morph: a wave passes through, and each circle grows into a square and back.
-lattice(
-  '.morph',
-  RED,
-  (column, row, time) => Math.hypot(column - 3, row * 1.3) * 0.62 - time * 0.9,
-  (context, x, y, step, rise) => {
-    const side = step * (0.2 + 0.72 * rise)
-    context.roundRect(x - side / 2, y - side / 2, side, side, (side / 2) * (1 - rise ** 2))
-  },
-)
-
-// Weight: upright and level bars take turns, from a hairline to a full square.
-lattice(
-  '.weight',
-  INK,
-  (column, row, time) => column * 0.36 - row * 0.5 - time * 0.8,
-  (context, x, y, step, rise, sum) => {
-    const long = step * 0.92
-    const thick = step * (0.03 + 0.89 * rise ** 1.6)
-    const [wide, tall] = sum % 2 ? [long, thick] : [thick, long]
-    context.rect(x - wide / 2, y - tall / 2, wide, tall)
-  },
-)
-
 // Strings: six square frames with strings from side to side. Places on a frame are numbered from 0 to 1,
 // clockwise from its top left corner, and every curve is only where the straight lines meet.
 {
@@ -474,7 +327,7 @@ lattice(
       context.save()
       context.translate((n % across) * (side + gap) + context.lineWidth / 2, Math.floor(n / across) * (side + gap) + context.lineWidth / 2)
       const size = side - context.lineWidth
-      context.strokeStyle = [RED, INK, TEAL, INK, TEAL, RED][n]
+      context.strokeStyle = TEAL
       context.beginPath()
       context.rect(0, 0, size, size)
       for (const [from, to] of strings(side > 240 ? 120 : 80, Math.sin(time * 0.4 + n * 1.3))) {
@@ -504,27 +357,6 @@ canvas('.half-step', (context, width, height, time) => {
     context.fill()
   }
 })
-
-// Orbit: the name repeated around twelve circles, as many times as each has room for.
-{
-  const element = document.querySelector('.orbit')
-  for (let n = 0; element && n < 12; n++) {
-    const radius = 58 + n * 33
-    const around = 2 * Math.PI * radius
-    const group = svg('g', { style: `--n: ${n}` })
-    const path = svg('path', {
-      id: `orbit-${n}`,
-      fill: 'none',
-      d: `M580 ${450 - radius}a${radius} ${radius} 0 1 1 -0.01 0`,
-    })
-    const text = svg('text')
-    const words = svg('textPath', { href: `#orbit-${n}`, textLength: around.toFixed(1), lengthAdjust: 'spacing' })
-    words.textContent = 'Typegrid \u00a0'.repeat(Math.max(1, Math.round(around / 84)))
-    text.append(words)
-    group.append(path, text)
-    element.append(group)
-  }
-}
 
 // Pleats: a sheet folded both ways, so that it opens and closes in one movement.
 canvas('.pleats', (context, width, height, time) => {

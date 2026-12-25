@@ -25,28 +25,6 @@
   height: clamp(320px, 46vw, 720px);
 }
 
-/* Layouts --------------------------------------------------------------------------- */
-
-.layouts {
-  height: calc(var(--p) * 6 - var(--tg-gutter));
-  overflow: clip;
-}
-
-.layouts i {
-  position: absolute;
-  top: calc(var(--y) * var(--p));
-  left: calc(var(--x) * var(--p));
-  width: calc(var(--w) * var(--p) - var(--tg-gutter));
-  height: calc(var(--h) * var(--p) - var(--tg-gutter));
-  background: var(--ink);
-}
-
-/* Halftone --------------------------------------------------------------------------- */
-
-.halftone {
-  aspect-ratio: 1160 / 920;
-}
-
 /* Needles ----------------------------------------------------------------------------- */
 
 .needles {
@@ -128,44 +106,10 @@
   aspect-ratio: 1160 / 690;
 }
 
-/* Morph and weight --------------------------------------------------------------------------------- */
-
-/* No ground, so no row may be cut: seven whole rows, each as tall as a column and a gutter are wide. */
-.morph,
-.weight {
-  height: 360px;
-}
-
-@media (min-width: 1000px) {
-  .morph,
-  .weight {
-    height: 560px;
-  }
-}
-
-@media (min-width: 1280px) {
-  .morph,
-  .weight {
-    height: 700px;
-  }
-}
-
-/* Halves ------------------------------------------------------------------------------------------- */
-
-/* Eight rows of half circles, six to a row. Each row repeats after three, so three moves close the loop. */
-/* Orbit --------------------------------------------------------------------------------------------- */
+/* Half step ------------------------------------------------------------------------------------ */
 
 .half-step {
   aspect-ratio: 1160 / 580;
-}
-
-.orbit {
-  height: auto;
-}
-
-.orbit text {
-  fill: var(--ink);
-  font-weight: 600;
 }
 
 /* Posters ------------------------------------------------------------------------------------ */
@@ -260,12 +204,6 @@
 /* Movement ----------------------------------------------------------------------------------- */
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Not before the first arrangement is in place, or the blocks fly in from outside the page. */
-  .layouts.is-moving i {
-    transition: 1.5s cubic-bezier(0.75, 0, 0.15, 1);
-    transition-property: top, left, width, height;
-  }
-
   .burst div {
     animation: turn 48s linear infinite;
   }
@@ -349,15 +287,6 @@
   .print--year .looks {
     --drift: 74px;
     animation: drift 9s ease-in-out infinite alternate;
-  }
-
-  .orbit g {
-    transform-origin: 580px 450px;
-    animation: turn calc(50s + var(--n) * 9s) linear infinite;
-  }
-
-  .orbit g:nth-of-type(even) {
-    animation-direction: reverse;
   }
 
   .page .picture {

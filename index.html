@@ -546,18 +546,19 @@
             <text class="paper name" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
             <text class="paper" x="180.8" y="44"><tspan x="180.8" dy="0">The first site</tspan></text>
           </svg>
-          <!-- eight letters on one line, 11 units apart. A bar as wide as the letter stands on each. -->
-          <svg class="print print--stairs col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the word Typegrid on one line, with a taller bar above each letter" data-art>
+          <!-- the word from margin to margin, and eight equal bars above it, one for each letter -->
+          <svg class="print print--stairs col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the word Typegrid on one line, with eight bars rising above it" data-art>
             <defs><linearGradient id="step" x1="0" y1="1" x2="0" y2="0"><stop stop-color="#10decd" stop-opacity="0.08" /><stop offset="1" stop-color="#10decd" /></linearGradient></defs>
             <rect class="sheet-fill" width="560" height="792" />
-            <rect class="reaches" style="--n: 1" x="28.0" y="548.8" width="68.0" height="78.4" fill="url(#step)" /><text class="huge" x="23.2" y="738.7" font-size="117.4">T</text>
-            <rect class="reaches" style="--n: 2" x="107.0" y="470.4" width="64.6" height="156.8" fill="url(#step)" /><text class="huge" x="104.8" y="738.7" font-size="117.4">y</text>
-            <rect class="reaches" style="--n: 3" x="182.7" y="392.0" width="60.3" height="235.2" fill="url(#step)" /><text class="huge" x="174.8" y="738.7" font-size="117.4">p</text>
-            <rect class="reaches" style="--n: 4" x="254.0" y="313.6" width="59.5" height="313.6" fill="url(#step)" /><text class="huge" x="248.9" y="738.7" font-size="117.4">e</text>
-            <rect class="reaches" style="--n: 5" x="324.5" y="235.2" width="60.5" height="392.0" fill="url(#step)" /><text class="huge" x="319.4" y="738.7" font-size="117.4">g</text>
-            <rect class="reaches" style="--n: 6" x="395.9" y="156.8" width="36.4" height="470.4" fill="url(#step)" /><text class="huge" x="388.0" y="738.7" font-size="117.4">r</text>
-            <rect class="reaches" style="--n: 7" x="443.3" y="78.4" width="17.4" height="548.8" fill="url(#step)" /><text class="huge" x="436.6" y="738.7" font-size="117.4">i</text>
-            <rect class="reaches" style="--n: 8" x="471.7" y="0.0" width="60.3" height="627.2" fill="url(#step)" /><text class="huge" x="466.6" y="738.7" font-size="117.4">d</text>
+            <rect class="reaches" style="--n: 1" x="28" y="543.38" width="52.5" height="77.62" fill="url(#step)" />
+            <rect class="reaches" style="--n: 2" x="92.5" y="465.75" width="52.5" height="155.25" fill="url(#step)" />
+            <rect class="reaches" style="--n: 3" x="157" y="388.12" width="52.5" height="232.88" fill="url(#step)" />
+            <rect class="reaches" style="--n: 4" x="221.5" y="310.5" width="52.5" height="310.5" fill="url(#step)" />
+            <rect class="reaches" style="--n: 5" x="286" y="232.88" width="52.5" height="388.12" fill="url(#step)" />
+            <rect class="reaches" style="--n: 6" x="350.5" y="155.25" width="52.5" height="465.75" fill="url(#step)" />
+            <rect class="reaches" style="--n: 7" x="415" y="77.62" width="52.5" height="543.38" fill="url(#step)" />
+            <rect class="reaches" style="--n: 8" x="479.5" y="0" width="52.5" height="621" fill="url(#step)" />
+            <text x="22.83" y="736.77" font-size="126.06" font-weight="600" letter-spacing="-0.03em">Typegrid</text>
             <text x="28" y="44"><tspan x="28" dy="0">Eight letters,</tspan><tspan x="28" dy="22">one step at a time</tspan></text>
           </svg>
           <!-- two letters a, one turned upside down -->
@@ -597,26 +598,6 @@
         <canvas class="fold bleed" aria-hidden="true"></canvas>
       </section>
 
-      <!-- Layouts -->
-      <section id="layouts" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">The grid keeps quiet.<br />The blocks find it in the dark.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="layouts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
-      </section>
-
-      <!-- Halftone -->
-      <section id="halftone" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Lay one strict grid over another and they begin to dance.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><canvas class="halftone"></canvas></div>
-        </div>
-      </section>
-
       <!-- Needles -->
       <section id="needles" class="plate plate--bleed">
         <div class="row plate__text">
@@ -651,22 +632,6 @@
           <p class="col-4 tablet-6">Learn the rules by heart, then let go of them slowly.</p>
         </div>
         <canvas class="loose bleed" aria-hidden="true"></canvas>
-      </section>
-
-      <!-- Morph -->
-      <section id="morph" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Size is a voice.<br />The same form can murmur or shout.</p>
-        </div>
-        <canvas class="morph bleed" aria-hidden="true"></canvas>
-      </section>
-
-      <!-- Weight -->
-      <section id="weight" class="plate plate--bleed">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Weight is only a question of how much white you give away.</p>
-        </div>
-        <canvas class="weight bleed" aria-hidden="true"></canvas>
       </section>
 
       <!-- Strings -->
@@ -788,13 +753,13 @@
         </div>
       </section>
 
-      <!-- Orbit -->
-      <section id="orbit" class="plate">
+      <!-- Swell -->
+      <section id="swell" class="plate">
         <div class="row plate__text">
           <p class="col-4 tablet-6">Repeat a word often enough and it turns into texture.</p>
         </div>
         <div class="row" aria-hidden="true">
-          <div class="art"><svg class="orbit" viewBox="0 0 1160 900" data-art></svg></div>
+          <div class="art"><canvas class="swell" data-art></canvas></div>
         </div>
       </section>
 
@@ -950,23 +915,6 @@
               <span style="--i: 6">nobody drew it. <i></i></span>
             </p>
           </div>
-        </div>
-      </section>
-
-      <!-- Runaround -->
-      <section id="runaround" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Good text makes way for a picture<br />and closes up behind it.</p>
-        </div>
-        <div class="row">
-          <div class="art"><canvas class="runaround" role="img" aria-label="A short essay about grids, set in columns that flow around a moving red disc">
-            <p>Open any book and you will find a second book underneath it. It has no words. It is made of margins and columns, of lines at even distances, and of the quiet agreement that nothing will be placed just anywhere. Nobody buys a book for this, and nobody finishes one without it.</p>
-            <p>The first grids were scratched into parchment with a blunt point. They helped the hand of the scribe to walk in a straight line, and when the ink was dry they stayed behind, faint as breath on a window. Printing made them heavier. Type was metal, and metal likes right angles. For five hundred years a page was a box of smaller boxes, wedged tight so that nothing could fall out.</p>
-            <p>Then the boxes went away. Film, and later the screen, let a letter stand wherever somebody felt like putting it. That is when designers drew the grid again, this time on purpose. They had learned that freedom without edges looks a lot like noise.</p>
-            <p>A good grid is polite. It does not tell you what to say, only where a sentence might be comfortable. It lets a small thing sit beside a large one without an argument. It can be broken, too, and a broken grid is worth more than none at all, because the eye can see exactly which rule was bent, and by how much.</p>
-            <p>Twelve is a generous number. It splits into halves, thirds, quarters and sixths, so two ideas can share a page, or three, or four, and each still gets a whole number of columns. Add a gutter, which is only a place to be silent, and the page begins to breathe.</p>
-            <p>And when something round comes rolling through, as it does now and then, the words step aside, let it pass, and go back to what they were saying.</p>
-          </canvas></div>
         </div>
       </section>
 
@@ -1347,16 +1295,6 @@
           <p class="col-4 tablet-6">The word says noon.<br />The shadow disagrees.</p>
         </div>
         <canvas class="noon bleed" aria-hidden="true" data-outline="0,0 0,-364.8 73.9,-364.8 200,-163.8 202.7,-159.6 205.4,-155.1 208.1,-150.5 210.9,-145.7 213.8,-140.7 216.7,-135.5 219.7,-130.2 222.7,-124.6 225.7,-118.8 228.8,-112.9 231.9,-106.7 235.1,-100.4 236.7,-97 238.3,-93.6 240,-90 241.6,-86.5 243.2,-82.8 244.9,-79.1 244.6,-82.4 244.4,-85.8 244.2,-89.2 244,-92.6 243.8,-96 243.6,-99.4 243.2,-106.5 242.7,-113.5 242.4,-120.4 242.1,-127.2 241.8,-133.9 241.5,-140.4 241.4,-146.7 241.2,-152.7 241.1,-158.4 241,-163.7 241,-168.7 240.9,-173.4 240.9,-364.8 307.3,-364.8 307.3,0 233.1,0 119.2,-180.9 115.7,-186.7 112.2,-192.5 108.8,-198.2 105.4,-203.9 102.1,-209.6 98.9,-215.2 95.7,-221 92.4,-227 89,-233.2 85.5,-239.7 82,-246.4 78.4,-253.4 75.9,-258.2 73.4,-263.1 70.7,-268.3 67.9,-273.7 65,-279.2 61.9,-285 62.3,-279.7 62.6,-274.5 62.9,-269.4 63.1,-264.3 63.4,-259.3 63.7,-254.4 64.1,-246.5 64.4,-239 64.8,-231.7 65.1,-224.7 65.4,-218 65.7,-211.6 66,-205.5 66.2,-199.8 66.4,-194.5 66.5,-189.7 66.6,-185.2 66.6,-181.2 66.6,0;474,5.6 461,5.1 448.6,3.7 436.7,1.2 425.5,-2.3 414.8,-6.7 404.7,-12.1 395.3,-18.4 386.6,-25.5 378.7,-33.4 371.5,-42 365,-51.4 359.3,-61.6 354.4,-72.4 350.4,-83.9 347.3,-95.9 345,-108.5 343.7,-121.7 343.2,-135.4 343.7,-149.3 345,-162.6 347.3,-175.3 350.4,-187.5 354.4,-199 359.3,-210 365,-220.2 371.5,-229.7 378.7,-238.3 386.6,-246.2 395.3,-253.3 404.7,-259.5 414.8,-264.9 425.5,-269.3 436.7,-272.8 448.6,-275.2 461,-276.7 474,-277.2 487.1,-276.7 499.6,-275.2 511.5,-272.8 522.8,-269.3 533.4,-264.9 543.5,-259.5 553,-253.3 561.6,-246.2 569.6,-238.3 576.8,-229.7 583.2,-220.2 589,-210 593.9,-199 597.9,-187.5 601,-175.3 603.2,-162.6 604.5,-149.3 605,-135.4 604.5,-121.7 603.2,-108.5 601,-95.9 597.9,-83.9 593.9,-72.4 589,-61.6 583.2,-51.4 576.8,-42 569.6,-33.4 561.6,-25.5 553,-18.4 543.5,-12.1 533.4,-6.7 522.8,-2.3 511.5,1.2 499.6,3.7 487.1,5.1;474,-46 481.2,-46.4 488,-47.4 494.4,-49 500.4,-51.4 505.9,-54.4 511.1,-58 515.8,-62.3 520.1,-67 524,-72.1 527.5,-77.7 530.5,-83.8 533.1,-90.4 535.3,-97.3 537.1,-104.4 538.5,-111.8 539.6,-119.5 540.2,-127.5 540.4,-135.6 540.2,-143.9 539.6,-151.9 538.5,-159.6 537.1,-167.1 535.3,-174.3 533.1,-181.2 530.5,-187.7 527.5,-193.8 524,-199.4 520.1,-204.6 515.8,-209.3 511.1,-213.5 505.9,-217.2 500.4,-220.2 494.4,-222.5 488,-224.2 481.2,-225.2 474,-225.5 466.8,-225.2 460,-224.2 453.6,-222.5 447.7,-220.2 442.2,-217.2 437.1,-213.5 432.5,-209.3 428.3,-204.6 424.4,-199.5 421,-193.9 418,-187.8 415.4,-181.3 413.1,-174.4 411.3,-167.3 409.9,-159.8 408.9,-152 408.3,-144 408.1,-135.6 408.3,-127.5 408.9,-119.5 409.9,-111.8 411.3,-104.4 413.1,-97.3 415.4,-90.4 418,-83.8 421,-77.7 424.4,-72.1 428.3,-67 432.5,-62.3 437.1,-58 442.2,-54.4 447.7,-51.4 453.6,-49 460,-47.4 466.8,-46.4;756.8,5.6 743.8,5.1 731.3,3.7 719.5,1.2 708.2,-2.3 697.6,-6.7 687.5,-12.1 678,-18.4 669.4,-25.5 661.4,-33.4 654.2,-42 647.8,-51.4 642.1,-61.6 637.2,-72.4 633.1,-83.9 630,-95.9 627.8,-108.5 626.5,-121.7 626,-135.4 626.5,-149.3 627.8,-162.6 630,-175.3 633.1,-187.5 637.2,-199 642.1,-210 647.8,-220.2 654.2,-229.7 661.4,-238.3 669.4,-246.2 678,-253.3 687.5,-259.5 697.6,-264.9 708.2,-269.3 719.5,-272.8 731.3,-275.2 743.8,-276.7 756.8,-277.2 769.9,-276.7 782.3,-275.2 794.2,-272.8 805.5,-269.3 816.2,-264.9 826.3,-259.5 835.7,-253.3 844.4,-246.2 852.3,-238.3 859.5,-229.7 866,-220.2 871.7,-210 876.6,-199 880.6,-187.5 883.8,-175.3 886,-162.6 887.3,-149.3 887.8,-135.4 887.3,-121.7 886,-108.5 883.8,-95.9 880.6,-83.9 876.6,-72.4 871.7,-61.6 866,-51.4 859.5,-42 852.3,-33.4 844.4,-25.5 835.7,-18.4 826.3,-12.1 816.2,-6.7 805.5,-2.3 794.2,1.2 782.3,3.7 769.9,5.1;756.8,-46 764,-46.4 770.8,-47.4 777.2,-49 783.2,-51.4 788.7,-54.4 793.9,-58 798.6,-62.3 802.9,-67 806.8,-72.1 810.2,-77.7 813.3,-83.8 815.9,-90.4 818.1,-97.3 819.9,-104.4 821.3,-111.8 822.3,-119.5 822.9,-127.5 823.1,-135.6 822.9,-143.9 822.3,-151.9 821.3,-159.6 819.9,-167.1 818.1,-174.3 815.9,-181.2 813.3,-187.7 810.2,-193.8 806.8,-199.4 802.9,-204.6 798.6,-209.3 793.9,-213.5 788.7,-217.2 783.2,-220.2 777.2,-222.5 770.8,-224.2 764,-225.2 756.8,-225.5 749.6,-225.2 742.8,-224.2 736.4,-222.5 730.5,-220.2 725,-217.2 719.9,-213.5 715.3,-209.3 711,-204.6 707.2,-199.5 703.8,-193.9 700.7,-187.8 698.1,-181.3 695.9,-174.4 694.1,-167.3 692.7,-159.8 691.7,-152 691.1,-144 690.9,-135.6 691.1,-127.5 691.7,-119.5 692.7,-111.8 694.1,-104.4 695.9,-97.3 698.1,-90.4 700.7,-83.8 703.8,-77.7 707.2,-72.1 711,-67 715.3,-62.3 719.9,-58 725,-54.4 730.5,-51.4 736.4,-49 742.8,-47.4 749.6,-46.4;984.4,-160.4 984.4,0 920.8,0 920.8,-273.7 981,-273.7 981.7,-219.1 985.5,-227.5 989.7,-235.1 994.4,-242.2 999.4,-248.5 1004.8,-254.2 1010.6,-259.3 1018.4,-264.8 1026.7,-269.2 1035.7,-272.7 1045.4,-275.2 1055.6,-276.7 1066.5,-277.2 1075.7,-276.8 1084.4,-275.8 1092.8,-274.2 1100.9,-271.8 1108.5,-268.8 1115.7,-265.2 1122.4,-260.9 1128.7,-256 1134.4,-250.4 1139.6,-244.3 1144.2,-237.5 1148.4,-230.2 1151.9,-222.2 1154.8,-213.7 1157.1,-204.6 1158.7,-195 1159.7,-184.8 1160,-174.1 1160,0 1096.3,0 1096.3,-164.3 1095.9,-173.1 1094.8,-181.3 1092.8,-188.8 1090,-195.6 1086.5,-201.8 1082.1,-207.4 1077.1,-212.2 1071.5,-216.1 1065.2,-219.1 1058.4,-221.3 1051,-222.6 1043,-223.1 1037.4,-222.9 1032.1,-222.2 1027,-221.2 1022.1,-219.8 1017.4,-218 1012.8,-215.7 1008.6,-213.1 1004.7,-210.1 1001,-206.7 997.7,-202.9 994.7,-198.8 992,-194.3 989.7,-189.4 987.8,-184.3 986.3,-178.8 985.3,-173 984.7,-166.8"></canvas>
-      </section>
-
-      <!-- Score -->
-      <section id="score" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">An octave holds twelve notes too,<br />and Bach wrote a prelude on every one.</p>
-        </div>
-        <div class="row">
-          <div class="art"><canvas class="score" role="img" aria-label="The opening of Bach’s Prelude in C major, drawn as bars on a grid"></canvas></div>
-        </div>
       </section>
 
       <!-- Hours -->

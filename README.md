@@ -17,14 +17,13 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
-light, arches, posters, pages, quarter circles, fold, layouts, halftone, needles, blocks, burst,
-loose, morph, weight, strings, half step, orbit, pleats, ridges and overprint. Then a set made of
-lettering: calendar, rag, less and more, runaround, search, eight paperbacks, basket, twelve stamps,
-figure, promise, twelve record sleeves, underground, noon, score and hours. The eighteen posters,
-the paperbacks, the stamps, the sleeves and the underground map are inline SVG, drawn at the size
-they have on the full page. Each plate is one commented `<section>` in `index.html` and can be
-deleted on its own. Its `id` is its name, so `/#calendar` goes straight to it. *Fold* follows
-Bridget Riley's *Movement in Squares* (1961).
+light, arches, posters, pages, quarter circles, fold, needles, blocks, burst, loose, strings, half
+step, swell, pleats, ridges and overprint. Then a set made of lettering: calendar, rag, less and
+more, search, eight paperbacks, basket, twelve stamps, figure, promise, twelve record sleeves,
+underground, noon and hours. The eighteen posters, the paperbacks, the stamps, the sleeves and the
+underground map are inline SVG, drawn at the size they have on the full page. Each plate is one
+commented `<section>` in `index.html` and can be deleted on its own. Its `id` is its name, so
+`/#calendar` goes straight to it. *Fold* follows Bridget Riley's *Movement in Squares* (1961).
 
 A few rules hold it together: two type sizes (the poster and the text), one typeface, one text
 colour, red and teal only for the grid and the mark, and every element starting on a column line.
@@ -33,7 +32,7 @@ colour, red and teal only for the grid and the mark, and every element starting 
 ## How it is built
 
 - [Vite](https://vite.dev) with plain HTML and CSS. A few lines of JavaScript draw the grid overlay, and
-  `src/art.js` draws the plates that CSS cannot (such as fold, halftone, pleats and ridges) on canvas. A
+  `src/art.js` draws the plates that CSS cannot (such as fold, pleats and ridges) on canvas. A
   canvas that falls below 25 frames a second lowers its own resolution until it keeps up. The plates made
   of lettering are in `src/type.js` and `src/styles/type.css`, and
   the printed matter (paperbacks, stamps, map) is styled in `src/styles/paper.css`.
