@@ -14,6 +14,8 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Three, two and one:** the 2013 site on three phones, two tablets and a laptop.
 - **A short history of the grid system**, from ruled manuscripts to CSS Grid, with every figure drawn to
   its real proportions and sixteen CSS grid libraries drawn to one scale.
+- **Basel and Zürich:** nine photographs from July 2024, each printed in black and one colour of its own
+  scene. The two inks are already in the files in `src/assets/switzerland`.
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:

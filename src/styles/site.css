@@ -245,6 +245,53 @@ button:hover {
   row-gap: var(--tg-gutter);
 }
 
+/* Basel and Zürich --------------------------------------------------------------- */
+
+/* The photographs have their two inks in the files: black, and one colour of the scene itself. */
+.views {
+  row-gap: 48px;
+}
+
+.view__print {
+  position: relative;
+  overflow: clip;
+}
+
+.view img {
+  object-fit: cover;
+}
+
+.view figcaption {
+  max-width: 27em;
+  margin-top: 12px;
+  text-wrap: balance;
+}
+
+/* The train on the ticket machine. */
+.view svg {
+  position: absolute;
+  inset: 0;
+  fill: #eb0000;
+}
+
+@media (max-width: 767px) {
+  .view--tall img {
+    aspect-ratio: 4 / 5;
+    object-position: 50% 40%;
+  }
+}
+
+/* Four columns, as tall as the 4:3 picture on the eight beside them. */
+@media (min-width: 768px) {
+  .view--tall {
+    container-type: inline-size;
+  }
+
+  .view--tall img {
+    height: calc((200cqw + var(--tg-gutter)) * 0.75);
+  }
+}
+
 /* Six ------------------------------------------------------------------------- */
 
 /* The poster's bar at twice the width, each one a step lower than the last. */
@@ -1019,8 +1066,21 @@ figcaption {
     animation: approach 14s ease-in-out infinite alternate;
   }
 
-  .photo:nth-child(even) img {
+  .view img {
+    animation: approach 18s ease-in-out infinite alternate;
+  }
+
+  .photo:nth-child(even) img,
+  .view:nth-child(even) img {
     animation-direction: alternate-reverse;
+  }
+
+  .view--screen img {
+    animation: none;
+  }
+
+  .commutes {
+    animation: commute 7s ease-in-out infinite alternate;
   }
 
   .block::before,
@@ -1194,6 +1254,19 @@ figcaption {
 
   to {
     scale: 1.08 1;
+  }
+}
+
+/* From the first station on the screen to the second, with a stop at each. */
+@keyframes commute {
+  0%,
+  14% {
+    transform: none;
+  }
+
+  86%,
+  100% {
+    transform: translateY(417px);
   }
 }
 
