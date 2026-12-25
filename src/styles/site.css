@@ -774,6 +774,11 @@ figcaption {
   margin-top: 48px;
 }
 
+/* A heading with its two paragraphs beside it. On a phone they follow each other like any other text. */
+.chapter--note {
+  row-gap: 0;
+}
+
 /* Eight covers, on the columns of the page. */
 .rack {
   display: block;
@@ -900,6 +905,10 @@ figcaption {
     position: sticky;
     top: 40px;
     align-self: start;
+  }
+
+  .story .chapter--note > p {
+    margin-top: 0;
   }
 
   /* The text hangs from the top of the mark and stands on its foot. */
@@ -1144,7 +1153,7 @@ figcaption {
     .story h2,
     .plate__text p,
     .chapter__text > *,
-    .chapter > p,
+    .chapter > :is(h3, p),
     .chapter > div > :is(h3, p),
     figcaption,
     .colophon__text p {

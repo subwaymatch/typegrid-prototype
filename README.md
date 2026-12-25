@@ -16,7 +16,8 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Three, two and one:** the 2013 site on three phones, two tablets and a laptop, with the width of each
   in pixels set across them: 320, 1024 and 1280.
 - **How I came to the grid:** my own story, from the magazines of a bookstore in Seoul to Typegrid, with five
-  of my photographs in full color. The eight magazine covers are drawn in `src/story.js`.
+  of my photographs in full color, and a note on what this page is for. The eight magazine covers are drawn in
+  `src/story.js`.
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place
   and a line about it. Red is kept for a poster, an arrow and the fire station's letters. The ticket
   machine keeps its own colors, and the children's hospital is in full color, because its bands are what
