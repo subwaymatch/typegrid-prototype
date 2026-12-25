@@ -14,7 +14,7 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **Three, two and one:** the 2013 site on three phones, two tablets and a laptop, with the width of each
   in pixels set across them: 320, 1024 and 1280.
 - **A short history of the grid system**, from ruled manuscripts to CSS Grid, with every figure drawn to
-  its real proportions and sixteen CSS grid libraries drawn to one scale.
+  its real proportions, and the CSS grid libraries of 2007 to 2013 with their logos.
 - **Basel and Zürich:** nine of my photographs from the summer of 2024 in black and white, with the place
   and a line about it. Red is kept for a poster, an arrow and the fire station's letters, and the ticket
   machine keeps its own colours. Those three are AVIF files, because WebP blurs the edges of a colour.

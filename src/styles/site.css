@@ -864,39 +864,6 @@ figcaption {
   --i: 6;
 }
 
-/* The libraries, stacked without gaps so that where they agree, their columns join up. */
-.libs {
-  margin-top: calc(var(--line) * 2.5);
-}
-
-.lib {
-  align-items: baseline;
-}
-
-.lib + .lib {
-  margin-top: 16px;
-}
-
-.lib dd:last-child {
-  container-type: inline-size;
-}
-
-.lib i {
-  --k: calc(100cqw / 1140);
-  display: inline-block;
-  width: calc((var(--n) * (var(--w) + var(--g)) - var(--g)) * var(--k));
-  height: 0.546em;
-  background: repeating-linear-gradient(
-    90deg,
-    var(--c, var(--ink)) 0 calc(var(--w) * var(--k)),
-    transparent 0 calc((var(--w) + var(--g)) * var(--k))
-  );
-}
-
-.lib--own {
-  --c: var(--red);
-}
-
 .entries {
   row-gap: clamp(56px, 6vw, 88px);
 }
@@ -1221,10 +1188,6 @@ figcaption {
     animation: light-up 7.2s ease-in-out calc(var(--i) * 0.6s - 7.2s) infinite;
   }
 
-  .lib i {
-    animation: glow 3.6s ease-in-out calc(var(--row) * 0.32s - 8s) infinite alternate;
-  }
-
   .mark path {
     --apart: -0.07px;
     animation: breathe-apart 5s ease-in-out infinite alternate;
@@ -1277,14 +1240,6 @@ figcaption {
       animation-range: normal, entry 25% entry 100%;
     }
 
-    .lib i {
-      animation:
-        glow 3.6s ease-in-out calc(var(--row) * 0.32s - 8s) infinite alternate,
-        wipe linear backwards;
-      animation-timeline: auto, view();
-      animation-range: normal, entry 0% cover 30%;
-    }
-
     /* Words and small things rise into place. */
     .history h2,
     .plate__text p,
@@ -1311,7 +1266,7 @@ figcaption {
     }
 
     /* Only the part that runs on its own stops out of sight. The part tied to scrolling must not. */
-    [data-art]:not(.is-near) :is(.lib i, path) {
+    .mark[data-art]:not(.is-near) path {
       animation-play-state: paused, running;
     }
 
@@ -1432,16 +1387,6 @@ figcaption {
 @keyframes glow {
   from {
     opacity: 0.55;
-  }
-}
-
-@keyframes wipe {
-  from {
-    clip-path: inset(0 60% 0 0);
-  }
-
-  to {
-    clip-path: inset(0);
   }
 }
 
