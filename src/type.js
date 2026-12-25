@@ -155,7 +155,7 @@ lettering('.figure-ground', (context, width, height, time) => {
   const clock = document.querySelector('[data-clock]')
   const tell = () => {
     const now = new Date()
-    clock.textContent = `It is ${now.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' })}.`
+    clock.textContent = `It’s ${now.toLocaleTimeString('en', { hour: 'numeric', minute: '2-digit' })}.`
     setTimeout(tell, 60050 - (now % 60000))
   }
   if (clock) tell()
