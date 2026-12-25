@@ -50,13 +50,13 @@
   background: var(--ink);
 }
 
-/* The arrow has the proportions of the one that points to the tills. */
+/* A thin arrow: its shaft and the two strokes of its head are equally thick. */
 .arrows i::before {
   content: '';
   display: block;
   height: 100%;
   background: var(--paper);
-  clip-path: polygon(9% 42.5%, 63.5% 42.5%, 37% 17%, 59% 17%, 91% 50%, 59% 83%, 37% 83%, 63.5% 57.5%, 9% 57.5%);
+  clip-path: polygon(9% 47%, 79.5% 47%, 53.5% 21%, 62% 21%, 91% 50%, 62% 79%, 53.5% 79%, 79.5% 53%, 9% 53%);
   transform: rotate(var(--turn, 0deg));
 }
 
@@ -79,7 +79,11 @@
 .timetable canvas {
   display: block;
   width: 100%;
-  height: clamp(300px, 40vw, 520px);
+  height: var(--tall);
+}
+
+.timetable {
+  --tall: clamp(420px, 50vw, 640px);
 }
 
 .timetable__hours {
@@ -89,22 +93,37 @@
   margin-top: 12px;
 }
 
-.timetable__hours span {
-  width: 0;
+.timetable__hours span:first-child {
+  grid-column-start: 3;
 }
 
-/* No trains run at night, which leaves the first two columns to the names of the stations. */
+/* On a phone, five hours of two columns each. */
+@media (max-width: 767px) {
+  .timetable__hours {
+    grid-template-columns: repeat(6, 1fr);
+  }
+
+  .timetable__hours span:is(:first-child, :nth-child(n + 7)) {
+    display: none;
+  }
+
+  .timetable__hours span:nth-child(2) {
+    grid-column-start: 2;
+  }
+}
+
+/* The first two columns are for the names of the stations. */
 .timetable p {
   position: absolute;
   top: 0;
   left: 0;
-  max-width: calc(2.4 * var(--p));
+  max-width: calc(1.9 * var(--p));
   line-height: 1.2;
 }
 
 .timetable p + p {
   top: auto;
-  bottom: calc(100% - clamp(300px, 40vw, 520px));
+  bottom: calc(100% - var(--tall));
 }
 
 /* Cantons ---------------------------------------------------------------------------------------- */

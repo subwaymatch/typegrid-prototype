@@ -1,7 +1,11 @@
 // The Swiss plates, made out of what is in the photographs. Like the others, each one looks
 // for its own element, and can be taken off the page by deleting its section from index.html.
 
-import { canvas, whileNear, INK, RED } from './art.js'
+import { canvas, whileNear, INK, PAPER, RED } from './art.js'
+import inkLead from './assets/trains/ink-lead.webp'
+import inkMiddle from './assets/trains/ink-middle.webp'
+import redLead from './assets/trains/red-lead.webp'
+import redMiddle from './assets/trains/red-middle.webp'
 
 // Calls back every so many seconds while an element is near the screen. The callback says how long to wait.
 function whileSeen(element, step) {
@@ -90,38 +94,165 @@ function whileSeen(element, step) {
   }
 }
 
-// Timetable: a day is as wide as the page's twelve columns, two hours to each. The trains between two cities
-// leave at the same minutes of every hour, so they draw a lattice. One of them is the 10:02.
-const hours = document.querySelectorAll('.timetable__hours span')
-canvas('.timetable canvas', (context, width, height, time) => {
-  const hour = (hours[11].offsetLeft - hours[0].offsetLeft) / 22
-  const line = Math.max(1, Math.min(2, width / 580))
-  const edge = line * 2
-  const run = (from, down, color, wide) => {
-    const [x, y] = [from * hour, down ? edge : height - edge]
-    const [dx, dy] = [(58 / 60) * hour, (height - edge * 2) * (down ? 1 : -1)]
+// Timetable: an hour is one column of the page, and a railroad track is as wide as one. The trains between two
+// cities leave at the same minutes of every hour, so their tracks make a lattice. One of them is the 10:02.
+// A run of 58 minutes is drawn as a whole hour, so that every track starts and ends on a column.
+{
+  const hours = [...document.querySelectorAll('.timetable__hours span')]
+  // The places on a track are this far apart.
+  const FINE = 4
+  let shape = null
+
+  // The line in the middle of a track, as places that are equally far apart: x, y and the direction.
+  const lay = (across, down, gap) => {
+    const at = (part) => [across * part * part * (3 - 2 * part), down * part]
+    const places = []
+    let far = 0
+    let [x, y] = at(0)
+    for (let n = 1; n <= 800; n++) {
+      const [nextX, nextY] = at(n / 800)
+      const step = Math.hypot(nextX - x, nextY - y)
+      far += step
+      if (far >= gap || !places.length) {
+        places.push([x, y, (nextX - x) / step, (nextY - y) / step])
+        far = 0
+      }
+      ;[x, y] = [nextX, nextY]
+    }
+    places.push([across, down, 0, 1])
+    return places
+  }
+
+  // A track is drawn once, and after that only copied, which is much less work.
+  const picture = (width, height, scale, draw) => {
+    const element = document.createElement('canvas')
+    element.width = Math.ceil(width * scale)
+    element.height = Math.ceil(height * scale)
+    const context = element.getContext('2d')
+    context.scale(scale, scale)
+    draw(context)
+    return { element, width: element.width / scale, height: element.height / scale }
+  }
+
+  const drawTrack = (context, color, { wide, places }) => {
+    const along = (side) => {
+      context.beginPath()
+      for (const [x, y, dx, dy] of places) context.lineTo(x - dy * side, y + dx * side)
+      context.stroke()
+    }
+    context.translate(wide, 0)
+    // Paper around the track, so that it crosses over the one below it.
+    context.strokeStyle = PAPER
+    context.lineWidth = wide * 1.24
+    along(0)
     context.strokeStyle = color
-    context.lineWidth = wide
+    context.lineWidth = wide * 0.13
     context.beginPath()
-    context.moveTo(x, y)
-    context.lineTo(x + dx, y + dy)
+    const pitch = Math.max(2, Math.round((wide * 0.34) / FINE))
+    for (let n = Math.round(pitch / 2); n < places.length; n += pitch) {
+      const [x, y, dx, dy] = places[n]
+      context.moveTo(x - (dy * wide) / 2, y + (dx * wide) / 2)
+      context.lineTo(x + (dy * wide) / 2, y - (dx * wide) / 2)
+    }
     context.stroke()
-    // The train itself, on its way along the line.
-    const front = ((time * 0.07 + from * 0.618) % 1) * 1.16
-    const [a, b] = [Math.max(0, front - 0.16), Math.min(1, front)]
-    if (a >= b) return
-    context.lineWidth = wide * (width > 700 ? 3.4 : 2.6)
-    context.beginPath()
-    context.moveTo(x + dx * a, y + dy * a)
-    context.lineTo(x + dx * b, y + dy * b)
-    context.stroke()
+    context.lineWidth = wide * 0.075
+    along(wide * 0.27)
+    along(wide * -0.27)
   }
-  for (let from = 5; from < 22; from++) {
-    run(from, false, INK, line)
-    if (from !== 10) run(from + 2 / 60, true, INK, line)
+
+  const prepare = (width, height, scale) => {
+    const stops = hours.filter((stop) => stop.offsetParent).map((stop) => [+stop.textContent, stop.offsetLeft])
+    const hour = stops[1][1] - stops[0][1]
+    const wide = hour - parseFloat(getComputedStyle(hours[0].parentElement).columnGap)
+    const plan = { width, height, scale, stops, wide, places: lay(hour, height, FINE) }
+    plan.tracks = [INK, RED].map((color) =>
+      picture(hour + wide * 2, height, scale, (context) => drawTrack(context, color, plan)),
+    )
+    return plan
   }
-  run(10 + 2 / 60, true, RED, line * 2)
-})
+
+  // Each car is a picture that points to the right, 112 wide, with an edge of paper of 6 around it.
+  const WIDE = 112
+  const EDGE = 6
+  const load = async (source) => {
+    const image = new Image()
+    image.src = source
+    await image.decode()
+    return image
+  }
+
+  const paint = (trains) => (context, width, height, time) => {
+    const scale = context.getTransform().a
+    if (shape?.width !== width || shape.height !== height || shape.scale !== scale) {
+      shape = prepare(width, height, scale)
+    }
+    const { stops, wide, places, tracks } = shape
+
+    // Where a train is on the track, and a little before and after it.
+    const place = (far) => {
+      const n = Math.round(far / FINE)
+      if (n < 0) return [0, far]
+      if (n >= places.length) return [places.at(-1)[0], height + far - (places.length - 1) * FINE]
+      return places[n]
+    }
+
+    const run = (x, up, red, front) => {
+      context.save()
+      context.translate(x + wide / 2, up ? height : 0)
+      if (up) context.scale(1, -1)
+      const track = tracks[+red]
+      context.drawImage(track.element, -wide, 0, track.width, track.height)
+      // The train: a car at each end and one in the middle. Each one is straight, and turned by its two bogies.
+      const [lead, middle] = trains[+red]
+      const size = (wide * 0.58) / WIDE
+      const gap = wide * 0.05
+      const cars = [lead, middle, lead].map((image) => ({ image, long: (image.width - EDGE * 2) * size }))
+      const whole = cars.reduce((sum, { long }) => sum + long + gap, 0)
+      let far = front * (height * 1.03 + whole) - whole
+      let end = null
+      cars.forEach(({ image, long }, n) => {
+        const back = place(far + long * 0.18)
+        const ahead = place(far + long * 0.82)
+        const [x, y] = [(back[0] + ahead[0]) / 2, (back[1] + ahead[1]) / 2]
+        const way = Math.atan2(ahead[1] - back[1], ahead[0] - back[0])
+        const [dx, dy] = [(Math.cos(way) * long) / 2, (Math.sin(way) * long) / 2]
+        context.save()
+        context.translate(x, y)
+        context.rotate(way)
+        context.scale(size, size)
+        // The last car is the first one the other way round.
+        if (n === 0) context.scale(-1, 1)
+        context.drawImage(image, -image.width / 2, -image.height / 2)
+        context.restore()
+        // The passage between this car and the one behind it.
+        if (end) {
+          context.strokeStyle = '#3a3d3f'
+          context.lineWidth = wide * 0.36
+          context.beginPath()
+          context.moveTo(...end)
+          context.lineTo(x - dx, y - dy)
+          context.stroke()
+        }
+        end = [x + dx, y + dy]
+        far += long + gap
+      })
+      context.restore()
+    }
+
+    // Every track goes over one neighbor and under the other, and the red one over both.
+    const runs = stops.slice(0, -1).flatMap(([from, x]) => [[from, x, false], [from, x, true]])
+    const isRed = ([from, , up]) => from === 10 && !up
+    const isOver = ([from, , up]) => isRed([from, 0, up]) || (from % 2 === 0) !== up
+    for (const one of runs.sort((a, b) => isOver(a) - isOver(b) || isRed(a) - isRed(b))) {
+      const [from, x, up] = one
+      run(x, up, isRed(one), ((time * 0.045 + from * 0.618 + up * 0.37) % 1) * 1.35)
+    }
+  }
+
+  Promise.all([inkLead, inkMiddle, redLead, redMiddle].map(load)).then(([ink, inkCar, red, redCar]) =>
+    canvas('.timetable canvas', paint([[ink, inkCar], [red, redCar]])),
+  )
+}
 
 // Cantons: one square each, set down in the order in which they joined. The newest is red.
 {
