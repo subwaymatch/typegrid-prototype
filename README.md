@@ -28,9 +28,9 @@ desktop those bars are the page's real columns. Everything after it divides the 
   Zürich. They are in `src/swiss.js` and `src/styles/swiss.css`. The trains are three of the
   Swiss railroads, seen from above: the Twindexx of the IC 3, a Re 460 with double-deck coaches, and the
   tilting ICN. Their seven cars are generated images, in `src/assets/trains`.
-- **Four artworks made from the logo**, at the end of the page: the logo at twelve weights, its two halves
-  coming apart and closing again, towers with every floor turned a little further than the last, and a town
-  in which every block is a logo around a courtyard. They are in `src/mark.js` and `src/styles/mark.css`.
+- **Three artworks made from the logo**, at the end of the page: the logo at twelve weights, its two halves
+  coming apart and closing again, and towers with every floor turned a little further than the last. They
+  are in `src/mark.js` and `src/styles/mark.css`.
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colors:

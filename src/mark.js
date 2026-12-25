@@ -49,7 +49,7 @@ const HALVES = [
 ]
 
 // One half of the logo as a solid, seen from a corner like the towers. 0 is the upper half, at the back.
-function solid(context, x, y, size, half, height, away = 0) {
+function solid(context, x, y, size, half, height, away) {
   const side = half ? 1 : -1
   const place = ([across, along], up) => [
     x + (across - along) * size * Math.SQRT1_2,
@@ -144,24 +144,4 @@ canvas('.fit', (context, width, height, time) => {
     const away = part * part * (3 - 2 * part) * 0.24
     for (const half of [0, 1]) solid(context, x, height / 2 + size * 0.17, size, half, 0.34, away)
   })
-})
-
-// Courtyards: a town of logos, seen from above, in which the two halves of each one slowly grow and
-// shrink together.
-canvas('.courtyards', (context, width, height, time) => {
-  const count = width > 600 ? 6 : 4
-  const pitch = 1.24
-  // From its left corner to its right one, the town is as wide as the page.
-  const size = (width * Math.SQRT1_2) / (pitch * (count - 1) + 1)
-  const front = height - (pitch * (count - 1) + 1) * size * Math.SQRT1_2 * 0.58
-  // The houses at the back first.
-  for (let depth = 0; depth < count * 2 - 1; depth++) {
-    for (let across = Math.max(0, depth - count + 1); across <= Math.min(depth, count - 1); across++) {
-      const along = depth - across
-      const x = width / 2 + (across - along) * pitch * size * Math.SQRT1_2
-      const y = front + (depth - count + 1) * pitch * size * Math.SQRT1_2 * 0.58
-      const tall = 0.42 + 0.3 * Math.sin(time * 0.5 + across * 1.1 - along * 0.8)
-      for (const half of [0, 1]) solid(context, x, y, size, half, tall)
-    }
-  }
 })
