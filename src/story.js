@@ -1,9 +1,11 @@
 // The rack: eight magazine covers, four across and two down. Each is a few shapes that move slowly, under one
-// large initial for a title. In the order of the shelf, the initials spell Typegrid.
+// large initial for a title, in Archivo at its widest. In the order of the shelf, the initials spell Typegrid.
 import { canvas, INK, PALE_RED, RED, TEAL } from './art.js'
 
 const DEEP_TEAL = '#063f3a'
 const LIGHT = '#ececec'
+// Expanded is 125%.
+const face = (size) => `600 expanded ${size}px "Archivo Variable", "Inter Variable", sans-serif`
 
 const circle = (context, x, y, radius, from = 0, to = Math.PI * 2) => {
   context.beginPath()
@@ -75,9 +77,15 @@ const covers = [
 ]
 
 document.fonts
-  .load('600 20px "Inter Variable"')
+  .load(face(20))
   .catch(() => {})
-  .then(() =>
+  .then(() => {
+    // Where the ink of each initial begins, in ems, so that all of them stand equally far from the edge. Browsers
+    // round what they measure, which does not matter at this size.
+    const ruler = document.createElement('canvas').getContext('2d')
+    ruler.font = face(1000)
+    const begins = covers.map(([title]) => -ruler.measureText(title).actualBoundingBoxLeft / 1000)
+
     canvas('.rack', (context, width, height, time) => {
       const gutter = parseFloat(getComputedStyle(context.canvas).columnGap) || 0
       const wide = (width - gutter * 3) / 4
@@ -95,8 +103,9 @@ document.fonts
         picture(context, tall, time + n * 1.7)
         context.restore()
         context.fillStyle = ink
-        context.font = `600 ${0.36 * wide}px "Inter Variable", sans-serif`
-        context.fillText(title, x + 0.07 * wide, y + 0.345 * wide)
+        context.font = face(0.36 * wide)
+        // The edge is 0.09 wide at the left and at the top. The capitals are 0.686 em tall.
+        context.fillText(title, x + (0.09 - 0.36 * begins[n]) * wide, y + (0.09 + 0.36 * 0.686) * wide)
       })
-    }),
-  )
+    })
+  })
