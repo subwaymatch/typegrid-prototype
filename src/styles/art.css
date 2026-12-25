@@ -150,6 +150,10 @@
   fill: var(--teal);
 }
 
+:is(.print, .page) .deep {
+  fill: var(--deep-teal);
+}
+
 :is(.print, .page) .paper {
   fill: var(--paper);
 }
