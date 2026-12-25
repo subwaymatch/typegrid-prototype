@@ -31,11 +31,9 @@ export function pageColumns(context, width) {
 
 // Repeated parts: <div data-repeat="12"> gets twelve <i>, numbered with --n.
 for (const element of document.querySelectorAll('[data-repeat]')) {
-  const characters = [...(element.dataset.characters ?? '')]
   for (let n = 0; n < +element.dataset.repeat; n++) {
     const part = document.createElement('i')
     part.style.setProperty('--n', n)
-    if (characters[n]) part.dataset.letter = characters[n]
     element.append(part)
   }
 }

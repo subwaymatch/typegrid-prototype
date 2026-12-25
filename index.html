@@ -519,13 +519,14 @@
           <!-- the four numbers of the grid -->
           <svg class="print print--numbers col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: the four numbers of the grid" data-art>
             <rect class="sheet-fill" width="560" height="792" />
-            <text class="huge lights" style="--i: 0" x="542" y="200" font-size="240" text-anchor="end">40</text>
+            <text class="huge lights" style="--i: 0" x="238 385.8" y="200" font-size="240">40</text>
             <text x="28" y="42"><tspan x="28" dy="0">Column width</tspan></text>
-            <text class="huge lights" style="--i: 1" x="542" y="386" font-size="240" text-anchor="end">12</text>
+            <!-- A 1 with a foot as wide as the 4, so that all four numbers begin and end on the same lines. -->
+            <path class="ink-fill lights" style="--i: 1" d="M250.5 386 386 386 386 360.4 333.8 360.4 333.8 211.4 299.2 211.4 260.8 238.8 260.8 268.6 301.6 239.3 302.7 239.3 302.7 360.4 250.5 360.4Z" /><text class="huge lights" style="--i: 1" x="396.9" y="386" font-size="240">2</text>
             <text x="28" y="228"><tspan x="28" dy="0">Columns</tspan></text>
-            <text class="huge lights" style="--i: 2" x="542" y="572" font-size="240" text-anchor="end">40</text>
+            <text class="huge lights" style="--i: 2" x="238 385.8" y="572" font-size="240">40</text>
             <text x="28" y="414"><tspan x="28" dy="0">Gutter width</tspan></text>
-            <text class="huge lights" style="--i: 3" x="542" y="758" font-size="240" text-anchor="end">60</text>
+            <text class="huge lights" style="--i: 3" x="238.4 385.8" y="758" font-size="240">60</text>
             <text x="28" y="600"><tspan x="28" dy="0">Widescreen</tspan><tspan x="28" dy="22">column width</tspan></text>
           </svg>
           <!-- twelve bars from thin to thick -->
@@ -564,11 +565,12 @@
           <!-- a photograph of the 2013 site beside its year -->
           <svg class="print print--photo col-8 tablet-8" viewBox="0 0 760 509" role="img" aria-label="Poster: a photograph of the 2013 site beside its year" data-art>
             <image class="nears" href="/src/assets/laptop.webp" width="760" height="509" preserveAspectRatio="xMidYMid slice" />
-            <rect class="red over" width="380" height="509" />
-            <text class="huge paper" x="14" y="272" font-size="272">20</text>
-            <text class="huge paper" x="14" y="486" font-size="272">13</text>
+            <rect class="red over" width="760" height="509" />
+            <!-- The 1 has a foot as wide as the 2, so that both lines begin and end together. -->
+            <text class="huge paper" x="11.2 167.1" y="272" font-size="272">20</text>
+            <path class="paper" d="M28 486 164.4 486 164.4 457 113.8 457 113.8 288.1 74.6 288.1 31.1 319.1 31.1 352.9 77.2 319.7 78.6 319.7 78.6 457 28 457Z" /><text class="huge paper" x="173.5" y="486" font-size="272">3</text>
             <text class="paper" x="28" y="44"><tspan x="28" dy="0">Typegrid</tspan></text>
-            <text class="paper" x="204" y="44"><tspan x="204" dy="0">The first site</tspan></text>
+            <text class="paper" x="180.8" y="44"><tspan x="180.8" dy="0">The first site</tspan></text>
           </svg>
           <!-- eight letters stepping down -->
           <svg class="print print--stairs col-6 tablet-6" viewBox="0 0 560 792" role="img" aria-label="Poster: eight letters stepping down" data-art>
@@ -625,26 +627,6 @@
         <div class="row" aria-hidden="true"><div class="tiles" data-art></div></div>
       </section>
 
-      <!-- Reels -->
-      <section id="reels" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">The name on twelve reels. They line up, hold, and slip out of step.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="reels" data-art data-repeat="12"></div></div>
-        </div>
-      </section>
-
-      <!-- Pendulum -->
-      <section id="pendulum" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Twelve pairs of dots, each a little quicker than the last. Once a minute they all line up again.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="pendulum" data-art data-repeat="12"></div></div>
-        </div>
-      </section>
-
       <!-- Fold -->
       <section id="fold" class="plate plate--bleed">
         <div class="row plate__text">
@@ -653,20 +635,10 @@
         <canvas class="fold bleed" aria-hidden="true"></canvas>
       </section>
 
-      <!-- Alphabet -->
-      <section id="alphabet" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Twenty-six letters and ten digits make three rows of twelve, from thin to semibold and back.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="alphabet" data-art data-repeat="36" data-characters="abcdefghijklmnopqrstuvwxyz0123456789"></div></div>
-        </div>
-      </section>
-
       <!-- Layouts -->
       <section id="layouts" class="plate">
         <div class="row plate__text">
-          <p class="col-4 tablet-6">Nine blocks, laid out again every few seconds. Every edge lands on the twelve columns.</p>
+          <p class="col-4 tablet-6">The grid keeps quiet. The blocks find it in the dark.</p>
         </div>
         <div class="row" aria-hidden="true">
           <div class="art"><div class="layouts"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
@@ -676,7 +648,7 @@
       <!-- Halftone -->
       <section id="halftone" class="plate">
         <div class="row plate__text">
-          <p class="col-4 tablet-6">Two screens of dots, turned to different angles as a press would turn them. Where they meet, a third color appears.</p>
+          <p class="col-4 tablet-6">Lay one strict grid over another and they begin to dance.</p>
         </div>
         <div class="row" aria-hidden="true">
           <div class="art"><canvas class="halftone"></canvas></div>
@@ -686,19 +658,9 @@
       <!-- Needles -->
       <section id="needles" class="plate plate--bleed">
         <div class="row plate__text">
-          <p class="col-4 tablet-6">Every line points at your cursor or your finger. Left alone, they follow something else.</p>
+          <p class="col-4 tablet-6">A good layout already knows where your eye will go.</p>
         </div>
         <canvas class="needles bleed" aria-hidden="true"></canvas>
-      </section>
-
-      <!-- Arcs -->
-      <section id="arcs" class="plate">
-        <div class="row plate__text">
-          <p class="col-4 tablet-6">Each arc is twice as wide as the one inside it. After Josef Müller-Brockmann’s Beethoven poster, 1955.</p>
-        </div>
-        <div class="row" aria-hidden="true">
-          <div class="art"><div class="arcs" data-art><i></i><i></i><i></i><i></i><i></i></div></div>
-        </div>
       </section>
 
       <!-- Blocks -->

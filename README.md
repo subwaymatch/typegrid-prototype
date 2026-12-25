@@ -17,15 +17,14 @@ desktop those bars are the page's real columns. Everything after it divides the 
 - **The mark**, eight columns wide.
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
-light, arches, posters, pages, discs, quarter circles, reels, pendulum, fold, alphabet, layouts,
-halftone, needles, arcs, blocks, swatches, burst, loose, mesh, gravel, rings, paths, combinations, morph,
+light, arches, posters, pages, discs, quarter circles, fold, layouts,
+halftone, needles, blocks, swatches, burst, loose, mesh, gravel, rings, paths, combinations, morph,
 strings, halves, phases, orbit, pleats, ridges and tunnel. Then a set made of lettering: slices, calendar,
 anatomy, tracking, counters, board, rag, search, crops, shade, marks, across, a book of three spreads,
 basket, modules, echo, figure, room, pixels, twelve record sleeves, drum, rosettes, noon, lens, concertina,
 engraving and hours. The twenty-two posters and the sleeves are inline SVG, drawn at the size they have on the full page. Each plate is one
 commented `<section>` in `index.html` and can be deleted on its own. Its `id` is its name, so `/#calendar`
-goes straight to it. *Fold* follows Bridget Riley's *Movement in Squares* (1961), *Arcs* follows Josef
-Müller-Brockmann's Beethoven poster (1955), *Gravel* follows Georg Nees's
+goes straight to it. *Fold* follows Bridget Riley's *Movement in Squares* (1961), *Gravel* follows Georg Nees's
 [*Schotter*](https://collections.vam.ac.uk/item/O221321/schotter-print-nees-georg/) (1968) and *Combinations*
 follows Sol LeWitt's
 [*Straight Lines in Four Directions & All Their Possible Combinations*](https://www.moma.org/collection/works/187201)
