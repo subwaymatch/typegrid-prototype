@@ -264,7 +264,14 @@ button:hover {
 .view figcaption {
   max-width: 27em;
   margin-top: 12px;
+}
+
+.view figcaption p {
   text-wrap: balance;
+}
+
+.view .name {
+  white-space: nowrap;
 }
 
 /* The train on the ticket machine. */
