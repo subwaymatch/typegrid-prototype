@@ -182,35 +182,6 @@ lettering('.figure-ground', (context, width, height, time) => {
   })
 }
 
-// Swell: the name on every second column, in rows that rise where a slow wave passes and lie flat elsewhere.
-lettering('.swell', (context, width, height, time) => {
-  const rows = 26
-  const across = width < 700 ? 3 : 6
-  const gutter = parseFloat(getComputedStyle(context.canvas.closest('.row')).columnGap)
-  const step = (width + gutter) / across
-  const crest = 0.5 + 0.3 * Math.sin(time * 0.5)
-  const rises = Array.from({ length: rows }, (_, row) => 0.16 + Math.exp(-(((row + 0.5) / rows - crest) ** 2) / 0.022))
-  const all = rises.reduce((sum, rise) => sum + rise)
-  // At 100px the ink of the word starts at 4.1. It is 399.8 wide at this spacing, or 420.8 where
-  // the browser cannot track text on a canvas.
-  const inked = 'letterSpacing' in context ? 399.8 : 420.8
-  context.font = face(100, 600)
-  context.letterSpacing = '-3px'
-  context.fillStyle = INK
-  let top = 0
-  for (const rise of rises) {
-    const tall = (rise / all) * height
-    for (let n = 0; n < across; n++) {
-      context.save()
-      context.translate(n * step, top)
-      context.scale((step - gutter) / inked, tall / 104)
-      context.fillText('Typegrid', -4.1, 76.2)
-      context.restore()
-    }
-    top += tall
-  }
-})
-
 // Less and more: twelve slats, each with one word on the front and the other on the back.
 lettering('.slats', (context, width, height, time) => {
   const dots = context.canvas.width / width

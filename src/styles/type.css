@@ -145,16 +145,6 @@
   aspect-ratio: 1160 / 480;
 }
 
-.swell {
-  aspect-ratio: 1160 / 700;
-}
-
-@media (max-width: 767px) {
-  .swell {
-    aspect-ratio: 5 / 6;
-  }
-}
-
 .promise {
   aspect-ratio: 1160 / 482;
 }

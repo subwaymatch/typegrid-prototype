@@ -18,8 +18,8 @@ desktop those bars are the page's real columns. Everything after it divides the 
 
 Between and after those come the decorative plates, all drawn from the same columns and colours:
 light, arches, posters, pages, quarter circles, fold, needles, blocks, burst, loose, strings, half
-step, swell, pleats, ridges and overprint. Then a set made of lettering: calendar, rag, less and
-more, search, eight paperbacks, basket, twelve stamps, figure, promise, twelve record sleeves,
+step, pleats, ridges and overprint. Then a set made of lettering: calendar, rag, less and more,
+search, eight paperbacks, basket, twelve stamps, figure, promise, twelve record sleeves,
 underground, noon and hours. The eighteen posters, the paperbacks, the stamps, the sleeves and the
 underground map are inline SVG, drawn at the size they have on the full page. Each plate is one
 commented `<section>` in `index.html` and can be deleted on its own. Its `id` is its name, so
